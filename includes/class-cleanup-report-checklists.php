@@ -67,7 +67,8 @@ class Cleanup_Report_Checklists {
     /** not_required = "Already configured" (nothing to do), fixed = "Done" (we did it during the cleanup), required = "Member to do". */
     const FOLLOWUP_STATUSES = [ 'not_required', 'fixed', 'required' ];
     /**
-     * applied = "Applied" (we configured it), in_progress = "Pending" (not configured yet), pending = "Member to do"
+     * applied = "Applied" (we configured it), in_progress = "Already configured" (set up before we started; it
+     * was "Pending" before 2.5.0, a label only), pending = "Member to do"
      * (the member has to finish it). "pending" keeps its 2.0 meaning, so older reports still read the same.
      */
     const DEFENDER_STATUSES = [ 'applied', 'in_progress', 'pending' ];
@@ -94,9 +95,9 @@ class Cleanup_Report_Checklists {
         return $texts[ $key ] ?? __( 'Done during the cleanup.', 'cleanup-report-generator' );
     }
 
-    /** The report text for a Defender setting not configured yet, when the item has none of its own. */
+    /** The report text for a Defender setting that was already configured before we started, when the item has none of its own. */
     public static function progress_text() {
-        return __( 'Not configured yet.', 'cleanup-report-generator' );
+        return __( 'Already configured before the cleanup.', 'cleanup-report-generator' );
     }
 
     /**

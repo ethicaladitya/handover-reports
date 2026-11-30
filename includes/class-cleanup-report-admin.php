@@ -42,7 +42,7 @@ class Cleanup_Report_Admin {
     ];
 
     /** Bump to run upgrade() once more on every site (stored in the autoloaded option crg_db_version). */
-    const DB_VERSION = 8;
+    const DB_VERSION = 9;
 
     /** The review status this request changed the report to, for the "saved" message. */
     private static $changed_to = '';
@@ -160,7 +160,8 @@ class Cleanup_Report_Admin {
      * One-time fixes for reports saved before 2.1.0, run on the first admin page an editor opens after updating:
      *  - WordPress's post status brought in line with the review status (POST_STATUS), without touching the
      *    modified date; later saves keep them in step through sync_post_status().
-     *  - The old default Verification bullet that named a third-party scanner brand gets the current wording.
+     *  - The old default Verification bullet that named scanner brands (Sucuri SiteCheck, VirusTotal) reads "Verify the
+     *    site against block lists", in every report (DB_VERSION 9; earlier versions only replaced the Sucuri wording).
      *  - The two checklist settings stop loading on every front-end page (see checklists_not_autoloaded()).
      *  - A saved footer starting "© 2026" gets "© {year}", so it stays current (DB_VERSION 2).
      *  - Checklist items still named as before 2.1.0 take the report template's names, in the saved lists and in
@@ -283,7 +284,9 @@ class Cleanup_Report_Admin {
             Cleanup_Report_Checklists::rename_report_labels( $post->ID );
         }
         $text = (string) get_post_meta( $post->ID, 'crg_verification_summary', true );
-        $new  = preg_replace( '#Front-end scan with \S+ SiteCheck and VirusTotal#i', 'Front-end scan with external malware scanners such as VirusTotal', $text );
+        // The Verification bullet that named scanner brands (before 2.1.0 "with Sucuri SiteCheck and VirusTotal", then
+        // "with external malware scanners such as VirusTotal") becomes the generic one (DB_VERSION 9), in every report.
+        $new  = preg_replace( '#Front-end scan with (?:\S+ SiteCheck and VirusTotal|external malware scanners such as VirusTotal)#i', 'Verify the site against block lists', $text );
         if ( $new !== $text ) {
             update_post_meta( $post->ID, 'crg_verification_summary', wp_slash( $new ) );
         }

@@ -29,7 +29,9 @@ class Cleanup_Report_Notifications {
         }
         $actor = wp_get_current_user();
         if ( 'submitted' === $new ) {
-            $recipients = array_filter( array_map( 'get_userdata', Cleanup_Report_Admin::buddyleads() ) );
+            // Only those who can still approve: a Buddylead who lost the Editor role stays ticked but can't review.
+            $leads      = array_filter( Cleanup_Report_Admin::buddyleads(), [ 'Cleanup_Report_Admin', 'is_buddylead' ] );
+            $recipients = array_filter( array_map( 'get_userdata', $leads ) );
         } elseif ( in_array( $new, [ 'needs_revision', 'approved' ], true ) ) {
             $recipients = array_filter( [ self::submitter( $post_id ) ] );
         } else {
@@ -40,7 +42,12 @@ class Cleanup_Report_Notifications {
             if ( (int) $user->ID === (int) $actor->ID || ! is_email( $user->user_email ) ) {
                 continue; // never about your own step
             }
-            $mail = self::compose( $post_id, $old, $new, $notes, $actor, $user );
+            // In the recipient's language (their profile's, else the site's), not the sender's.
+            $switched = function_exists( 'switch_to_user_locale' ) && switch_to_user_locale( $user->ID );
+            $mail     = self::compose( $post_id, $old, $new, $notes, $actor, $user );
+            if ( $switched ) {
+                restore_previous_locale();
+            }
             $sent += wp_mail( $user->user_email, $mail['subject'], $mail['body'], $mail['headers'] ) ? 1 : 0;
         }
         return $sent;
@@ -54,22 +61,25 @@ class Cleanup_Report_Notifications {
 
     /** The email for one recipient: [ subject, body, headers ]. */
     public static function compose( $post_id, $old, $new, $notes, $actor, $recipient ) {
-        $title = trim( wp_specialchars_decode( get_post_field( 'post_title', $post_id ), ENT_QUOTES ) );
+        $title = trim( preg_replace( '/\s+/', ' ', wp_specialchars_decode( get_post_field( 'post_title', $post_id ), ENT_QUOTES ) ) ); // one line: it goes in the subject
         $title = '' !== $title ? $title : __( '(no title)', 'cleanup-report-generator' );
         $type  = (string) ( Cleanup_Report_Types::for_report( $post_id )['label'] ?? '' );
         $site  = (string) get_post_meta( $post_id, 'crg_site_url', true );
         $by    = $actor && $actor->ID ? $actor->display_name : __( 'Someone', 'cleanup-report-generator' );
         $link  = admin_url( 'post.php?post=' . (int) $post_id . '&action=edit' );
 
-        if ( 'submitted' === $new ) {
-            $resubmitted = 'needs_revision' === $old;
+        if ( 'submitted' === $new && 'needs_revision' === $old ) {
             /* translators: %s: report title */
-            $subject = sprintf( $resubmitted ? __( 'Resubmitted for review: %s', 'cleanup-report-generator' ) : __( 'Review requested: %s', 'cleanup-report-generator' ), $title );
-            $intro   = $resubmitted
-                /* translators: 1: a person's name, 2: report type, e.g. "Malware cleanup" */
-                ? sprintf( __( '%1$s made changes and resubmitted a %2$s report for your review.', 'cleanup-report-generator' ), $by, $type )
-                /* translators: 1: a person's name, 2: report type, e.g. "Malware cleanup" */
-                : sprintf( __( '%1$s submitted a %2$s report for your review.', 'cleanup-report-generator' ), $by, $type );
+            $subject = sprintf( __( 'Resubmitted for review: %s', 'cleanup-report-generator' ), $title );
+            /* translators: %s: a person's name */
+            $intro = sprintf( __( '%s made changes and resubmitted a report for your review.', 'cleanup-report-generator' ), $by );
+        } elseif ( 'submitted' === $new ) {
+            /* translators: %s: report title */
+            $subject = sprintf( __( 'Review requested: %s', 'cleanup-report-generator' ), $title );
+            /* translators: %s: a person's name */
+            $intro = sprintf( __( '%s submitted a report for your review.', 'cleanup-report-generator' ), $by );
+        }
+        if ( 'submitted' === $new ) {
             /* translators: %s: a person's name */
             $notes_label = sprintf( __( 'Notes from %s:', 'cleanup-report-generator' ), $by );
             $action      = __( 'Review it:', 'cleanup-report-generator' );
@@ -98,6 +108,10 @@ class Cleanup_Report_Notifications {
         $lines[] = '';
         /* translators: %s: report title */
         $lines[] = sprintf( __( 'Report: %s', 'cleanup-report-generator' ), $title );
+        if ( '' !== $type ) {
+            /* translators: %s: report type, e.g. "Malware cleanup" */
+            $lines[] = sprintf( __( 'Type: %s', 'cleanup-report-generator' ), $type );
+        }
         if ( $site ) {
             /* translators: %s: website address */
             $lines[] = sprintf( __( 'Website: %s', 'cleanup-report-generator' ), $site );

@@ -97,6 +97,8 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 
 = 2.5.0 =
 * Review emails. When a report is submitted or resubmitted for review, every Buddylead gets an email with the writer's notes and a link to the report. When a Buddylead sends it back for revision or approves it, the person who submitted it gets one, with the Buddylead's notes. A reply goes to the person who took the step; nobody is emailed about their own step. On by default; administrators can turn them off in Settings › Review.
+* Malware cleanup reports: the Verification line "Front-end scan with external malware scanners such as VirusTotal" (earlier "…with Sucuri SiteCheck and VirusTotal") is now "Verify the site against block lists", no scanner names. Saved reports that still have the old line get the new one on update.
+* Defender checklist: the status "Pending" is now "Already configured" (set up before we started), with a green pill in the report and the default note "Already configured before the cleanup." Only the wording changes: reports marked Pending show the new label.
 
 = 2.4.0 =
 * Ready-made report types are optional: Malware cleanup and Website optimization can be turned on and off in Reports › Report types, like your own types. A type that's off can't be picked for new reports; if no report uses it, it disappears from the Reports menu, the list's views and filter, and Settings. A new install starts with none turned on and shows where to start; sites updating keep both on.
@@ -141,7 +143,7 @@ Changes before 2.2.0 are in changelog.txt.
 == Upgrade Notice ==
 
 = 2.5.0 =
-Buddyleads are emailed when a report is submitted for review, and writers when it's sent back or approved. Turn this off in Settings › Review.
+Review emails (Buddyleads on submit; writers when a report is sent back or approved; Settings › Review turns them off). Defender's "Pending" reads "Already configured", and the Verification line names no scanners.
 
 = 2.4.0 =
 Report types can be turned off, the ready-made ones included. Your current types stay on.
