@@ -43,7 +43,12 @@ class Cleanup_Report_Generator {
         add_filter( 'post_updated_messages', [ __CLASS__, 'review_post_messages' ] );
         
         // PDF status notice
-        add_action( 'admin_notices', [ 'Cleanup_Report_PDF', 'show_library_notice' ] );
+        add_action( 'admin_notices', static function () {
+            $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+            if ( $screen && 'cleanup_report' === $screen->post_type ) { // only the report screens load the PDF class
+                Cleanup_Report_PDF::show_library_notice();
+            }
+        } );
     }
 
     public static function admin_assets( $hook ) {

@@ -2,24 +2,18 @@
 /**
  * Plugin Name: Handover – Service Reports for Agencies
  * Description: Branded service reports for your clients: malware cleanup and website optimization reports, written in wp-admin, approved through a review workflow and exported as PDF.
- * Version: 2.5.1
+ * Version: 2.5.2
  * Author: WPMU DEV
  * License: GPLv2 or later
  * Text Domain: cleanup-report-generator
  * Domain Path: /languages
- * Requires at least: 5.8
+ * Requires at least: 5.9
  * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// Dompdf and its libraries, copied under this plugin's own namespace (CleanupReportGenerator\Vendor\) by
-// `composer install` (Strauss), so another plugin bundling a different Dompdf version can't clash with ours.
-if ( file_exists( __DIR__ . '/vendor-prefixed/autoload.php' ) ) {
-    require_once __DIR__ . '/vendor-prefixed/autoload.php';
-}
-
-define( 'CLEANUP_REPORT_VERSION', '2.5.1' );
+define( 'CLEANUP_REPORT_VERSION', '2.5.2' );
 define( 'CLEANUP_REPORT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CLEANUP_REPORT_URL', plugin_dir_url( __FILE__ ) );
 
