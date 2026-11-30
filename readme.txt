@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.5.1 =
+* Review emails are always in English with the same wording, whatever the site's or anyone's admin language.
 
 = 2.5.0 =
 * Review emails. When a report is submitted or resubmitted for review, every Buddylead gets an email with the writer's notes and a link to the report. When a Buddylead sends it back for revision or approves it, the person who submitted it gets one, with the Buddylead's notes. A reply goes to the person who took the step; nobody is emailed about their own step. On by default; administrators can turn them off in Settings › Review.
