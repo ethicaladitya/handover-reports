@@ -63,6 +63,7 @@ class Cleanup_Report_Settings {
         register_setting( 'crg_review', 'crg_plugin_recheck', [ 'type' => 'boolean', 'default' => 0, 'sanitize_callback' => static function ( $v ) { return empty( $v ) ? 0 : 1; } ] );
         register_setting( 'crg_review', 'crg_delete_data', [ 'type' => 'boolean', 'default' => 0, 'sanitize_callback' => static function ( $v ) { return empty( $v ) ? 0 : 1; } ] );
         register_setting( 'crg_review', Cleanup_Report_Admin::BUDDYLEADS_OPTION, [ 'type' => 'array', 'default' => [], 'sanitize_callback' => [ __CLASS__, 'sanitize_buddyleads' ] ] );
+        register_setting( 'crg_review', Cleanup_Report_Notifications::OPTION, [ 'type' => 'boolean', 'default' => 1, 'sanitize_callback' => static function ( $v ) { return empty( $v ) ? 0 : 1; } ] );
         register_setting( 'crg_defender', Cleanup_Report_Checklists::DEFENDER_OPTION, [ 'type' => 'array', 'sanitize_callback' => [ 'Cleanup_Report_Checklists', 'sanitize_defender_items' ] ] );
         register_setting( 'crg_blocklists', Cleanup_Report_Checklists::BLOCKLIST_OPTION, [ 'type' => 'array', 'sanitize_callback' => [ 'Cleanup_Report_Checklists', 'sanitize_blocklists' ] ] );
         register_setting( 'crg_optimization', Cleanup_Report_Optimization::CHECKS_OPTION, [ 'type' => 'array', 'sanitize_callback' => [ 'Cleanup_Report_Optimization', 'sanitize_checks' ] ] );
@@ -504,6 +505,11 @@ class Cleanup_Report_Settings {
                     <label><input type="checkbox" name="<?php echo esc_attr( Cleanup_Report_Admin::BUDDYLEADS_OPTION ); ?>[]" value="<?php echo (int) $u->ID; ?>" <?php checked( in_array( (int) $u->ID, $leads, true ) ); ?>> <?php echo esc_html( $u->display_name ); ?> <span class="crg-muted"><?php echo esc_html( $u->user_email ); ?></span></label>
                 <?php endforeach; ?>
             </fieldset>
+
+            <h2 class="title"><?php esc_html_e( 'Review emails', 'cleanup-report-generator' ); ?></h2>
+            <input type="hidden" name="<?php echo esc_attr( Cleanup_Report_Notifications::OPTION ); ?>" value="0">
+            <label><input type="checkbox" name="<?php echo esc_attr( Cleanup_Report_Notifications::OPTION ); ?>" value="1" <?php checked( Cleanup_Report_Notifications::enabled() ); ?>> <?php esc_html_e( 'Email people at each review step', 'cleanup-report-generator' ); ?></label>
+            <p class="description"><?php esc_html_e( 'When a report is submitted or resubmitted for review, every Buddylead ticked above gets an email. When it\'s sent back for revision or approved, the person who submitted it gets one, with the Buddylead\'s notes. Each email links to the report, and a reply goes to the person who took the step. Nobody is emailed about their own step. The emails go out the way this site sends all its mail.', 'cleanup-report-generator' ); ?></p>
             <?php submit_button(); ?>
         </form>
         <?php

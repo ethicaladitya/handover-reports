@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 
 == Changelog ==
 
+= 2.5.0 =
+* Review emails. When a report is submitted or resubmitted for review, every Buddylead gets an email with the writer's notes and a link to the report. When a Buddylead sends it back for revision or approves it, the person who submitted it gets one, with the Buddylead's notes. A reply goes to the person who took the step; nobody is emailed about their own step. On by default; administrators can turn them off in Settings › Review.
+
 = 2.4.0 =
 * Ready-made report types are optional: Malware cleanup and Website optimization can be turned on and off in Reports › Report types, like your own types. A type that's off can't be picked for new reports; if no report uses it, it disappears from the Reports menu, the list's views and filter, and Settings. A new install starts with none turned on and shows where to start; sites updating keep both on.
 * A report whose type no longer exists (its code or definition was removed) is listed as "Unknown type (…)" instead of being shown as a Malware cleanup report. Its type is never rewritten; it prints with the fields it was last saved with, or, without them, can't be previewed or printed.
@@ -136,6 +139,9 @@ Changes before 2.2.0 are in changelog.txt.
 * Dompdf (LGPL-2.1) and the libraries it bundles: php-font-lib (LGPL-2.1), php-svg-lib (LGPL-3.0), masterminds/html5 (MIT), sabberworm/php-css-parser (MIT). DejaVu fonts (Bitstream Vera license) come with Dompdf.
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Buddyleads are emailed when a report is submitted for review, and writers when it's sent back or approved. Turn this off in Settings › Review.
 
 = 2.4.0 =
 Report types can be turned off, the ready-made ones included. Your current types stay on.
