@@ -42,7 +42,7 @@ class Cleanup_Report_Admin {
     ];
 
     /** Bump to run upgrade() once more on every site (stored in the autoloaded option crg_db_version). */
-    const DB_VERSION = 9;
+    const DB_VERSION = 10;
 
     /** The review status this request changed the report to, for the "saved" message. */
     private static $changed_to = '';
@@ -176,6 +176,8 @@ class Cleanup_Report_Admin {
      *    gets the brand it showed until now saved as its setting (DB_VERSION 7).
      *  - Ready-made report types can be turned off: an install that already had the plugin keeps them on; a new one
      *    starts with them off (DB_VERSION 8; Cleanup_Report_Types::choose_on_upgrade()).
+     *  - The cache moved from uploads/crg-cache to wp-content/cache/cleanup-report-generator: the old folder is
+     *    deleted (DB_VERSION 10; remove_old_cache()).
      * Every step is safe to repeat, so a version bump simply runs them all again once.
      */
     /** Reports handled per upgrade step; the rest follow on the next admin page or WP-Cron run. */
@@ -267,6 +269,24 @@ class Cleanup_Report_Admin {
         }
         delete_option( 'crg_post_status_synced' ); // flags from earlier 2.1.0 builds
         delete_option( 'crg_scanner_line_replaced' );
+        self::remove_old_cache();
+    }
+
+    /**
+     * Before 2.5.3 the cache (trimmed logos, Dompdf's fonts) was in uploads/crg-cache. It now lives in
+     * wp-content/cache/cleanup-report-generator and is rebuilt there on the next PDF, so the old folder goes.
+     */
+    private static function remove_old_cache() {
+        $uploads = wp_get_upload_dir();
+        $old     = empty( $uploads['basedir'] ) ? '' : trailingslashit( $uploads['basedir'] ) . 'crg-cache';
+        if ( ! $old || ! is_dir( $old ) ) {
+            return;
+        }
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        if ( WP_Filesystem() ) {
+            global $wp_filesystem;
+            $wp_filesystem->rmdir( $old, true );
+        }
     }
 
     /** The upgrade's steps for one report (each safe to repeat). */

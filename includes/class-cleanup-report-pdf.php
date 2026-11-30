@@ -56,7 +56,7 @@ class Cleanup_Report_PDF {
         $hosts = self::allowed_hosts( $data );
         $options->set( 'isRemoteEnabled', (bool) $hosts ); // Dompdf treats an empty allowlist as "any host": then none
         $options->set( 'allowedRemoteHosts', $hosts );
-        $options->set( 'chroot', array_filter( [ CLEANUP_REPORT_PATH, $uploads['basedir'] ?? '' ] ) );
+        $options->set( 'chroot', array_filter( [ CLEANUP_REPORT_PATH, $uploads['basedir'] ?? '', self::cache_dir()['path'] ] ) );
         $options->set( 'tempDir', get_temp_dir() );
         $font_dir = self::font_dir();
         $options->set( 'fontCache', $font_dir ?: get_temp_dir() ); // with the fonts, so uninstall clears both
@@ -226,10 +226,28 @@ class Cleanup_Report_PDF {
     /**
      * Local file path for a URL inside this site's uploads folder, or null.
      */
+    /** The plugin's cache folder, wp-content/cache/cleanup-report-generator (trimmed logos, Dompdf's fonts). */
+    const CACHE_FOLDER = 'cache/cleanup-report-generator';
+
+    /**
+     * The cache folder's path and URL, ['path' => …, 'url' => …], with $sub appended to both. Nothing is created here.
+     */
+    public static function cache_dir( $sub = '' ) {
+        $rel = self::CACHE_FOLDER . ( '' !== $sub ? '/' . ltrim( $sub, '/' ) : '' );
+        return [ 'path' => wp_normalize_path( WP_CONTENT_DIR . '/' . $rel ), 'url' => content_url( $rel ) ];
+    }
+
+    /** Creates the cache folder (with $sub) if needed; its path when it's writable, else ''. */
+    private static function make_cache_dir( $sub = '' ) {
+        $dir = self::cache_dir( $sub )['path'];
+        return wp_mkdir_p( $dir ) && wp_is_writable( $dir ) ? $dir : '';
+    }
+
     /**
      * A logo in the media library with its empty (transparent or white) border cut off: logos are often exported
      * with padding, which would push them out of line with the cover text and shrink them. The cropped copy is made
-     * once and kept in uploads/crg-cache/. Returns the original URL when there's nothing to trim or it can't be done.
+     * once and kept in wp-content/cache/cleanup-report-generator/. Returns the original URL when there's nothing to
+     * trim or it can't be done.
      */
     public static function trimmed_logo( $url ) {
         $path = self::upload_path( $url );
@@ -237,10 +255,10 @@ class Cleanup_Report_PDF {
         if ( ! $size || $size[0] * $size[1] > 4000000 || ! in_array( $size[2], [ IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_GIF ], true ) || ! function_exists( 'imagecreatefrompng' ) ) {
             return $url;
         }
-        $uploads = wp_get_upload_dir();
-        $name    = 'logo-' . md5( $path . '|' . filemtime( $path ) ) . '.png';
-        $file    = $uploads['basedir'] . '/crg-cache/' . $name;
-        $out     = $uploads['baseurl'] . '/crg-cache/' . $name;
+        $name  = 'logo-' . md5( $path . '|' . filemtime( $path ) ) . '.png';
+        $cache = self::cache_dir();
+        $file  = $cache['path'] . '/' . $name;
+        $out   = $cache['url'] . '/' . $name;
         if ( is_file( $file ) ) {
             return $out;
         }
@@ -279,15 +297,20 @@ class Cleanup_Report_PDF {
             set_transient( $skip, 1, DAY_IN_SECONDS );
             return $url;
         }
-        wp_mkdir_p( dirname( $file ) );
-        if ( is_wp_error( $editor->save( $file, 'image/png' ) ) ) {
-            set_transient( $skip, 1, DAY_IN_SECONDS ); // e.g. uploads not writable: don't scan the logo again on every render
+        if ( ! self::make_cache_dir() || is_wp_error( $editor->save( $file, 'image/png' ) ) ) {
+            set_transient( $skip, 1, DAY_IN_SECONDS ); // e.g. wp-content/cache not writable: don't scan the logo again on every render
             return $url;
         }
         return $out;
     }
 
     private static function upload_path( $url ) {
+        $cache = self::cache_dir();
+        if ( is_string( $url ) && 0 === strpos( $url, $cache['url'] . '/' ) ) { // a trimmed logo in the cache folder
+            $path = wp_normalize_path( realpath( $cache['path'] . '/' . substr( $url, strlen( $cache['url'] ) + 1 ) ) ?: '' );
+            $root = wp_normalize_path( realpath( $cache['path'] ) ?: '' );
+            return $path && $root && 0 === strpos( $path, $root . '/' ) && is_file( $path ) && 'png' === strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) ? $path : null;
+        }
         $rel = self::upload_url_prefix( $url );
         if ( null === $rel ) {
             return null;
@@ -360,18 +383,17 @@ class Cleanup_Report_PDF {
     }
 
     /**
-     * Where Dompdf keeps the report fonts it prepares (Roboto, copied from assets/fonts on first use): uploads/crg-cache/fonts,
-     * or the system temp folder if uploads isn't writable. '' leaves Dompdf's default.
+     * Where Dompdf keeps the report fonts it prepares (Roboto, copied from assets/fonts on first use):
+     * wp-content/cache/cleanup-report-generator/fonts, or the system temp folder (outside the site) if wp-content/cache
+     * can't be written. '' leaves Dompdf's default.
      */
     private static function font_dir() {
-        $uploads = wp_get_upload_dir();
-        $dirs    = [ empty( $uploads['basedir'] ) ? '' : $uploads['basedir'] . '/crg-cache/fonts', get_temp_dir() . 'crg-fonts' ];
-        foreach ( array_filter( $dirs ) as $dir ) {
-            if ( wp_mkdir_p( $dir ) && wp_is_writable( $dir ) ) {
-                return wp_normalize_path( $dir );
-            }
+        $dir = self::make_cache_dir( 'fonts' );
+        if ( $dir ) {
+            return $dir;
         }
-        return '';
+        $tmp = get_temp_dir() . 'crg-fonts';
+        return wp_mkdir_p( $tmp ) && wp_is_writable( $tmp ) ? wp_normalize_path( $tmp ) : '';
     }
 
     /** missing() as a phrase: "the PHP gd extension and the PHP dom extension". */
@@ -404,7 +426,7 @@ class Cleanup_Report_PDF {
             '#<img\b[^>]*\bsrc=(["\'])([^"\']*)\1[^>]*>#i',
             function ( $m ) use ( $data ) {
                 $src = html_entity_decode( $m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-                if ( 0 === strpos( $src, 'file://' . wp_normalize_path( CLEANUP_REPORT_PATH ) ) || 0 === strpos( $src, 'file://' . wp_normalize_path( wp_get_upload_dir()['basedir'] ) ) ) {
+                if ( 0 === strpos( $src, 'file://' . wp_normalize_path( CLEANUP_REPORT_PATH ) ) || 0 === strpos( $src, 'file://' . wp_normalize_path( wp_get_upload_dir()['basedir'] ) ) || 0 === strpos( $src, 'file://' . self::cache_dir()['path'] . '/' ) ) {
                     return $m[0]; // Already resolved by render_html().
                 }
                 if ( $path = self::upload_path( $src ) ) {
