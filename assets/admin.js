@@ -109,7 +109,7 @@
 			if ( 'site' === $( this ).data( 'crg-url' ) ) {
 				suggestTitle();
 				refreshChecklists();
-				var host = siteUrl().replace( /^[a-z]+:\/\//i, '' ).replace( /\/.*$/, '' );
+				var host = siteUrl().replace( /^[a-z]+:\/\//i, '' ).replace( /\/.*$/, '' ).replace( /[^a-z0-9.:\[\]-]/gi, '' ); // hostname characters only: it goes into .html()
 				$( '#crg_seo_note' ).closest( '.crg-field' ).find( '.crg-std-text li, .crg-std-text p' ).each( function () {
 					$( this ).html( $( this ).html().replace( /site:[^\s<]+/, 'site:' + ( host || 'yourdomain.com' ) ) );
 				} );

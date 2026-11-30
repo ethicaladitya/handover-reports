@@ -41,6 +41,7 @@ class Cleanup_Report_PDF {
      * @return \CleanupReportGenerator\Vendor\Dompdf\Dompdf
      */
     public static function build( array $data ) {
+        self::load_library();
         wp_raise_memory_limit( 'admin' ); // full-size screenshots are decoded in memory
         $html = self::localize_uploads( self::render_html( $data ), $data );
 
@@ -52,8 +53,9 @@ class Cleanup_Report_PDF {
         $options->set( 'isFontSubsettingEnabled', true );
         $options->set( 'isPhpEnabled', false );
         $options->set( 'isJavascriptEnabled', false );
-        $options->set( 'isRemoteEnabled', true );
-        $options->set( 'allowedRemoteHosts', self::allowed_hosts( $data ) );
+        $hosts = self::allowed_hosts( $data );
+        $options->set( 'isRemoteEnabled', (bool) $hosts ); // Dompdf treats an empty allowlist as "any host": then none
+        $options->set( 'allowedRemoteHosts', $hosts );
         $options->set( 'chroot', array_filter( [ CLEANUP_REPORT_PATH, $uploads['basedir'] ?? '' ] ) );
         $options->set( 'tempDir', get_temp_dir() );
         $font_dir = self::font_dir();
@@ -208,7 +210,7 @@ class Cleanup_Report_PDF {
         if ( ! $path && ( self::upload_url_prefix( $url ) || ! self::is_allowed_remote( $url, $data ) ) ) {
             return null; // Points into uploads but the file is gone, or a host we won't fetch from.
         }
-        $size = $path ? @getimagesize( $path ) : false;
+        $size = $path ? wp_getimagesize( $path ) : false; // WP 5.7+: no warning on a broken image
         if ( ! $size && ( $id = attachment_url_to_postid( $url ) ) ) {
             $meta = wp_get_attachment_metadata( $id );
             $size = ! empty( $meta['width'] ) ? [ $meta['width'], $meta['height'] ] : false;
@@ -231,7 +233,7 @@ class Cleanup_Report_PDF {
      */
     public static function trimmed_logo( $url ) {
         $path = self::upload_path( $url );
-        $size = $path ? @getimagesize( $path ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- unreadable image: keep the original
+        $size = $path ? wp_getimagesize( $path ) : false; // unreadable image (false, no warning): keep the original
         if ( ! $size || $size[0] * $size[1] > 4000000 || ! in_array( $size[2], [ IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_GIF ], true ) || ! function_exists( 'imagecreatefrompng' ) ) {
             return $url;
         }
@@ -278,7 +280,11 @@ class Cleanup_Report_PDF {
             return $url;
         }
         wp_mkdir_p( dirname( $file ) );
-        return is_wp_error( $editor->save( $file, 'image/png' ) ) ? $url : $out;
+        if ( is_wp_error( $editor->save( $file, 'image/png' ) ) ) {
+            set_transient( $skip, 1, DAY_IN_SECONDS ); // e.g. uploads not writable: don't scan the logo again on every render
+            return $url;
+        }
+        return $out;
     }
 
     private static function upload_path( $url ) {
@@ -316,11 +322,23 @@ class Cleanup_Report_PDF {
     }
 
     /**
+     * Dompdf and its libraries, copied under this plugin's own namespace (CleanupReportGenerator\Vendor\) by
+     * `composer install` (Strauss), so another plugin bundling a different Dompdf version can't clash with ours.
+     * Loaded only when a PDF is made or checked for, not on every page (its autoloader includes files eagerly).
+     */
+    private static function load_library() {
+        if ( file_exists( CLEANUP_REPORT_PATH . 'vendor-prefixed/autoload.php' ) ) {
+            require_once CLEANUP_REPORT_PATH . 'vendor-prefixed/autoload.php';
+        }
+    }
+
+    /**
      * What PDF export needs that this server lacks, [] when it can run: the bundled Dompdf (missing from a copy of the
      * repository that wasn't built), and the PHP extensions Dompdf uses for text (mbstring), HTML (dom) and images (gd:
      * PNG screenshots and the cover glow). Without them every export would fall back to the print view.
      */
     public static function missing() {
+        self::load_library();
         $missing = [];
         if ( ! class_exists( '\CleanupReportGenerator\Vendor\Dompdf\Dompdf' ) ) {
             $missing['library'] = __( 'the bundled Dompdf library', 'cleanup-report-generator' );

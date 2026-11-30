@@ -53,8 +53,8 @@ class Cleanup_Report_Access {
      * Writers their own; anyone with access can open an approved report to mark it Completed.
      */
     public static function map_meta_cap( $caps, $cap, $user_id, $args ) {
-        if ( ! in_array( $cap, [ 'edit_post', 'delete_post' ], true ) || empty( $args[0] ) ) {
-            return $caps;
+        if ( ! in_array( $cap, [ 'edit_post', 'delete_post' ], true ) || empty( $args[0] ) || ! $user_id ) {
+            return $caps; // user 0 (logged out): core's answer; the helpers below would read 0 as "the current user"
         }
         $post = get_post( $args[0] );
         if ( ! $post || 'cleanup_report' !== $post->post_type || 'auto-draft' === $post->post_status ) {
