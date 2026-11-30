@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.5.3 =
+* The plugin's cache (trimmed logos and the PDF fonts) is kept in wp-content/cache/cleanup-report-generator instead of uploads/crg-cache; the old folder is deleted on update. Fonts use the system temp folder only if wp-content/cache can't be written. Uninstall removes the new folder too.
 
 = 2.5.2 =
 * Review emails are sent once the whole report is saved, so a slow or failing mail server can never lose an edit. They're always plain text (the report title loses any HTML), and switching a report between Draft and Submitted emails the Buddyleads at most once every 10 minutes (resubmitting after a revision always emails). The report type in the email is in English too.

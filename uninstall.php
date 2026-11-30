@@ -2,7 +2,8 @@
 /**
  * Deleting the plugin (Plugins › Delete). Nothing is removed unless an administrator ticked "Delete all reports and
  * settings when the plugin is deleted" (Settings › Review). Then every report, setting, transient, scheduled event
- * and the plugin's cache folders (uploads/crg-cache, and Dompdf's fonts in the temp folder) go, on each site of a
+ * and the plugin's cache folders (wp-content/cache/cleanup-report-generator, the old uploads/crg-cache, and Dompdf's
+ * fonts in the temp folder) go, on each site of a
  * network. Screenshots stay in the Media
  * Library: they're ordinary media and may be used elsewhere.
  */
@@ -50,9 +51,10 @@ function cleanup_report_uninstall_site() {
     foreach ( $names as $name ) {
         delete_transient( substr( $name, strlen( '_transient_' ) ) );
     }
-    // Trimmed logos and Dompdf's font cache (in uploads, or the temp folder when uploads isn't writable).
+    // Trimmed logos and Dompdf's font cache: wp-content/cache/cleanup-report-generator (the temp folder when that isn't
+    // writable), and uploads/crg-cache from before 2.5.3.
     $uploads = wp_get_upload_dir();
-    $folders = array_filter( [ ! empty( $uploads['basedir'] ) ? trailingslashit( $uploads['basedir'] ) . 'crg-cache' : '', trailingslashit( get_temp_dir() ) . 'crg-fonts' ] );
+    $folders = array_filter( [ WP_CONTENT_DIR . '/cache/cleanup-report-generator', ! empty( $uploads['basedir'] ) ? trailingslashit( $uploads['basedir'] ) . 'crg-cache' : '', trailingslashit( get_temp_dir() ) . 'crg-fonts' ] );
     require_once ABSPATH . 'wp-admin/includes/file.php';
     if ( WP_Filesystem() ) {
         global $wp_filesystem;

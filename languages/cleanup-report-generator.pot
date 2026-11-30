@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Handover – Service Reports for Agencies 2.5.2\n"
+"Project-Id-Version: Handover – Service Reports for Agencies 2.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cleanup-report-generator\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T07:45:11+00:00\n"
+"POT-Creation-Date: 2026-11-30T08:39:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cleanup-report-generator\n"
@@ -129,159 +129,159 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:385
+#: includes/class-cleanup-report-admin.php:405
 msgid "Edits, review steps and PDF downloads will be noted here."
 msgstr ""
 
 #. translators: %d: number of older history entries
-#: includes/class-cleanup-report-admin.php:403
+#: includes/class-cleanup-report-admin.php:423
 #, php-format
 msgid "Show %d earlier"
 msgid_plural "Show %d earlier"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-cleanup-report-admin.php:427
+#: includes/class-cleanup-report-admin.php:447
 msgid "Save & review"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:429
+#: includes/class-cleanup-report-admin.php:449
 #: includes/class-cleanup-report-cpt.php:9
 #: includes/class-cleanup-report-pdf.php:75
 #: includes/class-cleanup-report-types.php:213
 msgid "Report"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:430
+#: includes/class-cleanup-report-admin.php:450
 msgid "History"
 msgstr ""
 
 #. translators: %s: the report type's title suffix, e.g. Malware cleanup report
-#: includes/class-cleanup-report-admin.php:455
+#: includes/class-cleanup-report-admin.php:475
 #, php-format
 msgid "Report title, e.g. Acme Bakery – %s"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:464
+#: includes/class-cleanup-report-admin.php:484
 msgid "Report sections"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:477
+#: includes/class-cleanup-report-admin.php:497
 msgid "Save the report to preview it or download the PDF."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:481
+#: includes/class-cleanup-report-admin.php:501
 msgid "This report's type no longer exists, so it can't be previewed or printed."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:489
-#: includes/class-cleanup-report-admin.php:491
+#: includes/class-cleanup-report-admin.php:509
+#: includes/class-cleanup-report-admin.php:511
 #: includes/class-cleanup-report-plugin.php:82
 #: templates/parts/head.php:224
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:493
+#: includes/class-cleanup-report-admin.php:513
 msgid "Preview in browser"
 msgstr ""
 
 #. translators: %s: the mark on reports that aren't approved yet, e.g. NOT FINAL
-#: includes/class-cleanup-report-admin.php:501
+#: includes/class-cleanup-report-admin.php:521
 #, php-format
 msgid "The PDF can be downloaded once the report is approved. Until then the preview is marked <strong>%s</strong>."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:509
+#: includes/class-cleanup-report-admin.php:529
 msgid "Uses the last saved version."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:510
+#: includes/class-cleanup-report-admin.php:530
 msgid "You have unsaved changes. Save to include them."
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/class-cleanup-report-admin.php:524
+#: includes/class-cleanup-report-admin.php:544
 #, php-format
 msgid "Submitted %s"
 msgstr ""
 
 #. translators: 1: a person's name, 2: date and time
-#: includes/class-cleanup-report-admin.php:526
+#: includes/class-cleanup-report-admin.php:546
 #, php-format
 msgid "Submitted by %1$s, %2$s"
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/class-cleanup-report-admin.php:530
+#: includes/class-cleanup-report-admin.php:550
 #, php-format
 msgid "Approved %s"
 msgstr ""
 
 #. translators: 1: a person's name, 2: date and time
-#: includes/class-cleanup-report-admin.php:532
+#: includes/class-cleanup-report-admin.php:552
 #, php-format
 msgid "Approved by %1$s, %2$s"
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/class-cleanup-report-admin.php:536
+#: includes/class-cleanup-report-admin.php:556
 #, php-format
 msgid "Completed %s"
 msgstr ""
 
 #. translators: 1: a person's name, 2: date and time
-#: includes/class-cleanup-report-admin.php:538
+#: includes/class-cleanup-report-admin.php:558
 #, php-format
 msgid "Completed by %1$s, %2$s"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:569
+#: includes/class-cleanup-report-admin.php:589
 #: includes/class-cleanup-report-pdf.php:114
 msgid "NOT FINAL"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:609
+#: includes/class-cleanup-report-admin.php:629
 msgid "Save draft"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:609
-#: includes/class-cleanup-report-admin.php:618
+#: includes/class-cleanup-report-admin.php:629
+#: includes/class-cleanup-report-admin.php:638
 msgid "Save"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:612
+#: includes/class-cleanup-report-admin.php:632
 msgid "Move back to draft"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:613
+#: includes/class-cleanup-report-admin.php:633
 msgid "Resubmit for review"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:613
+#: includes/class-cleanup-report-admin.php:633
 msgid "Submit for review"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:614
+#: includes/class-cleanup-report-admin.php:634
 msgid "Send back for revision"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:615
+#: includes/class-cleanup-report-admin.php:635
 msgid "Approve"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:616
+#: includes/class-cleanup-report-admin.php:636
 msgid "Mark completed"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:652
+#: includes/class-cleanup-report-admin.php:672
 msgid "Buddylead's notes"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:655
+#: includes/class-cleanup-report-admin.php:675
 msgid "Notes from the author"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:658
+#: includes/class-cleanup-report-admin.php:678
 #: includes/class-cleanup-report-settings.php:576
 #: includes/class-cleanup-report-type-builder.php:711
 #: includes/class-cleanup-report-type-builder.php:726
@@ -291,74 +291,74 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:667
+#: includes/class-cleanup-report-admin.php:687
 msgid "Approved. Once the report is sent to the member, mark it Completed."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:669
+#: includes/class-cleanup-report-admin.php:689
 msgid "As an administrator, you can approve this report or send it back for changes."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:671
+#: includes/class-cleanup-report-admin.php:691
 msgid "As a Buddylead, you can approve this report or send it back for changes."
 msgstr ""
 
 #. translators: %s: names of the Buddyleads, e.g. "Ana, Ben"
-#: includes/class-cleanup-report-admin.php:675
+#: includes/class-cleanup-report-admin.php:695
 #, php-format
 msgid "Buddyleads (%s) and administrators approve reports. Submit it for review when it's ready."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:678
+#: includes/class-cleanup-report-admin.php:698
 msgid "Buddyleads and administrators approve reports. Submit it for review when it's ready."
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:683
+#: includes/class-cleanup-report-admin.php:703
 msgid "Notes for the author"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:684
+#: includes/class-cleanup-report-admin.php:704
 msgid "What needs changing, or why it's approved"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:689
+#: includes/class-cleanup-report-admin.php:709
 msgid "Notes for the Buddylead"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:690
+#: includes/class-cleanup-report-admin.php:710
 msgid "Anything they should check"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:701
+#: includes/class-cleanup-report-admin.php:721
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:807
+#: includes/class-cleanup-report-admin.php:827
 #: includes/class-cleanup-report-type-builder.php:37
 msgid "Date"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:810
+#: includes/class-cleanup-report-admin.php:830
 #: includes/class-cleanup-report-fields.php:274
 #: includes/class-cleanup-report-settings.php:593
 msgid "Type"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:811
+#: includes/class-cleanup-report-admin.php:831
 #: includes/class-cleanup-report-types.php:309
 msgid "Prepared for"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:812
+#: includes/class-cleanup-report-admin.php:832
 msgid "Website"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:813
+#: includes/class-cleanup-report-admin.php:833
 #: includes/class-cleanup-report-settings.php:105
 msgid "Review"
 msgstr ""
 
-#: includes/class-cleanup-report-admin.php:814
+#: includes/class-cleanup-report-admin.php:834
 #: includes/class-cleanup-report-types.php:311
 msgid "Report date"
 msgstr ""
@@ -1585,46 +1585,46 @@ msgstr ""
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: includes/class-cleanup-report-pdf.php:344
+#: includes/class-cleanup-report-pdf.php:367
 msgid "the bundled Dompdf library"
 msgstr ""
 
-#: includes/class-cleanup-report-pdf.php:347
+#: includes/class-cleanup-report-pdf.php:370
 msgid "the PHP mbstring extension"
 msgstr ""
 
-#: includes/class-cleanup-report-pdf.php:350
+#: includes/class-cleanup-report-pdf.php:373
 msgid "the PHP dom extension"
 msgstr ""
 
-#: includes/class-cleanup-report-pdf.php:353
+#: includes/class-cleanup-report-pdf.php:376
 msgid "the PHP gd extension"
 msgstr ""
 
 #. translators: 1: a list of missing things, comma-separated, 2: the last missing thing
-#: includes/class-cleanup-report-pdf.php:382
+#: includes/class-cleanup-report-pdf.php:404
 #, php-format
 msgid "%1$s and %2$s"
 msgstr ""
 
 #. translators: %s: a command, composer install --no-dev
-#: includes/class-cleanup-report-pdf.php:471
+#: includes/class-cleanup-report-pdf.php:493
 #, php-format
 msgid "Install the plugin from its release zip, or run %s in the plugin folder."
 msgstr ""
 
-#: includes/class-cleanup-report-pdf.php:472
+#: includes/class-cleanup-report-pdf.php:494
 msgid "Ask your host to enable it."
 msgid_plural "Ask your host to enable them."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-cleanup-report-pdf.php:474
+#: includes/class-cleanup-report-pdf.php:496
 msgid "Then ask your host to enable the PHP extensions."
 msgstr ""
 
 #. translators: %s: what the server is missing, e.g. "the PHP gd extension and the PHP dom extension"
-#: includes/class-cleanup-report-pdf.php:478
+#: includes/class-cleanup-report-pdf.php:500
 #, php-format
 msgid "<strong>PDF export unavailable:</strong> it needs %s, so \"Download PDF\" opens the print view instead (use the browser's Save as PDF)."
 msgstr ""
