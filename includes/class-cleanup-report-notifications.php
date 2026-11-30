@@ -2,7 +2,7 @@
 /**
  * Review emails. When a report is submitted (or resubmitted) for review, each Buddylead gets an email; when a
  * Buddylead sends it back for revision or approves it, the person who submitted it gets one. Nobody is emailed about
- * their own step. Administrators can turn them off in Settings › Review (on by default).
+ * their own step. Administrators can turn them off in Settings › Review (on by default). Always in English.
  *
  * Plain-text emails through wp_mail(), so they go out however the site sends mail (an SMTP plugin, the host's mailer).
  */
@@ -42,8 +42,8 @@ class Cleanup_Report_Notifications {
             if ( (int) $user->ID === (int) $actor->ID || ! is_email( $user->user_email ) ) {
                 continue; // never about your own step
             }
-            // In the recipient's language (their profile's, else the site's), not the sender's.
-            $switched = function_exists( 'switch_to_user_locale' ) && switch_to_user_locale( $user->ID );
+            // Always in English, the same for everyone, whatever the site's or anyone's admin language.
+            $switched = switch_to_locale( 'en_US' ); // false when already English: nothing to restore
             $mail     = self::compose( $post_id, $old, $new, $notes, $actor, $user );
             if ( $switched ) {
                 restore_previous_locale();
