@@ -450,7 +450,7 @@ class Cleanup_Report_Render {
                 __( 'WordPress core, plugin and theme integrity', 'cleanup-report-generator' ),
                 __( 'Database scan for malware signatures', 'cleanup-report-generator' ),
                 __( 'Hidden PHP files inside the uploads folder', 'cleanup-report-generator' ),
-                __( 'Front-end scan with external malware scanners such as VirusTotal', 'cleanup-report-generator' ),
+                __( 'Verify the site against block lists', 'cleanup-report-generator' ),
                 __( 'Security audit of plugins and theme', 'cleanup-report-generator' ),
                 __( 'Manual check of the theme\'s functions.php, header.php and footer.php', 'cleanup-report-generator' ),
                 __( 'Audit of administrator accounts, including application passwords', 'cleanup-report-generator' ),

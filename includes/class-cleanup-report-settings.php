@@ -63,6 +63,7 @@ class Cleanup_Report_Settings {
         register_setting( 'crg_review', 'crg_plugin_recheck', [ 'type' => 'boolean', 'default' => 0, 'sanitize_callback' => static function ( $v ) { return empty( $v ) ? 0 : 1; } ] );
         register_setting( 'crg_review', 'crg_delete_data', [ 'type' => 'boolean', 'default' => 0, 'sanitize_callback' => static function ( $v ) { return empty( $v ) ? 0 : 1; } ] );
         register_setting( 'crg_review', Cleanup_Report_Admin::BUDDYLEADS_OPTION, [ 'type' => 'array', 'default' => [], 'sanitize_callback' => [ __CLASS__, 'sanitize_buddyleads' ] ] );
+        register_setting( 'crg_review', Cleanup_Report_Notifications::OPTION, [ 'type' => 'boolean', 'default' => 1, 'sanitize_callback' => static function ( $v ) { return empty( $v ) ? 0 : 1; } ] );
         register_setting( 'crg_defender', Cleanup_Report_Checklists::DEFENDER_OPTION, [ 'type' => 'array', 'sanitize_callback' => [ 'Cleanup_Report_Checklists', 'sanitize_defender_items' ] ] );
         register_setting( 'crg_blocklists', Cleanup_Report_Checklists::BLOCKLIST_OPTION, [ 'type' => 'array', 'sanitize_callback' => [ 'Cleanup_Report_Checklists', 'sanitize_blocklists' ] ] );
         register_setting( 'crg_optimization', Cleanup_Report_Optimization::CHECKS_OPTION, [ 'type' => 'array', 'sanitize_callback' => [ 'Cleanup_Report_Optimization', 'sanitize_checks' ] ] );
@@ -504,6 +505,11 @@ class Cleanup_Report_Settings {
                     <label><input type="checkbox" name="<?php echo esc_attr( Cleanup_Report_Admin::BUDDYLEADS_OPTION ); ?>[]" value="<?php echo (int) $u->ID; ?>" <?php checked( in_array( (int) $u->ID, $leads, true ) ); ?>> <?php echo esc_html( $u->display_name ); ?> <span class="crg-muted"><?php echo esc_html( $u->user_email ); ?></span></label>
                 <?php endforeach; ?>
             </fieldset>
+
+            <h2 class="title"><?php esc_html_e( 'Review emails', 'cleanup-report-generator' ); ?></h2>
+            <input type="hidden" name="<?php echo esc_attr( Cleanup_Report_Notifications::OPTION ); ?>" value="0">
+            <label><input type="checkbox" name="<?php echo esc_attr( Cleanup_Report_Notifications::OPTION ); ?>" value="1" <?php checked( Cleanup_Report_Notifications::enabled() ); ?>> <?php esc_html_e( 'Email people at each review step', 'cleanup-report-generator' ); ?></label>
+            <p class="description"><?php esc_html_e( 'When a report is submitted or resubmitted for review, every Buddylead ticked above gets an email. When it\'s sent back for revision or approved, the person who submitted it gets one, with the Buddylead\'s notes. Each email links to the report, and a reply goes to the person who took the step. Nobody is emailed about their own step. The emails go out the way this site sends all its mail.', 'cleanup-report-generator' ); ?></p>
             <?php submit_button(); ?>
         </form>
         <?php
@@ -749,7 +755,7 @@ class Cleanup_Report_Settings {
                 </div>
                 <?php self::field( $name, $i, 'hint', __( 'Hint for staff', 'cleanup-report-generator' ), $item['hint'] ?? '', __( 'Edit screen only: where to find it, what to check.', 'cleanup-report-generator' ) ); ?>
                 <?php self::field( $name, $i, 'applied_note', __( 'Report text when applied', 'cleanup-report-generator' ), $item['applied_note'] ?? '', __( 'Used when the report has no note of its own.', 'cleanup-report-generator' ), 'textarea', __( 'Configured to recommended settings.', 'cleanup-report-generator' ) ); ?>
-                <?php self::field( $name, $i, 'progress_note', __( 'Report text when pending', 'cleanup-report-generator' ), $item['progress_note'] ?? '', __( 'Not configured yet. Used when the report has no note of its own.', 'cleanup-report-generator' ), 'textarea', __( 'Not configured yet.', 'cleanup-report-generator' ) ); ?>
+                <?php self::field( $name, $i, 'progress_note', __( 'Report text when already configured', 'cleanup-report-generator' ), $item['progress_note'] ?? '', __( 'Already configured before the cleanup. Used when the report has no note of its own.', 'cleanup-report-generator' ), 'textarea', __( 'Already configured before the cleanup.', 'cleanup-report-generator' ) ); ?>
                 <?php self::field( $name, $i, 'pending_note', __( 'Report text when the member needs to act', 'cleanup-report-generator' ), $item['pending_note'] ?? '', __( 'Tell the member what to do. Used when the report has no note of its own.', 'cleanup-report-generator' ), 'textarea', __( 'e.g. Turn this on in {wp_admin} › Defender.', 'cleanup-report-generator' ) ); ?>
                 <?php self::field( $name, $i, 'link', __( 'Defender screen for this setting', 'cleanup-report-generator' ), $item['link'] ?? '', __( 'Shown in the report as "Visit to configure". {wp_admin} is filled in from the report\'s website URL, e.g. {wp_admin}/admin.php?page=wdf-ip-lockout&view=local-firewall', 'cleanup-report-generator' ), 'text', '{wp_admin}/admin.php?page=wdf-…' ); ?>
                 <?php self::field( $name, $i, 'docs', __( 'Public doc', 'cleanup-report-generator' ), $item['docs'] ?? '', __( 'Optional. Shown in the report as "Public doc", like the team\'s report template.', 'cleanup-report-generator' ), 'url', Cleanup_Report_Checklists::DEFENDER_DOCS . '#…' ); ?>

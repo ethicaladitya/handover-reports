@@ -42,7 +42,7 @@ class Cleanup_Report_Admin {
     ];
 
     /** Bump to run upgrade() once more on every site (stored in the autoloaded option crg_db_version). */
-    const DB_VERSION = 8;
+    const DB_VERSION = 9;
 
     /** The review status this request changed the report to, for the "saved" message. */
     private static $changed_to = '';
@@ -160,7 +160,8 @@ class Cleanup_Report_Admin {
      * One-time fixes for reports saved before 2.1.0, run on the first admin page an editor opens after updating:
      *  - WordPress's post status brought in line with the review status (POST_STATUS), without touching the
      *    modified date; later saves keep them in step through sync_post_status().
-     *  - The old default Verification bullet that named a third-party scanner brand gets the current wording.
+     *  - The old default Verification bullet that named scanner brands (Sucuri SiteCheck, VirusTotal) reads "Verify the
+     *    site against block lists", in every report (DB_VERSION 9; earlier versions only replaced the Sucuri wording).
      *  - The two checklist settings stop loading on every front-end page (see checklists_not_autoloaded()).
      *  - A saved footer starting "© 2026" gets "© {year}", so it stays current (DB_VERSION 2).
      *  - Checklist items still named as before 2.1.0 take the report template's names, in the saved lists and in
@@ -283,7 +284,9 @@ class Cleanup_Report_Admin {
             Cleanup_Report_Checklists::rename_report_labels( $post->ID );
         }
         $text = (string) get_post_meta( $post->ID, 'crg_verification_summary', true );
-        $new  = preg_replace( '#Front-end scan with \S+ SiteCheck and VirusTotal#i', 'Front-end scan with external malware scanners such as VirusTotal', $text );
+        // The Verification bullet that named scanner brands (before 2.1.0 "with Sucuri SiteCheck and VirusTotal", then
+        // "with external malware scanners such as VirusTotal") becomes the generic one (DB_VERSION 9), in every report.
+        $new  = preg_replace( '#Front-end scan with (?:\S+ SiteCheck and VirusTotal|external malware scanners such as VirusTotal)#i', 'Verify the site against block lists', $text );
         if ( $new !== $text ) {
             update_post_meta( $post->ID, 'crg_verification_summary', wp_slash( $new ) );
         }
@@ -298,7 +301,7 @@ class Cleanup_Report_Admin {
         'crg_brand_name', 'crg_brand_logo', 'crg_brand_logo_light', 'crg_brand_primary', 'crg_report_theme', 'crg_cover_glow', 'crg_footer_text',
         'crg_color_success', 'crg_color_warning', 'crg_color_high', 'crg_color_danger', 'crg_color_neutral', 'crg_watermark_text', 'crg_pdf_requires_approval',
         'crg_buddyleads', 'crg_retention_days', 'crg_plugin_recheck', 'crg_delete_data', 'crg_opt_target_mobile', 'crg_opt_target_desktop',
-        'crg_custom_types', 'crg_types_off',
+        'crg_custom_types', 'crg_types_off', Cleanup_Report_Notifications::OPTION,
     ];
 
     /** On the plugin's own screens, load its (non-autoloaded) settings in one query instead of one each. */
@@ -722,8 +725,8 @@ class Cleanup_Report_Admin {
                 self::$changed_to = $new;
                 // History: the step, with the note that goes with it (the Buddylead's when they review, else the writer's).
                 $note_key = in_array( $new, [ 'needs_revision', 'approved' ], true ) ? 'crg_review_notes' : ( 'submitted' === $new ? 'crg_author_notes' : '' );
-                $note     = $note_key && isset( $_POST[ $note_key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $note_key ] ) ) : '';
-                $note     = get_post_meta( $post_id, $note_key, true ) === $note ? '' : $note; // only a note written for this step
+                $posted   = $note_key && isset( $_POST[ $note_key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $note_key ] ) ) : '';
+                $note     = get_post_meta( $post_id, $note_key, true ) === $posted ? '' : $posted; // only a note written for this step
                 self::log( $post_id, 'submitted' === $new && 'needs_revision' === $old ? 'Resubmitted for review' : self::HISTORY_STEPS[ $new ], $note );
                 update_post_meta( $post_id, 'crg_review_status', $new );
                 $stamp = [ 'submitted' => 'submitted', 'approved' => 'reviewed', 'complete' => 'completed' ][ $new ] ?? '';
@@ -731,6 +734,12 @@ class Cleanup_Report_Admin {
                     update_post_meta( $post_id, 'crg_' . $stamp . '_date', current_time( 'mysql' ) );
                     update_post_meta( $post_id, 'crg_' . $stamp . '_by', get_current_user_id() );
                 }
+                // Review emails: Buddyleads on submit; the submitter when it's sent back or approved. The email carries
+                // the notes as they stand (an approval only a note written for it, not the earlier revision notes).
+                if ( $note_key && ! isset( $_POST[ $note_key ] ) ) {
+                    $posted = (string) get_post_meta( $post_id, $note_key, true ); // not on the form: the saved notes
+                }
+                Cleanup_Report_Notifications::status_changed( $post_id, $old, $new, 'approved' === $new ? $note : $posted );
             }
         }
         // An approved report is read-only for Writers: only its status (to Completed) is saved.

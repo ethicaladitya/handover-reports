@@ -754,8 +754,8 @@
 		} );
 		var kind = $list.data( 'kind' ), text;
 		if ( 'defender' === kind ) {
-			/* translators: 1: applied, 2: pending, 3: for the member (counts) */
-			text = sprintf( __( '%1$d applied · %2$d pending · %3$d for the member', 'cleanup-report-generator' ), counts.applied || 0, counts.in_progress || 0, counts.pending || 0 );
+			/* translators: 1: applied, 2: already configured, 3: for the member (counts) */
+			text = sprintf( __( '%1$d applied · %2$d already configured · %3$d for the member', 'cleanup-report-generator' ), counts.applied || 0, counts.in_progress || 0, counts.pending || 0 );
 		} else if ( 'opt' === kind ) {
 			// A checklist field: "3 Yes · 1 No · 2 N/A", in the order of its answer buttons.
 			var parts = [];

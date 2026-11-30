@@ -475,9 +475,9 @@ class Cleanup_Report_Fields {
         $parts = [
             'agent'  => [
                 'title'   => __( 'To be done by agent', 'cleanup-report-generator' ),
-                'help'    => __( '<strong>Applied</strong>: we configured it. <strong>Pending</strong>: not configured yet. <strong>Member to do</strong>: we couldn\'t, so the member has to.', 'cleanup-report-generator' ),
+                'help'    => __( '<strong>Applied</strong>: we configured it. <strong>Already configured</strong>: it was set up before we started. <strong>Member to do</strong>: we couldn\'t, so the member has to.', 'cleanup-report-generator' ),
                 'all'     => [ 'applied', __( 'Mark all applied', 'cleanup-report-generator' ) ],
-                'choices' => [ '' => __( 'Leave out', 'cleanup-report-generator' ), 'applied' => __( 'Applied', 'cleanup-report-generator' ), 'in_progress' => __( 'Pending', 'cleanup-report-generator' ), 'pending' => __( 'Member to do', 'cleanup-report-generator' ) ],
+                'choices' => [ '' => __( 'Leave out', 'cleanup-report-generator' ), 'applied' => __( 'Applied', 'cleanup-report-generator' ), 'in_progress' => __( 'Already configured', 'cleanup-report-generator' ), 'pending' => __( 'Member to do', 'cleanup-report-generator' ) ],
             ],
             'member' => [
                 'title'   => __( 'To be done by member', 'cleanup-report-generator' ),
