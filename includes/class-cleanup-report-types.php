@@ -442,7 +442,7 @@ class Cleanup_Report_Types {
                 'title'  => __( 'Optimization work', 'cleanup-report-generator' ),
                 'fields' => [
                     [ 'key' => 'crg_opt_steps', 'type' => 'editor', 'rows' => 10, 'label' => __( 'Optimization steps', 'cleanup-report-generator' ), 'help' => __( 'What was changed, grouped by plugin or tool (e.g. Elementor, Hummingbird, Smush, Hosting). Shown after "For the site optimization, the following steps were taken:".', 'cleanup-report-generator' ) ],
-                    [ 'key' => 'crg_opt_code', 'type' => 'code', 'rows' => 8, 'path_key' => 'crg_opt_code_path', 'path_placeholder' => 'wp-content/mu-plugins/site-tweaks.php', 'label' => __( 'Code added', 'cleanup-report-generator' ), 'help' => __( 'Optional: custom code added to the site, e.g. an mu-plugin. Shown in full at the end of the report, so it doesn\'t break up the steps.', 'cleanup-report-generator' ) ],
+                    [ 'key' => Cleanup_Report_Optimization::CODES_META, 'type' => 'codes', 'rows' => 8, 'path_placeholder' => 'wp-content/mu-plugins/site-tweaks.php', 'label' => __( 'Code added', 'cleanup-report-generator' ), 'help' => __( 'Optional: custom code added to the site, e.g. an mu-plugin or a snippet in the theme. Add a block for each file. Shown in full at the end of the report, so it doesn\'t break up the steps.', 'cleanup-report-generator' ) ],
                     [ 'key' => 'crg_opt_summary', 'type' => 'editor', 'rows' => 5, 'label' => __( 'Optimization summary', 'cleanup-report-generator' ), 'help' => __( 'Shown under <strong>Optimization result</strong>, after whether the mobile and desktop targets were reached (worked out from the scores).', 'cleanup-report-generator' ) ],
                 ],
             ],
@@ -457,7 +457,6 @@ class Cleanup_Report_Types {
                 'title'  => __( 'Member guidance', 'cleanup-report-generator' ),
                 'fields' => [
                     [ 'key' => 'crg_opt_info', 'type' => 'note', 'label' => __( 'Helpful information about the performance', 'cleanup-report-generator' ), 'help' => __( 'How the score is measured and how to keep it. Leave empty to use the standard text.', 'cleanup-report-generator' ), 'standard' => static function () { return Cleanup_Report_Optimization::default_texts()['info']; } ],
-                    [ 'key' => 'crg_opt_faq', 'type' => 'note', 'label' => __( 'Questions about the score', 'cleanup-report-generator' ), 'help' => __( 'Why mobile is lower, why the target is 80, why scores differ, Core Web Vitals. Leave empty to use the standard text.', 'cleanup-report-generator' ), 'standard' => static function () { return Cleanup_Report_Optimization::default_texts()['faq']; } ],
                 ],
             ],
         ];

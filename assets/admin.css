@@ -1324,6 +1324,21 @@
 .crg-code-field .crg-field {
 	margin-bottom: 10px;
 }
+.crg-code-row {
+	border: 1px solid var(--crg-border, #dcdcde);
+	border-radius: 4px;
+	padding: 10px 12px 12px;
+	margin: 0 0 10px;
+}
+.crg-code-row-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+.crg-code-row input[type="text"] {
+	width: 100%;
+	margin-bottom: 8px;
+}
 
 /* ---------- narrow screens: wide tables scroll sideways inside their box instead of squeezing their inputs */
 @media (max-width: 782px) {

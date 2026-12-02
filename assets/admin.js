@@ -137,6 +137,7 @@
 
 		initComponents();
 		initScores();
+		initCodes();
 		initTables();
 		initPluginCheck();
 		initChecklists();
@@ -173,7 +174,7 @@
 		/* Approved report, Writer: everything read-only except the Review box (to mark it Completed). */
 		if ( $( 'body' ).hasClass( 'crg-locked' ) ) {
 			$( '#title, .postbox[id^="crg_box_"] :input' ).not( '#crg_box_export :input' ).prop( 'disabled', true );
-			$( '.crg-shot-add, .crg-component-add, .crg-score-add, .crg-copy-pre, .crg-pc-run, .crg-set-all, .crg-use-std' ).prop( 'disabled', true );
+			$( '.crg-shot-add, .crg-component-add, .crg-score-add, .crg-code-add, .crg-code-remove, .crg-copy-pre, .crg-pc-run, .crg-set-all, .crg-use-std' ).prop( 'disabled', true );
 			$( document ).on( 'tinymce-editor-init', function ( e, editor ) {
 				editor.mode.set( 'readonly' );
 			} );
@@ -422,6 +423,34 @@
 	/** 67.25, 85: up to two decimals. Mirrors format_avg(). */
 	function formatAvg( n ) {
 		return null === n ? '—' : String( Math.round( n * 100 ) / 100 );
+	}
+
+	/* Code added (Website optimization): as many code blocks as needed, each a file and its code. */
+	function initCodes() {
+		$( '.crg-codes' ).each( function () {
+			var $box = $( this ), $rows = $box.find( '.crg-code-rows' ), $add = $box.find( '.crg-code-add' );
+			var max = parseInt( $add.data( 'max' ), 10 ) || 20;
+			var next = $rows.children( '.crg-code-row' ).length;
+			var sync = function () {
+				$add.prop( 'disabled', $box.closest( '.crg-locked' ).length > 0 || $rows.children( '.crg-code-row' ).length >= max );
+			};
+			$add.on( 'click', function () {
+				var html = $box.find( 'template.crg-code-template' ).html().replace( /__i__/g, String( next++ ) );
+				var $row = $( html ).appendTo( $rows );
+				$row.find( 'input' ).first().trigger( 'focus' );
+				sync();
+			} );
+			$rows.on( 'click', '.crg-code-remove', function () {
+				var $row = $( this ).closest( '.crg-code-row' );
+				if ( $rows.children( '.crg-code-row' ).length > 1 ) {
+					$row.remove();
+				} else {
+					$row.find( 'input, textarea' ).val( '' ); // the last block is emptied, so the field stays visible
+				}
+				sync();
+			} );
+			sync();
+		} );
 	}
 
 	function initScores() {

@@ -94,7 +94,8 @@ $checklist = static function ( $phase, array $rows ) use ( $opt, $images, $h2 ) 
     <?php endforeach; ?>
 </tr></table>
 
-<table class="kpis"><tr>
+<table class="kpis four"><tr>
+    <td><div class="kpi"><div class="n"><?php echo $all_measured ? (int) $reached_n . ' / ' . count( $devices ) : '—'; ?></div><div class="l"><?php esc_html_e( 'Average targets reached', 'cleanup-report-generator' ); ?></div></div></td>
     <td><div class="kpi"><div class="n"><?php echo esc_html( $gain( 'mobile' ) ); ?></div><div class="l"><?php esc_html_e( 'Mobile score change', 'cleanup-report-generator' ); ?></div></div></td>
     <td><div class="kpi"><div class="n"><?php echo esc_html( $gain( 'desktop' ) ); ?></div><div class="l"><?php esc_html_e( 'Desktop score change', 'cleanup-report-generator' ); ?></div></div></td>
     <td><div class="kpi"><div class="n"><?php echo count( $opt['pages'] ); ?></div><div class="l"><?php echo esc_html( _n( 'Page tested', 'Pages tested', count( $opt['pages'] ), 'cleanup-report-generator' ) ); ?></div></div></td>
@@ -115,27 +116,30 @@ $checklist = static function ( $phase, array $rows ) use ( $opt, $images, $h2 ) 
     <?php if ( $opt['pages'] ) : ?>
     <table class="grid scores">
         <thead>
-            <tr><th style="width:40%"><?php esc_html_e( 'Page', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Mobile before', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Mobile after', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Desktop before', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Desktop after', 'cleanup-report-generator' ); ?></th></tr>
+            <tr class="group"><th style="width:40%"></th><th colspan="4"><?php esc_html_e( 'Individual page scores for mobile & desktop', 'cleanup-report-generator' ); ?></th></tr>
+            <tr><th><?php esc_html_e( 'Page', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Mobile before', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Mobile after', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Desktop before', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Desktop after', 'cleanup-report-generator' ); ?></th></tr>
         </thead>
         <tbody>
         <?php foreach ( $opt['pages'] as $page ) : ?>
             <tr>
                 <td class="name"><?php echo esc_html( preg_replace( '#^https?://(www\.)?#', '', $page['url'] ) ); ?></td>
                 <?php foreach ( [ 'mobile_before', 'mobile_after', 'desktop_before', 'desktop_after' ] as $col ) : ?>
-                    <td><?php echo null === $page[ $col ] ? '<span class="muted">—</span>' : '<span class="pill ' . esc_attr( $band( $page[ $col ] ) ) . '">' . (int) $page[ $col ] . '</span>'; ?></td>
+                    <td><?php echo null === $page[ $col ] ? '<span class="muted">—</span>' : (int) $page[ $col ]; // plain: the targets apply to the averages, not to each page ?></td>
                 <?php endforeach; ?>
             </tr>
         <?php endforeach; ?>
             <tr class="avg">
-                <td class="name"><?php esc_html_e( 'Average', 'cleanup-report-generator' ); ?></td>
+                <td class="name"><?php esc_html_e( 'Average Page Score', 'cleanup-report-generator' ); ?></td>
                 <?php foreach ( [ 'mobile_before', 'mobile_after', 'desktop_before', 'desktop_after' ] as $col ) :
-                    $a = $avg[ $col ]; ?>
-                    <td><?php if ( null === $a['avg'] ) : ?><span class="muted">—</span><?php else : ?><strong><?php echo esc_html( call_user_func( $fmt, $a['avg'] ) ); ?></strong><div class="muted" style="font-size:7pt"><?php echo (int) $a['sum'] . ' / ' . (int) $a['count']; ?></div><?php endif; ?></td>
+                    $a = $avg[ $col ];
+                    // Only the averages after the work are coloured, against their target: green reached, amber not.
+                    $hit = '_after' === substr( $col, -6 ) ? $reached[ substr( $col, 0, -6 ) ] : null; ?>
+                    <td><?php if ( null === $a['avg'] ) : ?><span class="muted">—</span><?php else : ?><span class="avgscore<?php echo null === $hit ? '' : ( $hit ? ' ok' : ' rec' ); ?>"><?php echo esc_html( call_user_func( $fmt, $a['avg'] ) ); ?></span><div class="muted" style="font-size:7pt"><?php echo (int) $a['sum'] . ' / ' . (int) $a['count']; ?></div><?php endif; ?></td>
                 <?php endforeach; ?>
             </tr>
         </tbody>
     </table>
-    <p class="muted" style="font-size:7.5pt"><?php esc_html_e( '* Score calculated by the sum of the individual pages\' score divided by the number of selected pages. Score calculated using a VPN to the closest server location.', 'cleanup-report-generator' ); ?><?php if ( $opt['json_link'] ) : ?> <?php echo wp_kses( sprintf( /* translators: 1: link to the shared JSON, 2: link to the Lighthouse viewer */ __( 'To view the data before the optimization, open the <a href="%1$s">shared JSON</a> in the <a href="%2$s">Lighthouse viewer</a>.', 'cleanup-report-generator' ), esc_url( $opt['json_link'] ), esc_url( Cleanup_Report_Optimization::LIGHTHOUSE ) ), [ 'a' => [ 'href' => [] ] ] ); ?><?php endif; ?></p>
+    <p class="muted" style="font-size:7.5pt"><?php echo esc_html( sprintf( /* translators: 1: mobile target score, 2: desktop target score */ __( 'The targets apply to the average page score, not to each page: mobile %1$d, desktop %2$d. A green average reached its target, an amber one didn\'t.', 'cleanup-report-generator' ), (int) $targets['mobile'], (int) $targets['desktop'] ) ); ?><br><?php esc_html_e( '* Score calculated by the sum of the individual pages\' score divided by the number of selected pages. Score calculated using a VPN to the closest server location.', 'cleanup-report-generator' ); ?><?php if ( $opt['json_link'] ) : ?> <?php echo wp_kses( sprintf( /* translators: 1: link to the shared JSON, 2: link to the Lighthouse viewer */ __( 'To view the data before the optimization, open the <a href="%1$s">shared JSON</a> in the <a href="%2$s">Lighthouse viewer</a>.', 'cleanup-report-generator' ), esc_url( $opt['json_link'] ), esc_url( Cleanup_Report_Optimization::LIGHTHOUSE ) ), [ 'a' => [ 'href' => [] ] ] ); ?><?php endif; ?></p>
     <?php else : ?>
         <div class="box soft muted"><?php esc_html_e( 'No scores entered.', 'cleanup-report-generator' ); ?></div>
     <?php endif; ?>
@@ -153,13 +157,25 @@ $checklist = static function ( $phase, array $rows ) use ( $opt, $images, $h2 ) 
     <div class="head"><?php echo wp_kses_post( $h2( 'steps' ) ); ?>
     <div class="sub"><?php esc_html_e( 'For the site optimization, the following steps were taken:', 'cleanup-report-generator' ); ?></div></div>
     <?php echo wp_kses_post( $opt['steps'] ); ?>
-    <?php if ( '' !== trim( $opt['code'] ) ) : ?>
+    <?php if ( $codes ) :
+        $paths = array_values( array_filter( array_column( $codes, 'path' ), 'strlen' ) );
+        $files = implode( ', ', array_map( static function ( $p ) { return '<code>' . esc_html( $p ) . '</code>'; }, $paths ) ); ?>
         <div class="box soft keep" style="margin-top:6pt"><?php
-        echo $opt['code_path']
-            /* translators: %s: file the code was added to */
-            ? wp_kses( sprintf( __( 'We also added custom code to the site, in <code>%s</code>.', 'cleanup-report-generator' ), esc_html( $opt['code_path'] ) ), [ 'code' => [] ] )
-            : esc_html__( 'We also added custom code to the site.', 'cleanup-report-generator' );
-        ?> <?php echo wp_kses( __( 'It\'s shown in full in <strong>Code added to your site</strong>, at the end of this report.', 'cleanup-report-generator' ), [ 'strong' => [] ] ); ?></div>
+        if ( 1 === count( $codes ) ) {
+            echo $paths
+                /* translators: %s: file the code was added to */
+                ? wp_kses( sprintf( __( 'We also added custom code to the site, in %s.', 'cleanup-report-generator' ), $files ), [ 'code' => [] ] )
+                : esc_html__( 'We also added custom code to the site.', 'cleanup-report-generator' );
+            ?> <?php echo wp_kses( __( 'It\'s shown in full in <strong>Code added to your site</strong>, at the end of this report.', 'cleanup-report-generator' ), [ 'strong' => [] ] );
+        } else {
+            echo $paths
+                /* translators: 1: number of code blocks, 2: files the code was added to */
+                ? wp_kses( sprintf( __( 'We also added %1$d pieces of custom code to the site, in %2$s.', 'cleanup-report-generator' ), count( $codes ), $files ), [ 'code' => [] ] )
+                /* translators: %d: number of code blocks */
+                : esc_html( sprintf( __( 'We also added %d pieces of custom code to the site.', 'cleanup-report-generator' ), count( $codes ) ) );
+            ?> <?php echo wp_kses( __( 'They\'re shown in full in <strong>Code added to your site</strong>, at the end of this report.', 'cleanup-report-generator' ), [ 'strong' => [] ] );
+        }
+        ?></div>
     <?php endif; ?>
 </div>
 <?php endif; ?>
@@ -204,7 +220,7 @@ $checklist = static function ( $phase, array $rows ) use ( $opt, $images, $h2 ) 
 <div class="sec">
     <div class="keep"><?php echo wp_kses_post( $h2( 'info' ) ); ?>
     <?php echo wp_kses_post( $note_html( $opt['info'] ?: $opt_defaults['info'] ) ); ?></div>
-    <div class="box soft"><?php echo wp_kses_post( $note_html( $opt['faq'] ?: $opt_defaults['faq'] ) ); ?></div>
+    <div class="box soft"><?php echo wp_kses_post( $opt_defaults['faq'] ); // the team's fixed texts: always printed ?></div>
 
     <div class="closing keep">
         <div class="t"><?php echo esc_html( sprintf( /* translators: %s: brand name */ __( 'Thank you for trusting %s.', 'cleanup-report-generator' ), $data['brand']['name'] ) ); ?></div>
@@ -220,7 +236,15 @@ $checklist = static function ( $phase, array $rows ) use ( $opt, $images, $h2 ) 
 <!-- ======================= CODE ======================= -->
 <div class="sec">
     <div class="head"><?php echo wp_kses_post( $h2( 'code' ) ); ?>
-    <div class="sub"><?php echo $opt['code_path'] ? wp_kses( sprintf( /* translators: %s: file the code was added to */ __( 'Added as <code>%s</code>.', 'cleanup-report-generator' ), esc_html( $opt['code_path'] ) ), [ 'code' => [] ] ) : esc_html__( 'Added to your site during the optimization.', 'cleanup-report-generator' ); ?></div></div>
-    <pre class="code"><?php echo esc_html( str_replace( "\t", '    ', $opt['code'] ) ); ?></pre>
+    <?php if ( 1 === count( $codes ) ) : ?>
+    <div class="sub"><?php echo '' !== $codes[0]['path'] ? wp_kses( sprintf( /* translators: %s: file the code was added to */ __( 'Added as <code>%s</code>.', 'cleanup-report-generator' ), esc_html( $codes[0]['path'] ) ), [ 'code' => [] ] ) : esc_html__( 'Added to your site during the optimization.', 'cleanup-report-generator' ); ?></div></div>
+    <pre class="code"><?php echo esc_html( str_replace( "\t", '    ', $codes[0]['code'] ) ); ?></pre>
+    <?php else : ?>
+    <div class="sub"><?php esc_html_e( 'Added to your site during the optimization.', 'cleanup-report-generator' ); ?></div></div>
+        <?php foreach ( $codes as $i => $code ) : ?>
+            <h3><?php echo '' !== $code['path'] ? '<code>' . esc_html( $code['path'] ) . '</code>' : esc_html( sprintf( /* translators: %d: number of the code block */ __( 'Code %d', 'cleanup-report-generator' ), $i + 1 ) ); ?></h3>
+            <pre class="code"><?php echo esc_html( str_replace( "\t", '    ', $code['code'] ) ); ?></pre>
+        <?php endforeach; ?>
+    <?php endif; ?>
 </div>
 <?php endif; ?>

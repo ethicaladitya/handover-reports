@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.3
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,13 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.6.0 =
+Website optimization reports (the malware cleanup report is unchanged):
+* Code added to the site: as many code blocks as needed, each with its file. Reports with one block keep it.
+* Scores: individual page scores are no longer coloured; only the average page scores after the work are, against their targets (green reached, amber not), with a note that the targets apply to the averages. The score columns have the heading "Individual page scores for mobile & desktop", and the last row reads "Average Page Score".
+* Cover: no report ID, no status chip and no "Targets reached" figure: whether the targets were reached is explained in the report (At a glance shows "Average targets reached").
+* The questions about the score (why mobile is lower, why target 80 for mobile, why scores differ, Core Web Vitals "Failed") are fixed texts in the team's template wording, always printed; reports can no longer replace them.
 
 = 2.5.3 =
 * The plugin's cache (trimmed logos and the PDF fonts) is kept in wp-content/cache/cleanup-report-generator instead of uploads/crg-cache; the old folder is deleted on update. Fonts use the system temp folder only if wp-content/cache can't be written. Uninstall removes the new folder too.
