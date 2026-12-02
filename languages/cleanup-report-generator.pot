@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Handover – Service Reports for Agencies 2.5.3\n"
+"Project-Id-Version: Handover – Service Reports for Agencies 2.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cleanup-report-generator\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T08:39:47+00:00\n"
+"POT-Creation-Date: 2026-12-02T15:25:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cleanup-report-generator\n"
@@ -56,7 +56,7 @@ msgstr ""
 
 #: includes/class-cleanup-report-admin.php:67
 #: includes/class-cleanup-report-settings.php:402
-#: templates/parts/cover.php:40
+#: templates/parts/cover.php:43
 #: templates/types/generic.php:40
 msgid "Completed"
 msgstr ""
@@ -177,7 +177,7 @@ msgstr ""
 #: includes/class-cleanup-report-admin.php:509
 #: includes/class-cleanup-report-admin.php:511
 #: includes/class-cleanup-report-plugin.php:82
-#: templates/parts/head.php:224
+#: templates/parts/head.php:229
 msgid "Download PDF"
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr ""
 #: includes/class-cleanup-report-type-builder.php:726
 #: templates/types/malware-cleanup-body.php:169
 #: templates/types/malware-cleanup-body.php:201
-#: assets/admin.js:652
+#: assets/admin.js:681
 msgid "Status"
 msgstr ""
 
@@ -658,14 +658,14 @@ msgstr ""
 
 #: includes/class-cleanup-report-cpt.php:12
 #: includes/class-cleanup-report-cpt.php:13
-#: includes/class-cleanup-report-types.php:495
-#: includes/class-cleanup-report-types.php:505
-#: includes/class-cleanup-report-types.php:639
+#: includes/class-cleanup-report-types.php:494
+#: includes/class-cleanup-report-types.php:504
+#: includes/class-cleanup-report-types.php:638
 msgid "Add report"
 msgstr ""
 
 #: includes/class-cleanup-report-cpt.php:14
-#: templates/parts/head.php:223
+#: templates/parts/head.php:228
 msgid "Edit report"
 msgstr ""
 
@@ -725,8 +725,8 @@ msgstr ""
 #: includes/class-cleanup-report-fields.php:222
 #: includes/class-cleanup-report-fields.php:407
 #: includes/class-cleanup-report-fields.php:636
-#: assets/admin.js:350
-#: assets/admin.js:565
+#: assets/admin.js:351
+#: assets/admin.js:594
 msgid "Edit as text"
 msgstr ""
 
@@ -746,8 +746,8 @@ msgstr ""
 
 #: includes/class-cleanup-report-fields.php:266
 #: includes/class-cleanup-report-settings.php:690
-#: assets/admin.js:261
-#: assets/admin.js:443
+#: assets/admin.js:262
+#: assets/admin.js:472
 msgid "Drag to reorder"
 msgstr ""
 
@@ -800,9 +800,10 @@ msgid "Choose"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:286
+#: includes/class-cleanup-report-fields.php:668
 #: includes/class-cleanup-report-type-builder.php:564
-#: assets/admin.js:270
-#: assets/admin.js:449
+#: assets/admin.js:271
+#: assets/admin.js:478
 msgid "Remove"
 msgstr ""
 
@@ -835,7 +836,7 @@ msgstr ""
 #: includes/class-cleanup-report-fields.php:313
 #: templates/types/malware-cleanup-body.php:22
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:266
+#: assets/admin.js:267
 msgid "Critical"
 msgstr ""
 
@@ -852,14 +853,14 @@ msgstr ""
 #: includes/class-cleanup-report-fields.php:316
 #: templates/types/malware-cleanup-body.php:23
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:268
+#: assets/admin.js:269
 msgid "Medium"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:317
 #: templates/types/malware-cleanup-body.php:24
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:269
+#: assets/admin.js:270
 msgid "Low"
 msgstr ""
 
@@ -880,7 +881,7 @@ msgid "On the member's server, in the WordPress folder, run:"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:332
-#: assets/admin.js:625
+#: assets/admin.js:654
 msgid "Copy"
 msgstr ""
 
@@ -922,24 +923,24 @@ msgstr ""
 #: includes/class-cleanup-report-settings.php:576
 #: templates/types/malware-cleanup-body.php:215
 #: templates/types/malware-cleanup-body.php:224
-#: assets/admin.js:652
+#: assets/admin.js:681
 msgid "Plugin / theme"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:385
-#: assets/admin.js:652
+#: assets/admin.js:681
 msgid "Version"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:385
 #: templates/types/malware-cleanup-body.php:84
-#: assets/admin.js:264
+#: assets/admin.js:265
 msgid "Issue"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:385
 #: templates/types/malware-cleanup-body.php:84
-#: assets/admin.js:265
+#: assets/admin.js:266
 msgid "Severity"
 msgstr ""
 
@@ -991,7 +992,7 @@ msgstr ""
 #: includes/class-cleanup-report-fields.php:455
 #: includes/class-cleanup-report-fields.php:473
 #: includes/class-cleanup-report-fields.php:538
-#: includes/class-cleanup-report-fields.php:675
+#: includes/class-cleanup-report-fields.php:713
 msgid "Add them in Settings"
 msgstr ""
 
@@ -1026,7 +1027,7 @@ msgstr ""
 #: includes/class-cleanup-report-fields.php:480
 #: includes/class-cleanup-report-fields.php:486
 #: includes/class-cleanup-report-fields.php:544
-#: includes/class-cleanup-report-fields.php:682
+#: includes/class-cleanup-report-fields.php:720
 msgid "Leave out"
 msgstr ""
 
@@ -1070,7 +1071,7 @@ msgstr ""
 
 #: includes/class-cleanup-report-fields.php:510
 #: includes/class-cleanup-report-fields.php:549
-#: includes/class-cleanup-report-fields.php:682
+#: includes/class-cleanup-report-fields.php:720
 msgid "Not in the report"
 msgstr ""
 
@@ -1173,7 +1174,7 @@ msgid "Targets: <strong>mobile %1$d</strong>, <strong>desktop %2$d</strong> (ave
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:611
-#: assets/admin.js:444
+#: assets/admin.js:473
 msgid "Page URL"
 msgstr ""
 
@@ -1194,7 +1195,6 @@ msgid "No pages yet. Add each page you tested on PageSpeed Insights, with its mo
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:616
-#: templates/types/site-optimization-body.php:130
 msgid "Average"
 msgstr ""
 
@@ -1213,52 +1213,58 @@ msgid "Add page"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:649
+#: includes/class-cleanup-report-fields.php:667
 msgid "File"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:650
+#: includes/class-cleanup-report-fields.php:671
 #: includes/class-cleanup-report-type-builder.php:44
 msgid "Code"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:670
+#: includes/class-cleanup-report-fields.php:689
+msgid "Add another code block"
+msgstr ""
+
+#: includes/class-cleanup-report-fields.php:708
 msgid "The report colours each answer: green when it's the good one (e.g. <em>No</em> console errors), red when it isn't, and grey for N/A. Click a selected answer again to leave the test out of the report."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:672
+#: includes/class-cleanup-report-fields.php:710
 msgid "Same answers as before"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:675
+#: includes/class-cleanup-report-fields.php:713
 msgid "No items are set up."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:680
+#: includes/class-cleanup-report-fields.php:718
 msgid "Note (optional)"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:685
+#: includes/class-cleanup-report-fields.php:723
 msgid "Edit the list"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:697
-#: includes/class-cleanup-report-render.php:262
+#: includes/class-cleanup-report-fields.php:735
+#: includes/class-cleanup-report-render.php:260
 #: includes/class-cleanup-report-settings.php:335
 #: includes/class-cleanup-report-type-builder.php:387
-#: templates/types/site-optimization-body.php:185
+#: templates/types/site-optimization-body.php:201
 msgid "Yes"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:697
-#: includes/class-cleanup-report-render.php:262
-#: includes/class-cleanup-report-render.php:265
+#: includes/class-cleanup-report-fields.php:735
+#: includes/class-cleanup-report-render.php:260
+#: includes/class-cleanup-report-render.php:263
 #: includes/class-cleanup-report-settings.php:335
 #: includes/class-cleanup-report-type-builder.php:387
-#: templates/types/site-optimization-body.php:185
+#: templates/types/site-optimization-body.php:201
 msgid "No"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:697
+#: includes/class-cleanup-report-fields.php:735
 #: templates/types/malware-cleanup-body.php:172
 msgid "N/A"
 msgstr ""
@@ -1372,184 +1378,186 @@ msgstr ""
 msgid "Sent by the report plugin on this site. Administrators can turn these emails off in Reports › Settings › Review: %s"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:31
+#: includes/class-cleanup-report-optimization.php:33
 msgid "Is Mobile and Desktop Menu working?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:32
+#: includes/class-cleanup-report-optimization.php:34
 msgid "Is there any browser console error?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:33
+#: includes/class-cleanup-report-optimization.php:35
 msgid "Are there any responsive issues?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:33
+#: includes/class-cleanup-report-optimization.php:35
 msgid "Switch to mobile view and test the selected pages."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:34
+#: includes/class-cleanup-report-optimization.php:36
 msgid "Is there any visible layout issue?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:35
+#: includes/class-cleanup-report-optimization.php:37
 msgid "Is there any visible CLS?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:35
+#: includes/class-cleanup-report-optimization.php:37
 msgid "Layout shift: content moving while the page loads."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:36
+#: includes/class-cleanup-report-optimization.php:38
 msgid "Can you select product variation?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:36
-#: includes/class-cleanup-report-optimization.php:37
+#: includes/class-cleanup-report-optimization.php:38
+#: includes/class-cleanup-report-optimization.php:39
 msgid "Shops only; N/A otherwise."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:37
+#: includes/class-cleanup-report-optimization.php:39
 msgid "Can you add products to cart?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:38
+#: includes/class-cleanup-report-optimization.php:40
 msgid "Are checkout functionalities working? (checkout page, information filling, shipping and payment options)"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:38
+#: includes/class-cleanup-report-optimization.php:40
 msgid "No purchase is made in this step. Shops only; N/A otherwise."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:40
-#: includes/class-cleanup-report-optimization.php:41
+#: includes/class-cleanup-report-optimization.php:42
+#: includes/class-cleanup-report-optimization.php:43
 msgid "Backup completed?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:40
+#: includes/class-cleanup-report-optimization.php:42
 msgid "Under the Hub › Click the site › Hosting › Backups with the comment \"pre-optimization backup\"."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:40
+#: includes/class-cleanup-report-optimization.php:42
 msgid "Under the Hub › Click the site › Hosting › Backups with the comment \"post-optimization backup\"."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:41
+#: includes/class-cleanup-report-optimization.php:43
 msgid "Backup taken before the optimization."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:41
+#: includes/class-cleanup-report-optimization.php:43
 msgid "Backup taken after the optimization."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:42
+#: includes/class-cleanup-report-optimization.php:44
 msgid "Is the site using Cloudflare?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:43
+#: includes/class-cleanup-report-optimization.php:45
 msgid "Any other issues noticed?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:44
+#: includes/class-cleanup-report-optimization.php:46
 msgid "Any functionality highlighted in the initial response?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:44
+#: includes/class-cleanup-report-optimization.php:46
 msgid "Something the member asked us to check in their request."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:164
+#: includes/class-cleanup-report-optimization.php:202
 msgid "WPMU DEV services will focus on increasing your website score. For that, we use different pages and generate the average score using a simple formula:"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:164
+#: includes/class-cleanup-report-optimization.php:202
 msgid "We focus on increasing your website score. For that, we use different pages and generate the average score using a simple formula:"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:165
+#: includes/class-cleanup-report-optimization.php:203
 msgid "Run the test multiple times;"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:165
+#: includes/class-cleanup-report-optimization.php:203
 msgid "Remove the top and lowest score;"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:165
+#: includes/class-cleanup-report-optimization.php:203
 msgid "Sum the average result for the tested pages."
 msgstr ""
 
 #. translators: %s: link to the optimization video playlist
-#: includes/class-cleanup-report-optimization.php:168
+#: includes/class-cleanup-report-optimization.php:206
 #, php-format
 msgid "The above is described in our <a href=\"%s\">optimization playlist</a>. It gives you a more accurate result, since the performance score only takes into account the page tested, not the full site."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:169
+#: includes/class-cleanup-report-optimization.php:207
 msgid "This gives you a more accurate result, since the performance score only takes into account the page tested, not the full site."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:170
+#: includes/class-cleanup-report-optimization.php:208
 msgid "To maintain a good score on your website, it is important to:"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:172
+#: includes/class-cleanup-report-optimization.php:210
 msgid "Avoid duplicate plugins for the same task;"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:173
+#: includes/class-cleanup-report-optimization.php:211
 msgid "Keep your pages light, with the relevant information only: it reduces the number of elements the browser needs to handle;"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:174
+#: includes/class-cleanup-report-optimization.php:212
 msgid "Wait for the cache to be generated before running the tests: a lower score is expected if the cache is not being hit;"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:175
+#: includes/class-cleanup-report-optimization.php:213
 msgid "Avoid animations above the fold (what is visible when the page loads)."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:177
+#: includes/class-cleanup-report-optimization.php:216
 msgid "Why is the mobile score lower?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:178
-msgid "Mobiles have fewer hardware and software resources, which reflects directly on the browser's performance. Any metric used in performance tests affects the score more drastically."
+#: includes/class-cleanup-report-optimization.php:217
+msgid "Mobiles have fewer hardware & software resources, which reflects directly on the browser's performance. It makes any metric used in performance tests affect the scores more drastically."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:179
+#: includes/class-cleanup-report-optimization.php:218
 msgid "Why target 80 for mobile?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:180
-msgid "Google considers anything 90+ a good score, but it also explains that a good score doesn't mean a good user experience: Google uses the 75th percentile as the goal for a page to work well for the majority of users."
+#. translators: %s: URL of Google's documentation on the 75th percentile
+#: includes/class-cleanup-report-optimization.php:220
+#, php-format
+msgid "Google specifies anything 90+ as a good score, but it also explains in <a href=\"%s\">this documentation</a> that a good score doesn't mean a good user experience: Google defines the 75th percentile as the goal for a page to work well for the majority of users."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:181
-msgid "Why is my score different from the ones in this report?"
+#: includes/class-cleanup-report-optimization.php:221
+msgid "Why is my score different from the ones included in the report?"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:182
-msgid "There are many reasons for a score to change, but the most common are:"
+#: includes/class-cleanup-report-optimization.php:222
+msgid "There are many reasons for your score to change, but the most common are:"
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:184
-msgid "<strong>Location:</strong> Google uses your location to decide where the page is tested from. There are 3 networks (Asia, North America and Europe); it doesn't specify the countries. We use a connection to the location closest to your server, so testing from a different location can give a different result. Cloudflare or another CDN can help make results more stable."
+#: includes/class-cleanup-report-optimization.php:224
+msgid "<strong>Location:</strong> Google uses your location to determine where the page is tested from. There are 3 networks, Asia, North America and Europe; it doesn't specify the countries. We use a connection to the location closest to your server, but if you are in a different location it can cause some difference in the result. Using Cloudflare or any other CDN provider can help to have a more stable result."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:185
-msgid "<strong>Big changes in the website:</strong> the optimization is done on the website as it is. Changing the layout or the settings we defined can affect the score."
+#: includes/class-cleanup-report-optimization.php:225
+msgid "<strong>Big changes in the website:</strong> the optimization is done on the website as it is. Changing the layout or modifying the settings we defined can affect the score."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:187
-msgid "Core Web Vitals say \"Failed\""
+#: includes/class-cleanup-report-optimization.php:227
+msgid "Core Web Vitals metrics say \"Failed\""
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:188
-msgid "Core Web Vitals can say \"Failed\" even after optimization and a good PageSpeed Insights (PSI) score. PSI simulates the user experience, while Core Web Vitals rely on real user data: it can take 28+ days for them to update, and a good PSI score doesn't guarantee passing Core Web Vitals because real-world conditions differ."
+#: includes/class-cleanup-report-optimization.php:228
+msgid "Core Web Vitals metrics can say \"Failed\" even after website optimization and a good PageSpeed Insights (PSI) score. While PSI simulates user experience, Core Web Vitals rely on real user data. Even after optimization, it can take 28+ days for these metrics to update. A good PSI score doesn't guarantee passing Core Web Vitals, because real-world conditions can differ."
 msgstr ""
 
-#: includes/class-cleanup-report-optimization.php:189
-msgid "Two key factors are server location (is it close to your audience?) and traffic (is there enough data for Google to assess?). If these are addressed and Core Web Vitals still fail, further investigation is needed: a deeper look at real user performance data and field data issues, and possibly structural changes to the website."
+#: includes/class-cleanup-report-optimization.php:229
+msgid "Two key factors to consider are server location (is it close to your target audience?) and website traffic (is there enough data for Google to assess?). If these are addressed and Core Web Vitals still fail, further investigation is needed. This might involve deeper analysis of real user performance data, checking for specific field data issues and considering structural changes in the website."
 msgstr ""
 
 #. translators: %s: what the server is missing, e.g. "the PHP gd extension and the PHP dom extension"
@@ -1896,107 +1904,107 @@ msgstr ""
 msgid "Third-party hosting"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:264
+#: includes/class-cleanup-report-render.php:262
 msgid "Hosting Type"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:264
+#: includes/class-cleanup-report-render.php:262
 msgid "Hosting type"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:265
+#: includes/class-cleanup-report-render.php:263
 msgid "Are backups created before and after the cleanup?"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:265
+#: includes/class-cleanup-report-render.php:263
 msgid "Backups before and after the cleanup"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:265
+#: includes/class-cleanup-report-render.php:263
 msgid "Yes, before and after"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:265
+#: includes/class-cleanup-report-render.php:263
 msgid "Before the cleanup only"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:265
+#: includes/class-cleanup-report-render.php:263
 msgid "After the cleanup only"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:266
+#: includes/class-cleanup-report-render.php:264
 msgid "Any sFTP/SSH accounts present?"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:266
+#: includes/class-cleanup-report-render.php:264
 msgid "sFTP/SSH accounts"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:269
+#: includes/class-cleanup-report-render.php:267
 msgid "HUB team member"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:269
+#: includes/class-cleanup-report-render.php:267
 msgid "Hub team member"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:327
+#: includes/class-cleanup-report-render.php:325
 msgid "Success"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:327
+#: includes/class-cleanup-report-render.php:325
 msgid "Done, Applied, Low"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:328
+#: includes/class-cleanup-report-render.php:326
 msgid "Warning"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:328
+#: includes/class-cleanup-report-render.php:326
 msgid "Recommended, Medium, Pending actions box"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:329
+#: includes/class-cleanup-report-render.php:327
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:267
+#: assets/admin.js:268
 msgid "High"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:329
+#: includes/class-cleanup-report-render.php:327
 msgid "High severity"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:330
+#: includes/class-cleanup-report-render.php:328
 msgid "Danger"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:330
+#: includes/class-cleanup-report-render.php:328
 msgid "Required, Pending, Critical"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:331
+#: includes/class-cleanup-report-render.php:329
 msgid "Neutral"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:331
+#: includes/class-cleanup-report-render.php:329
 #: templates/types/malware-cleanup-body.php:204
 msgid "In place"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:336
+#: includes/class-cleanup-report-render.php:334
 msgid "Subtle"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:336
+#: includes/class-cleanup-report-render.php:334
 msgid "Balanced"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:336
+#: includes/class-cleanup-report-render.php:334
 msgid "Bold"
 msgstr ""
 
 #. translators: %s: the website's domain, e.g. example.com. Keep the line breaks, the "•" bullets and the CAPITALS: headings.
-#: includes/class-cleanup-report-render.php:443
+#: includes/class-cleanup-report-render.php:441
 #, php-format
 msgid ""
 "IMPORTANT: Because of the malware, your site's SEO may be affected and Google may show unwanted content for it.\n"
@@ -2010,7 +2018,7 @@ msgid ""
 msgstr ""
 
 #. translators: keep the "•" bullets and line breaks.
-#: includes/class-cleanup-report-render.php:446
+#: includes/class-cleanup-report-render.php:444
 msgid ""
 "• Configure and force two-factor authentication with WPMU DEV Defender\n"
 "• Keep your plugins and theme updated with WPMU DEV Automate\n"
@@ -2020,7 +2028,7 @@ msgid ""
 msgstr ""
 
 #. translators: keep the "•" bullets and line breaks.
-#: includes/class-cleanup-report-render.php:448
+#: includes/class-cleanup-report-render.php:446
 msgid ""
 "• Turn on two-factor authentication for every administrator\n"
 "• Keep WordPress, your plugins and your theme updated\n"
@@ -2029,35 +2037,35 @@ msgid ""
 "• Use uptime monitoring: a spike in response time is sometimes the first sign of an attack"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:449
+#: includes/class-cleanup-report-render.php:447
 msgid "We performed a full malware check on the website:"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:450
+#: includes/class-cleanup-report-render.php:448
 msgid "WordPress core, plugin and theme integrity"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:451
+#: includes/class-cleanup-report-render.php:449
 msgid "Database scan for malware signatures"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:452
+#: includes/class-cleanup-report-render.php:450
 msgid "Hidden PHP files inside the uploads folder"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:453
+#: includes/class-cleanup-report-render.php:451
 msgid "Verify the site against block lists"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:454
+#: includes/class-cleanup-report-render.php:452
 msgid "Security audit of plugins and theme"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:455
+#: includes/class-cleanup-report-render.php:453
 msgid "Manual check of the theme's functions.php, header.php and footer.php"
 msgstr ""
 
-#: includes/class-cleanup-report-render.php:456
+#: includes/class-cleanup-report-render.php:454
 msgid "Audit of administrator accounts, including application passwords"
 msgstr ""
 
@@ -2302,7 +2310,7 @@ msgid "Add vendor"
 msgstr ""
 
 #: includes/class-cleanup-report-settings.php:376
-#: assets/admin.js:665
+#: assets/admin.js:694
 msgid "Vendor"
 msgstr ""
 
@@ -2579,7 +2587,7 @@ msgstr ""
 #: includes/class-cleanup-report-settings.php:545
 #: includes/class-cleanup-report-settings.php:594
 #: includes/class-cleanup-report-settings.php:649
-#: assets/admin.js:589
+#: assets/admin.js:618
 msgid "Not maintained"
 msgstr ""
 
@@ -2595,7 +2603,7 @@ msgid "Maintained"
 msgstr ""
 
 #: includes/class-cleanup-report-settings.php:545
-#: assets/admin.js:588
+#: assets/admin.js:617
 msgid "Closed"
 msgstr ""
 
@@ -2630,7 +2638,7 @@ msgstr ""
 #: includes/class-cleanup-report-settings.php:576
 #: templates/types/malware-cleanup-body.php:215
 #: templates/types/malware-cleanup-body.php:224
-#: assets/admin.js:652
+#: assets/admin.js:681
 msgid "Why"
 msgstr ""
 
@@ -2674,7 +2682,7 @@ msgstr ""
 
 #: includes/class-cleanup-report-settings.php:592
 #: includes/class-cleanup-report-settings.php:726
-#: includes/class-cleanup-report-type-builder.php:854
+#: includes/class-cleanup-report-type-builder.php:855
 msgid "Name"
 msgstr ""
 
@@ -2783,7 +2791,7 @@ msgid "Restore default items"
 msgstr ""
 
 #: includes/class-cleanup-report-settings.php:691
-#: assets/admin.js:932
+#: assets/admin.js:961
 msgid "New item"
 msgstr ""
 
@@ -3003,7 +3011,7 @@ msgid "Report types"
 msgstr ""
 
 #: includes/class-cleanup-report-type-builder.php:617
-#: includes/class-cleanup-report-type-builder.php:973
+#: includes/class-cleanup-report-type-builder.php:974
 msgid "You are not allowed to manage report types."
 msgstr ""
 
@@ -3072,7 +3080,7 @@ msgstr ""
 
 #. translators: %s: report type
 #: includes/class-cleanup-report-type-builder.php:703
-#: includes/class-cleanup-report-type-builder.php:840
+#: includes/class-cleanup-report-type-builder.php:841
 msgid "Add report type"
 msgstr ""
 
@@ -3082,7 +3090,7 @@ msgstr ""
 
 #. translators: %s: report type
 #: includes/class-cleanup-report-type-builder.php:709
-#: includes/class-cleanup-report-type-builder.php:841
+#: includes/class-cleanup-report-type-builder.php:842
 msgid "All report types"
 msgstr ""
 
@@ -3157,7 +3165,7 @@ msgstr ""
 
 #. translators: %s: report type
 #: includes/class-cleanup-report-type-builder.php:767
-#: includes/class-cleanup-report-type-builder.php:828
+#: includes/class-cleanup-report-type-builder.php:829
 #, php-format
 msgid "%s (copy)"
 msgstr ""
@@ -3188,241 +3196,246 @@ msgstr ""
 msgid "PageSpeed scores"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:822
-#: includes/class-cleanup-report-type-builder.php:1049
+#: includes/class-cleanup-report-type-builder.php:778
+#: includes/class-cleanup-report-types.php:445
+msgid "Code added"
+msgstr ""
+
+#: includes/class-cleanup-report-type-builder.php:823
+#: includes/class-cleanup-report-type-builder.php:1050
 msgid "Report type not found."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:833
+#: includes/class-cleanup-report-type-builder.php:834
 msgid "Details"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:833
+#: includes/class-cleanup-report-type-builder.php:834
 msgid "Summary"
 msgstr ""
 
 #. translators: %s: report type
-#: includes/class-cleanup-report-type-builder.php:840
+#: includes/class-cleanup-report-type-builder.php:841
 #, php-format
 msgid "Edit report type: %s"
 msgstr ""
 
 #. translators: %s: field names
-#: includes/class-cleanup-report-type-builder.php:844
+#: includes/class-cleanup-report-type-builder.php:845
 #, php-format
 msgid "Copied from a built-in type. These fields are special to it and weren't copied: %s."
 msgstr ""
 
 #. translators: %d: number of reports
-#: includes/class-cleanup-report-type-builder.php:847
+#: includes/class-cleanup-report-type-builder.php:848
 #, php-format
 msgid "%d report uses this type. Renaming and moving fields and sections is safe. A removed field, or one whose kind you change, keeps its value in that report, listed on its edit screen. Table columns are stored in order: add new ones at the end. Approved reports keep printing as they were approved."
 msgid_plural "%d reports use this type. Renaming and moving fields and sections is safe. A removed field, or one whose kind you change, keeps its values in those reports, listed on their edit screens. Table columns are stored in order: add new ones at the end. Approved reports keep printing as they were approved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-cleanup-report-type-builder.php:854
+#: includes/class-cleanup-report-type-builder.php:855
 msgid "e.g. Website migration"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:854
+#: includes/class-cleanup-report-type-builder.php:855
 msgid "Shown in the Reports menu (\"Add … report\"), the list and on the report's cover."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:855
+#: includes/class-cleanup-report-type-builder.php:856
 msgid "Description"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:855
+#: includes/class-cleanup-report-type-builder.php:856
 msgid "One line on the \"Add report\" chooser."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:857
+#: includes/class-cleanup-report-type-builder.php:858
 msgid "Report wording (optional)"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:859
+#: includes/class-cleanup-report-type-builder.php:860
 msgid "Cover label"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:859
+#: includes/class-cleanup-report-type-builder.php:860
 msgid "\"<Name> report\""
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:860
+#: includes/class-cleanup-report-type-builder.php:861
 msgid "\"Prepared by\" team"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:860
+#: includes/class-cleanup-report-type-builder.php:861
 #: includes/class-cleanup-report-types.php:160
 msgid "team"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:861
+#: includes/class-cleanup-report-type-builder.php:862
 msgid "PDF file name part"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:861
+#: includes/class-cleanup-report-type-builder.php:862
 msgid "name-report"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:864
+#: includes/class-cleanup-report-type-builder.php:865
 msgid "On: staff can add reports of this type"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:867
+#: includes/class-cleanup-report-type-builder.php:868
 msgid "Sections and fields"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:868
+#: includes/class-cleanup-report-type-builder.php:869
 msgid "Every report starts with a section for the client and the website (who it's for, the website and the date). Add the sections that follow it, in the order of the report. Each section is a box on the edit screen and a numbered section in the PDF."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:875
+#: includes/class-cleanup-report-type-builder.php:876
 msgid "Add section"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:877
+#: includes/class-cleanup-report-type-builder.php:878
 msgid "Save report type"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:879
+#: includes/class-cleanup-report-type-builder.php:880
 msgid "Preview the report"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:893
+#: includes/class-cleanup-report-type-builder.php:894
 msgid "Section title"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:894
+#: includes/class-cleanup-report-type-builder.php:895
 msgid "Section title, e.g. Migration"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:896
+#: includes/class-cleanup-report-type-builder.php:897
 msgid "Move section up"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:897
+#: includes/class-cleanup-report-type-builder.php:898
 msgid "Move section down"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:898
+#: includes/class-cleanup-report-type-builder.php:899
 msgid "Remove section"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:905
+#: includes/class-cleanup-report-type-builder.php:906
 msgid "Field type to add"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:909
+#: includes/class-cleanup-report-type-builder.php:910
 msgid "Add field"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:935
+#: includes/class-cleanup-report-type-builder.php:936
 #: assets/type-builder.js:78
 msgid "New field"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:938
+#: includes/class-cleanup-report-type-builder.php:939
 msgid "Move field up"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:939
+#: includes/class-cleanup-report-type-builder.php:940
 msgid "Move field down"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:940
+#: includes/class-cleanup-report-type-builder.php:941
 msgid "Remove field"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:946
+#: includes/class-cleanup-report-type-builder.php:947
 msgid "Label"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:947
+#: includes/class-cleanup-report-type-builder.php:948
 msgid "Kind"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:948
+#: includes/class-cleanup-report-type-builder.php:949
 msgid "Changing the kind starts the field afresh; values reports already have are kept under \"Fields no longer in this type\"."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:950
+#: includes/class-cleanup-report-type-builder.php:951
 msgid "Help for staff"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:951
+#: includes/class-cleanup-report-type-builder.php:952
 msgid "Placeholder"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:952
+#: includes/class-cleanup-report-type-builder.php:953
 msgid "Height (lines)"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:954
+#: includes/class-cleanup-report-type-builder.php:955
 msgid "Answers"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:954
+#: includes/class-cleanup-report-type-builder.php:955
 msgid "One per line. Keep the part before \"=\" as it is once reports use it: reports store the answer by it."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:956
+#: includes/class-cleanup-report-type-builder.php:957
 msgid "With a note beside the answer"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:958
+#: includes/class-cleanup-report-type-builder.php:959
 msgid "Questions"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:958
+#: includes/class-cleanup-report-type-builder.php:959
 msgid "One per line: Question | Label in the report | answers separated by \";\" (Yes and No when left out). Keep the part before the first \"=\" as it is once reports use it: reports store their answers by it."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:959
+#: includes/class-cleanup-report-type-builder.php:960
 msgid "Columns"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:959
+#: includes/class-cleanup-report-type-builder.php:960
 msgid "One per line: Column name | placeholder (optional). Up to 8. Reports store their rows column by column in this order: rename freely, but add new columns at the end, and moving or removing one moves the values reports already have."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:960
+#: includes/class-cleanup-report-type-builder.php:961
 msgid "Checklist items"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:960
+#: includes/class-cleanup-report-type-builder.php:961
 msgid "One per line: Item | good answer (yes, no or nothing) | hint for staff. The good answer shows green, the other red. Keep the part before the first \"=\" as it is once reports use it: reports store their answers by it."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:962
+#: includes/class-cleanup-report-type-builder.php:963
 msgid "Standard text"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:962
+#: includes/class-cleanup-report-type-builder.php:963
 msgid "Used in the report when staff leave the field empty. Basic HTML (paragraphs, lists, links) is allowed."
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:1052
+#: includes/class-cleanup-report-type-builder.php:1053
 msgid "Sample client"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:1063
+#: includes/class-cleanup-report-type-builder.php:1064
 msgid "PREVIEW"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:1066
+#: includes/class-cleanup-report-type-builder.php:1067
 msgid "Edit report type"
 msgstr ""
 
-#: includes/class-cleanup-report-type-builder.php:1077
+#: includes/class-cleanup-report-type-builder.php:1078
 msgid "Sample text"
 msgstr ""
 
 #. translators: %s: report type, e.g. "Website optimization"
 #. translators: %s: report type, e.g. "website optimization"
 #: includes/class-cleanup-report-types.php:153
-#: includes/class-cleanup-report-types.php:588
+#: includes/class-cleanup-report-types.php:587
 #, php-format
 msgid "Add %s report"
 msgstr ""
@@ -3706,7 +3719,7 @@ msgid "Optional: a link to the shared JSON of the tests before the work. The rep
 msgstr ""
 
 #: includes/class-cleanup-report-types.php:435
-#: templates/types/site-optimization.php:50
+#: templates/types/site-optimization.php:44
 msgid "Pre-work checklist"
 msgstr ""
 
@@ -3728,7 +3741,7 @@ msgid "Optimization work"
 msgstr ""
 
 #: includes/class-cleanup-report-types.php:444
-#: templates/types/site-optimization.php:51
+#: templates/types/site-optimization.php:45
 msgid "Optimization steps"
 msgstr ""
 
@@ -3737,15 +3750,11 @@ msgid "What was changed, grouped by plugin or tool (e.g. Elementor, Hummingbird,
 msgstr ""
 
 #: includes/class-cleanup-report-types.php:445
-msgid "Code added"
-msgstr ""
-
-#: includes/class-cleanup-report-types.php:445
-msgid "Optional: custom code added to the site, e.g. an mu-plugin. Shown in full at the end of the report, so it doesn't break up the steps."
+msgid "Optional: custom code added to the site, e.g. an mu-plugin or a snippet in the theme. Add a block for each file. Shown in full at the end of the report, so it doesn't break up the steps."
 msgstr ""
 
 #: includes/class-cleanup-report-types.php:446
-#: templates/types/site-optimization-body.php:193
+#: templates/types/site-optimization-body.php:209
 msgid "Optimization summary"
 msgstr ""
 
@@ -3754,7 +3763,7 @@ msgid "Shown under <strong>Optimization result</strong>, after whether the mobil
 msgstr ""
 
 #: includes/class-cleanup-report-types.php:450
-#: templates/types/site-optimization.php:53
+#: templates/types/site-optimization.php:47
 msgid "Post-work checklist"
 msgstr ""
 
@@ -3771,7 +3780,7 @@ msgid "post-work"
 msgstr ""
 
 #: includes/class-cleanup-report-types.php:459
-#: templates/types/site-optimization.php:54
+#: templates/types/site-optimization.php:48
 msgid "Helpful information about the performance"
 msgstr ""
 
@@ -3779,111 +3788,102 @@ msgstr ""
 msgid "How the score is measured and how to keep it. Leave empty to use the standard text."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:460
-msgid "Questions about the score"
-msgstr ""
-
-#: includes/class-cleanup-report-types.php:460
-msgid "Why mobile is lower, why the target is 80, why scores differ, Core Web Vitals. Leave empty to use the standard text."
-msgstr ""
-
-#: includes/class-cleanup-report-types.php:531
+#: includes/class-cleanup-report-types.php:530
 msgid "Turn one on in Report types."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:532
+#: includes/class-cleanup-report-types.php:531
 msgid "An administrator can turn one on in Reports › Report types."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:533
+#: includes/class-cleanup-report-types.php:532
 msgid "No report type is turned on, so new reports can't be added."
 msgstr ""
 
 #. translators: %s: the key the report's type was saved under, e.g. site_migration
-#: includes/class-cleanup-report-types.php:542
+#: includes/class-cleanup-report-types.php:541
 #, php-format
 msgid "This report's type, \"%s\", no longer exists. The report keeps its values and opens and prints with the fields it was last saved with."
 msgstr ""
 
 #. translators: %s: the key the report's type was saved under, e.g. site_migration
-#: includes/class-cleanup-report-types.php:544
+#: includes/class-cleanup-report-types.php:543
 #, php-format
 msgid "This report's type, \"%s\", no longer exists, so only its client and website are shown, and it can't be previewed or printed. Its other values are kept: they come back if the type is added again."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:559
+#: includes/class-cleanup-report-types.php:558
 msgid "This report type has been turned off, so a new report of it can't be saved. Add the report as another type."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:559
+#: includes/class-cleanup-report-types.php:558
 msgid "Report type turned off"
 msgstr ""
 
 #. translators: %s: report type, e.g. "website optimization"
-#: includes/class-cleanup-report-types.php:590
+#: includes/class-cleanup-report-types.php:589
 #, php-format
 msgid "Edit %s report"
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:635
+#: includes/class-cleanup-report-types.php:634
 msgid "You are not allowed to add reports."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:641
+#: includes/class-cleanup-report-types.php:640
 msgid "No report type is turned on yet. An administrator can turn one on in Reports › Report types."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:643
+#: includes/class-cleanup-report-types.php:642
 msgid "Which kind of report? It can't be changed once the report is started."
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:671
+#: includes/class-cleanup-report-types.php:670
 msgid "Filter by type"
 msgstr ""
 
-#: includes/class-cleanup-report-types.php:673
+#: includes/class-cleanup-report-types.php:672
 msgid "All types"
 msgstr ""
 
-#: templates/parts/cover.php:24
+#: templates/parts/cover.php:25
 msgid "Confidential"
 msgstr ""
 
 #. translators: %s: client name
-#: templates/parts/cover.php:29
+#: templates/parts/cover.php:30
 #, php-format
 msgid "Prepared for <strong>%s</strong>"
 msgstr ""
 
-#: templates/parts/cover.php:41
+#: templates/parts/cover.php:45
 msgid "Report ID"
 msgstr ""
 
 #. translators: %d: report number
-#: templates/parts/cover.php:41
+#: templates/parts/cover.php:45
 #, php-format
 msgid "#%d"
 msgstr ""
 
-#. translators: %d: report number
-#: templates/parts/cover.php:42
+#: templates/parts/cover.php:47
 msgid "Prepared by"
 msgstr ""
 
 #. translators: 1: brand name, e.g. "Acme", 2: team, e.g. "Security Team"
-#: templates/parts/cover.php:42
+#: templates/parts/cover.php:47
 #, php-format
 msgid "%1$s %2$s"
 msgstr ""
 
 #. translators: %s: client name or website
-#: templates/parts/cover.php:46
+#: templates/parts/cover.php:51
 #, php-format
 msgid "Confidential — prepared for %s."
 msgstr ""
 
 #. translators: %s: client name or website
-#: templates/parts/cover.php:46
+#: templates/parts/cover.php:51
 msgid "Confidential."
 msgstr ""
 
@@ -3894,19 +3894,19 @@ msgid "%1$s – %2$s"
 msgstr ""
 
 #. translators: %s: why the PDF couldn't be made
-#: templates/parts/head.php:209
+#: templates/parts/head.php:214
 #, php-format
 msgid "<strong>Print view</strong> · %s. Use your browser's Save as PDF."
 msgstr ""
 
 #. translators: %s: website or client name
-#: templates/parts/head.php:215
+#: templates/parts/head.php:220
 #, php-format
 msgid "<strong>Preview</strong> · %s · not approved yet, so this isn't the final report"
 msgstr ""
 
 #. translators: %s: website or client name
-#: templates/parts/head.php:217
+#: templates/parts/head.php:222
 #, php-format
 msgid "<strong>Preview</strong> · %s · this is how the PDF reads"
 msgstr ""
@@ -3934,7 +3934,7 @@ msgstr ""
 #: templates/types/generic-body.php:56
 #: templates/types/malware-cleanup-body.php:129
 #: templates/types/site-optimization-body.php:22
-#: templates/types/site-optimization-body.php:172
+#: templates/types/site-optimization-body.php:188
 msgid "Result"
 msgstr ""
 
@@ -3947,21 +3947,21 @@ msgstr ""
 #. translators: %s: brand name
 #: templates/types/generic-body.php:82
 #: templates/types/malware-cleanup-body.php:269
-#: templates/types/site-optimization-body.php:210
+#: templates/types/site-optimization-body.php:226
 #, php-format
 msgid "Thank you for trusting %s."
 msgstr ""
 
 #. translators: %s: link to the member's support request
 #: templates/types/generic-body.php:84
-#: templates/types/site-optimization-body.php:212
+#: templates/types/site-optimization-body.php:228
 #, php-format
 msgid "Questions about this report? Reply on your <a href=\"%s\">support request</a> and our team will help."
 msgstr ""
 
 #: templates/types/generic-body.php:86
 #: templates/types/malware-cleanup-body.php:273
-#: templates/types/site-optimization-body.php:214
+#: templates/types/site-optimization-body.php:230
 msgid "Questions about this report? Contact our support team and we'll be happy to help."
 msgstr ""
 
@@ -4398,172 +4398,190 @@ msgid "After · target %d"
 msgstr ""
 
 #: templates/types/site-optimization-body.php:98
-msgid "Mobile score change"
+msgid "Average targets reached"
 msgstr ""
 
 #: templates/types/site-optimization-body.php:99
-msgid "Desktop score change"
+msgid "Mobile score change"
 msgstr ""
 
 #: templates/types/site-optimization-body.php:100
+msgid "Desktop score change"
+msgstr ""
+
+#: templates/types/site-optimization-body.php:101
 msgid "Page tested"
 msgid_plural "Pages tested"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/types/site-optimization-body.php:114
+#: templates/types/site-optimization-body.php:115
 msgid "PageSpeed Insights performance scores of the pages used for the average score, before and after the optimization."
 msgstr ""
 
-#: templates/types/site-optimization-body.php:118
+#: templates/types/site-optimization-body.php:119
+msgid "Individual page scores for mobile & desktop"
+msgstr ""
+
+#: templates/types/site-optimization-body.php:120
 msgid "Page"
 msgstr ""
 
-#: templates/types/site-optimization-body.php:118
-#: assets/admin.js:445
+#: templates/types/site-optimization-body.php:120
+#: assets/admin.js:474
 msgid "Mobile before"
 msgstr ""
 
-#: templates/types/site-optimization-body.php:118
-#: assets/admin.js:447
+#: templates/types/site-optimization-body.php:120
+#: assets/admin.js:476
 msgid "Mobile after"
 msgstr ""
 
-#: templates/types/site-optimization-body.php:118
-#: assets/admin.js:446
+#: templates/types/site-optimization-body.php:120
+#: assets/admin.js:475
 msgid "Desktop before"
 msgstr ""
 
-#: templates/types/site-optimization-body.php:118
-#: assets/admin.js:448
+#: templates/types/site-optimization-body.php:120
+#: assets/admin.js:477
 msgid "Desktop after"
 msgstr ""
 
-#: templates/types/site-optimization-body.php:138
+#: templates/types/site-optimization-body.php:132
+msgid "Average Page Score"
+msgstr ""
+
+#. translators: 1: mobile target score, 2: desktop target score
+#: templates/types/site-optimization-body.php:142
+#, php-format
+msgid "The targets apply to the average page score, not to each page: mobile %1$d, desktop %2$d. A green average reached its target, an amber one didn't."
+msgstr ""
+
+#. translators: 1: mobile target score, 2: desktop target score
+#: templates/types/site-optimization-body.php:142
 msgid "* Score calculated by the sum of the individual pages' score divided by the number of selected pages. Score calculated using a VPN to the closest server location."
 msgstr ""
 
 #. translators: 1: link to the shared JSON, 2: link to the Lighthouse viewer
-#: templates/types/site-optimization-body.php:138
+#: templates/types/site-optimization-body.php:142
 #, php-format
 msgid "To view the data before the optimization, open the <a href=\"%1$s\">shared JSON</a> in the <a href=\"%2$s\">Lighthouse viewer</a>."
 msgstr ""
 
-#: templates/types/site-optimization-body.php:140
+#: templates/types/site-optimization-body.php:144
 msgid "No scores entered."
 msgstr ""
 
-#: templates/types/site-optimization-body.php:154
+#: templates/types/site-optimization-body.php:158
 msgid "For the site optimization, the following steps were taken:"
 msgstr ""
 
 #. translators: %s: file the code was added to
-#: templates/types/site-optimization-body.php:160
+#: templates/types/site-optimization-body.php:167
 #, php-format
-msgid "We also added custom code to the site, in <code>%s</code>."
+msgid "We also added custom code to the site, in %s."
 msgstr ""
 
-#: templates/types/site-optimization-body.php:161
+#: templates/types/site-optimization-body.php:168
 msgid "We also added custom code to the site."
 msgstr ""
 
-#: templates/types/site-optimization-body.php:162
+#: templates/types/site-optimization-body.php:169
 msgid "It's shown in full in <strong>Code added to your site</strong>, at the end of this report."
 msgstr ""
 
-#: templates/types/site-optimization-body.php:172
+#. translators: 1: number of code blocks, 2: files the code was added to
+#: templates/types/site-optimization-body.php:173
+#, php-format
+msgid "We also added %1$d pieces of custom code to the site, in %2$s."
+msgstr ""
+
+#. translators: %d: number of code blocks
+#: templates/types/site-optimization-body.php:175
+#, php-format
+msgid "We also added %d pieces of custom code to the site."
+msgstr ""
+
+#: templates/types/site-optimization-body.php:176
+msgid "They're shown in full in <strong>Code added to your site</strong>, at the end of this report."
+msgstr ""
+
+#: templates/types/site-optimization-body.php:188
 msgid "Question"
 msgstr ""
 
-#: templates/types/site-optimization-body.php:172
+#: templates/types/site-optimization-body.php:188
 msgid "Average after the work"
 msgstr ""
 
 #. translators: %d: target average score
-#: templates/types/site-optimization-body.php:177
+#: templates/types/site-optimization-body.php:193
 #, php-format
 msgid "Was the expected score reached for mobile? (%d avg)"
 msgstr ""
 
 #. translators: %d: target average score
-#: templates/types/site-optimization-body.php:179
+#: templates/types/site-optimization-body.php:195
 #, php-format
 msgid "Was the expected score reached for desktop? (%d avg)"
 msgstr ""
 
-#: templates/types/site-optimization-body.php:185
+#: templates/types/site-optimization-body.php:201
 msgid "Not measured"
 msgstr ""
 
 #. translators: %s: file the code was added to
-#: templates/types/site-optimization-body.php:223
+#: templates/types/site-optimization-body.php:240
 #, php-format
 msgid "Added as <code>%s</code>."
 msgstr ""
 
 #. translators: %s: file the code was added to
-#: templates/types/site-optimization-body.php:223
+#: templates/types/site-optimization-body.php:240
+#: templates/types/site-optimization-body.php:243
 msgid "Added to your site during the optimization."
 msgstr ""
 
-#: templates/types/site-optimization.php:49
+#. translators: %d: number of the code block
+#: templates/types/site-optimization-body.php:245
+#, php-format
+msgid "Code %d"
+msgstr ""
+
+#: templates/types/site-optimization.php:43
 msgid "Performance scores"
 msgstr ""
 
-#: templates/types/site-optimization.php:52
+#: templates/types/site-optimization.php:46
 msgid "Optimization result"
 msgstr ""
 
-#: templates/types/site-optimization.php:55
+#: templates/types/site-optimization.php:49
 msgid "Code added to your site"
 msgstr ""
 
-#: templates/types/site-optimization.php:63
-msgid "Scores after the work not entered yet"
-msgstr ""
-
-#: templates/types/site-optimization.php:67
-msgid "Optimized · mobile target not reached"
-msgstr ""
-
-#: templates/types/site-optimization.php:68
-msgid "Optimized · desktop target not reached"
-msgstr ""
-
-#: templates/types/site-optimization.php:69
-msgid "Optimized · mobile and desktop target not reached"
-msgstr ""
-
-#: templates/types/site-optimization.php:73
-msgid "Optimized · targets reached"
-msgstr ""
-
-#: templates/types/site-optimization.php:81
+#: templates/types/site-optimization.php:64
 msgid "Describes the website's performance at the time of the optimization."
 msgstr ""
 
-#: templates/types/site-optimization.php:85
+#: templates/types/site-optimization.php:68
 msgid "Mobile average score"
 msgstr ""
 
 #. translators: %s: average score before the work
-#: templates/types/site-optimization.php:87
+#: templates/types/site-optimization.php:70
 #, php-format
 msgid "Mobile average score, from %s"
 msgstr ""
 
-#: templates/types/site-optimization.php:90
+#: templates/types/site-optimization.php:73
 msgid "Desktop average score"
 msgstr ""
 
 #. translators: %s: average score before the work
-#: templates/types/site-optimization.php:92
+#: templates/types/site-optimization.php:75
 #, php-format
 msgid "Desktop average score, from %s"
-msgstr ""
-
-#: templates/types/site-optimization.php:102
-msgid "Targets reached"
 msgstr ""
 
 #: assets/admin.js:57
@@ -4575,187 +4593,187 @@ msgid "Use this image"
 msgstr ""
 
 #. translators: %d: number of components in the table
-#: assets/admin.js:149
+#: assets/admin.js:150
 #, js-format
 msgid "use %d from the table below"
 msgstr ""
 
-#: assets/admin.js:162
+#: assets/admin.js:163
 msgid "Replace what's in the editor with the standard text?"
 msgstr ""
 
-#: assets/admin.js:262
+#: assets/admin.js:263
 msgid "Plugin or theme"
 msgstr ""
 
-#: assets/admin.js:263
+#: assets/admin.js:264
 msgid "Installed version"
 msgstr ""
 
-#: assets/admin.js:264
+#: assets/admin.js:265
 msgid "5 known vulnerabilities; update to 7.1.0+"
 msgstr ""
 
 #. translators: %s: the values typed, e.g. "urgent" (Slider Revolution)
-#: assets/admin.js:293
+#: assets/admin.js:294
 #, js-format
 msgid "Not a severity, so set to Medium: %s. Use critical, high, medium or low."
 msgstr ""
 
-#: assets/admin.js:350
-#: assets/admin.js:565
+#: assets/admin.js:351
+#: assets/admin.js:594
 msgid "Back to table"
 msgstr ""
 
-#: assets/admin.js:449
+#: assets/admin.js:478
 msgid "Remove page"
 msgstr ""
 
 #. translators: %d: the target average score
-#: assets/admin.js:502
+#: assets/admin.js:531
 #, js-format
 msgid "Target %d"
 msgstr ""
 
 #. translators: 1: row number, 2: column, e.g. "Mobile after"
-#: assets/admin.js:517
+#: assets/admin.js:546
 #, js-format
 msgid "row %1$d, %2$s"
 msgstr ""
 
 #. translators: %d: row number
-#: assets/admin.js:524
+#: assets/admin.js:553
 #, js-format
 msgid "row %d, page address"
 msgstr ""
 
 #. translators: %s: list of cells, e.g. "row 2, Mobile after"
-#: assets/admin.js:528
+#: assets/admin.js:557
 #, js-format
 msgid "Check %s: scores are whole numbers from 0 to 100, and pages are full addresses starting with https://."
 msgstr ""
 
-#: assets/admin.js:590
+#: assets/admin.js:619
 msgid "Vulnerable"
 msgstr ""
 
-#: assets/admin.js:591
+#: assets/admin.js:620
 msgid "Update available"
 msgstr ""
 
-#: assets/admin.js:592
+#: assets/admin.js:621
 msgid "Unknown"
 msgstr ""
 
-#: assets/admin.js:625
+#: assets/admin.js:654
 msgid "Copied"
 msgstr ""
 
-#: assets/admin.js:626
+#: assets/admin.js:655
 msgid "Copy this command:"
 msgstr ""
 
-#: assets/admin.js:652
+#: assets/admin.js:681
 msgid "Add to report"
 msgstr ""
 
-#: assets/admin.js:657
+#: assets/admin.js:686
 msgid "theme"
 msgstr ""
 
-#: assets/admin.js:657
+#: assets/admin.js:686
 msgid "premium"
 msgstr ""
 
-#: assets/admin.js:660
+#: assets/admin.js:689
 msgid "Marked as maintained in your plugin list"
 msgstr ""
 
-#: assets/admin.js:660
+#: assets/admin.js:689
 msgid "Maintained, up to date, no known vulnerabilities"
 msgstr ""
 
 #. translators: %s: what failed
-#: assets/admin.js:662
+#: assets/admin.js:691
 #, js-format
 msgid "%s. Try again later."
 msgstr ""
 
-#: assets/admin.js:671
-#: assets/admin.js:697
+#: assets/admin.js:700
+#: assets/admin.js:726
 msgid "Added"
 msgstr ""
 
-#: assets/admin.js:675
+#: assets/admin.js:704
 msgid "Components"
 msgstr ""
 
-#: assets/admin.js:678
+#: assets/admin.js:707
 msgid "Replace list"
 msgstr ""
 
-#: assets/admin.js:681
+#: assets/admin.js:710
 msgid "Reinstall list"
 msgstr ""
 
 #. translators: %d: number of flagged plugins and themes
-#: assets/admin.js:690
+#: assets/admin.js:719
 #, js-format
 msgid "Add the %d flagged item to the report"
 msgid_plural "Add all %d flagged to the report"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin.js:698
+#: assets/admin.js:727
 msgid "Added to the components table and the Replace list"
 msgstr ""
 
-#: assets/admin.js:700
+#: assets/admin.js:729
 msgid "Components table, plus the Replace list for closed or abandoned items. Review the wording before sending."
 msgstr ""
 
 #. translators: 1: number of plugins and themes checked, 2: summary, e.g. "2 vulnerable · 1 closed"
-#: assets/admin.js:705
+#: assets/admin.js:734
 #, js-format
 msgid "%1$d checked: %2$s"
 msgstr ""
 
-#: assets/admin.js:711
+#: assets/admin.js:740
 msgid "Paste the command's output first."
 msgstr ""
 
-#: assets/admin.js:717
+#: assets/admin.js:746
 msgid "Checking… (up to half a minute the first time)"
 msgstr ""
 
-#: assets/admin.js:723
+#: assets/admin.js:752
 msgid "The check failed."
 msgstr ""
 
-#: assets/admin.js:726
+#: assets/admin.js:755
 msgid "The check failed (network or server error). Try again."
 msgstr ""
 
 #. translators: 1: applied, 2: already configured, 3: for the member (counts)
-#: assets/admin.js:758
+#: assets/admin.js:787
 #, js-format
 msgid "%1$d applied · %2$d already configured · %3$d for the member"
 msgstr ""
 
 #. translators: 1: already configured, 2: done, 3: for the member (counts)
-#: assets/admin.js:770
+#: assets/admin.js:799
 #, js-format
 msgid "%1$d already configured · %2$d done · %3$d for the member"
 msgstr ""
 
 #. translators: %d: number of items left out of the report
-#: assets/admin.js:773
+#: assets/admin.js:802
 #, js-format
 msgid "%d left out"
 msgstr ""
 
 #. translators: %d: number of vendors
-#: assets/admin.js:800
+#: assets/admin.js:829
 #, js-format
 msgid "%d vendor ticked"
 msgid_plural "%d vendors ticked"
@@ -4763,7 +4781,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of items
-#: assets/admin.js:907
+#: assets/admin.js:936
 #, js-format
 msgid "Delete %d item from the list? It comes back if a report checks it again."
 msgid_plural "Delete %d items from the list? They come back if a report checks them again."
@@ -4771,12 +4789,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: item name
-#: assets/admin.js:921
+#: assets/admin.js:950
 #, js-format
 msgid "Delete \"%s\"? Reports that already use it keep it."
 msgstr ""
 
-#: assets/admin.js:947
+#: assets/admin.js:976
 msgid "Give every item a name, or delete the ones you don't need."
 msgstr ""
 

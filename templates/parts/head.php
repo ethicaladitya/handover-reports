@@ -95,7 +95,7 @@ h3 { font-size: 10pt; color: #1a1a1a; margin: 12pt 0 5pt; }
 .tile.low      { background: <?php echo esc_attr( $col['success'] ); ?>; } .tile.low .n, .tile.low .l { color: <?php echo esc_attr( $on( $col['success'] ) ); ?>; } .tile.low .d { color: <?php echo esc_attr( $soft( $col['success'] ) ); ?>; }
 .tile.total    { background: <?php echo esc_attr( $tint ); ?>; } .tile.total .n, .tile.total .l { color: <?php echo esc_attr( $primary ); ?>; } .tile.total .d { color: #475467; }
 .kpis { margin-top: 10pt; }
-.kpis td { width: 33.33%; padding: 0 2.25pt; } .kpis td:first-child { padding: 0 4.5pt 0 0; } .kpis td:last-child { padding: 0 0 0 4.5pt; }
+.kpis td { width: 33.33%; padding: 0 2.25pt; } .kpis.four td { width: 25%; } .kpis td:first-child { padding: 0 4.5pt 0 0; } .kpis td:last-child { padding: 0 0 0 4.5pt; }
 .kpi { background: <?php echo esc_attr( $primary ); ?>; border-radius: 5pt; padding: 8pt 10pt; }
 .kpi .n { font-size: 13pt; font-weight: bold; color: <?php echo esc_attr( $on( $primary ) ); ?>; }
 .kpi .l { font-size: 7.5pt; color: <?php echo esc_attr( $soft( $primary ) ); ?>; }
@@ -153,6 +153,11 @@ h3 { font-size: 10pt; color: #1a1a1a; margin: 12pt 0 5pt; }
 .grid.scores td, .grid.scores th { text-align: center; }
 .grid.scores td.name, .grid.scores th:first-child { text-align: left; }
 .grid tr.avg td { background: <?php echo esc_attr( $tint ); ?>; border-bottom: 0; }
+.grid.scores tr.group th { border-bottom: 0; padding-bottom: 0; }
+.avgscore { font-weight: bold; }
+.avgscore.ok, .avgscore.rec { display: inline-block; border-radius: 7pt; padding: 1.5pt 7pt; }
+.avgscore.ok  { background: <?php echo esc_attr( $col['success'] ); ?>; color: <?php echo esc_attr( $on( $col['success'] ) ); ?>; }
+.avgscore.rec { background: <?php echo esc_attr( $col['warning'] ); ?>; color: <?php echo esc_attr( $on( $col['warning'] ) ); ?>; }
 pre.code { font-family: 'DejaVu Sans Mono', monospace; font-size: 6.6pt; line-height: 1.45; color: #1a1a1a; background: #f6f7f9; border: 0.6pt solid #e4e7ec; border-radius: 4pt; padding: 8pt 10pt; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-wrap: break-word; }
 <?php if ( $dark ) : ?>
 /* ---------- Dark theme (Settings › Branding › Report theme): near-black cover and panels ---------- */

@@ -775,6 +775,7 @@ class Cleanup_Report_Type_Builder {
             'defender'        => __( 'Security checklist', 'cleanup-report-generator' ),
             'followups'       => __( 'Follow-ups', 'cleanup-report-generator' ),
             'scores'          => __( 'PageSpeed scores', 'cleanup-report-generator' ),
+            'codes'           => __( 'Code added', 'cleanup-report-generator' ),
         ];
         foreach ( $def['sections'] as $skey => $section ) {
             if ( 'site' === $skey ) {

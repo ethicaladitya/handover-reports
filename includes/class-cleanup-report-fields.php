@@ -654,6 +654,44 @@ class Cleanup_Report_Fields {
     }
 
     /**
+     * Code blocks added to the site, as many as needed: each a file (optional) and its code. Shown in full at the end
+     * of the report. A row without code is dropped on save.
+     */
+    public static function field_codes( $post, array $f ) {
+        $key   = $f['key'];
+        $codes = Cleanup_Report_Optimization::report_codes( $post->ID );
+        $row   = static function ( $i, array $code ) use ( $key, $f ) {
+            ?>
+            <div class="crg-code-row">
+                <div class="crg-code-row-head">
+                    <label class="crg-sub-label" for="<?php echo esc_attr( $key . '_' . $i . '_path' ); ?>"><?php esc_html_e( 'File', 'cleanup-report-generator' ); ?></label>
+                    <button type="button" class="button-link crg-code-remove"><?php esc_html_e( 'Remove', 'cleanup-report-generator' ); ?></button>
+                </div>
+                <input type="text" id="<?php echo esc_attr( $key . '_' . $i . '_path' ); ?>" name="<?php echo esc_attr( $key . '[' . $i . '][path]' ); ?>" value="<?php echo esc_attr( $code['path'] ); ?>" placeholder="<?php echo esc_attr( $f['path_placeholder'] ?? '' ); ?>">
+                <label class="crg-sub-label" for="<?php echo esc_attr( $key . '_' . $i . '_code' ); ?>"><?php esc_html_e( 'Code', 'cleanup-report-generator' ); ?></label>
+                <textarea id="<?php echo esc_attr( $key . '_' . $i . '_code' ); ?>" name="<?php echo esc_attr( $key . '[' . $i . '][code]' ); ?>" rows="<?php echo (int) $f['rows']; ?>" class="code" spellcheck="false"><?php echo esc_textarea( $code['code'] ); ?></textarea>
+            </div>
+            <?php
+        };
+        ?>
+        <div class="crg-field crg-code-field crg-codes" data-key="<?php echo esc_attr( $key ); ?>">
+            <span class="crg-field-label"><?php echo esc_html( $f['label'] ); ?></span>
+            <?php if ( $f['help'] ) : ?><p class="description"><?php echo wp_kses( $f['help'], self::HELP_TAGS ); ?></p><?php endif; ?>
+            <input type="hidden" name="<?php echo esc_attr( $key . '_sent' ); ?>" value="1">
+            <div class="crg-code-rows">
+                <?php
+                foreach ( $codes ?: [ [ 'path' => '', 'code' => '' ] ] as $i => $code ) { // one empty row to start with
+                    $row( $i, $code );
+                }
+                ?>
+            </div>
+            <template class="crg-code-template"><?php $row( '__i__', [ 'path' => '', 'code' => '' ] ); ?></template>
+            <p class="hide-if-no-js"><button type="button" class="button crg-code-add" data-max="<?php echo (int) Cleanup_Report_Optimization::MAX_CODES; ?>"><span class="dashicons dashicons-plus-alt2"></span> <?php esc_html_e( 'Add another code block', 'cleanup-report-generator' ); ?></button></p>
+        </div>
+        <?php
+    }
+
+    /**
      * A checklist from settings: each item answered from $f['statuses'] (Yes / No / N/A by default) with a note. Items
      * with a "good" answer show green or red for it. Saved as a snapshot that keeps each item's wording.
      */
@@ -764,6 +802,14 @@ class Cleanup_Report_Fields {
                     self::save_value( $post_id, $f['path_key'], 'text' );
                 }
                 self::save_value( $post_id, $key, 'code' );
+                return;
+            case 'codes': // the form always holds the whole list (marked by <key>_sent), so an empty list means none
+                if ( isset( $_POST[ $key . '_sent' ] ) ) {
+                    $rows = isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised by sanitize_codes()
+                    update_post_meta( $post_id, $key, wp_slash( Cleanup_Report_Optimization::sanitize_codes( $rows ) ) );
+                    delete_post_meta( $post_id, 'crg_opt_code' ); // the single block from before 2.6.0, now in the list
+                    delete_post_meta( $post_id, 'crg_opt_code_path' );
+                }
                 return;
             case 'components':
             case 'scores':
@@ -909,6 +955,8 @@ class Cleanup_Report_Fields {
                 return [ 'crg_defender' ];
             case 'code':
                 return array_filter( [ $f['path_key'] ?? '', $f['key'] ] );
+            case 'codes':
+                return [ $f['key'], 'crg_opt_code', 'crg_opt_code_path' ]; // with the single block from before 2.6.0
             default:
                 return array_merge( [ $f['key'] ], (array) ( $f['meta_keys'] ?? [] ) );
         }

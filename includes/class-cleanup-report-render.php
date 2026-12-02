@@ -246,10 +246,8 @@ class Cleanup_Report_Render {
             'shots'     => $shots,
             'steps'     => wpautop( $m['crg_opt_steps'] ?? '' ),
             'summary'   => wpautop( $m['crg_opt_summary'] ?? '' ),
-            'code_path' => $m['crg_opt_code_path'] ?? '',
-            'code'      => (string) get_post_meta( $post_id, 'crg_opt_code', true ),
+            'codes'     => Cleanup_Report_Optimization::report_codes( $post_id ), // [ [ path, code ], … ]
             'info'      => $m['crg_opt_info'] ?? '',
-            'faq'       => $m['crg_opt_faq'] ?? '',
         ];
     }
 

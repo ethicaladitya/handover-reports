@@ -19,13 +19,6 @@ $reached = $opt['reached'];
 $fmt     = [ 'Cleanup_Report_Optimization', 'format_avg' ];
 $devices = [ 'mobile' => __( 'Mobile', 'cleanup-report-generator' ), 'desktop' => __( 'Desktop', 'cleanup-report-generator' ) ];
 
-// PageSpeed's own colour bands: 90–100 good, 50–89 needs improvement, 0–49 poor.
-$band = static function ( $score ) {
-    if ( null === $score ) {
-        return '';
-    }
-    return $score >= 90 ? 'ok' : ( $score >= 50 ? 'rec' : 'todo' );
-};
 // Score change, e.g. "+28.5".
 $gain = static function ( $device ) use ( $avg, $fmt ) {
     $before = $avg[ $device . '_before' ]['avg'];
@@ -44,38 +37,28 @@ $all_measured = count( $measured ) === count( $devices );
 
 $pre_checks  = $opt['checks']['pre'];
 $post_checks = $opt['checks']['post'];
+$codes       = $opt['codes'];
 
 $sections = array_filter( [
     'scores' => __( 'Performance scores', 'cleanup-report-generator' ),
     'pre'    => __( 'Pre-work checklist', 'cleanup-report-generator' ),
-    'steps'  => $has( $opt['steps'] ) || '' !== trim( $opt['code'] ) ? __( 'Optimization steps', 'cleanup-report-generator' ) : null,
+    'steps'  => $has( $opt['steps'] ) || $codes ? __( 'Optimization steps', 'cleanup-report-generator' ) : null,
     'result' => __( 'Optimization result', 'cleanup-report-generator' ),
     'post'   => __( 'Post-work checklist', 'cleanup-report-generator' ),
     'info'   => __( 'Helpful information about the performance', 'cleanup-report-generator' ),
-    'code'   => '' !== trim( $opt['code'] ) ? __( 'Code added to your site', 'cleanup-report-generator' ) : null,
+    'code'   => $codes ? __( 'Code added to your site', 'cleanup-report-generator' ) : null,
 ] );
 $num = static function ( $key ) use ( $sections ) { return sprintf( '%02d', array_search( $key, array_keys( $sections ), true ) + 1 ); };
 $h2  = static function ( $key ) use ( $sections, $num ) {
     return '<h2><span class="n">' . $num( $key ) . '</span> ' . esc_html( $sections[ $key ] ) . '</h2>';
 };
 
-if ( ! $all_measured ) {
-    $chip = [ 'warn', __( 'Scores after the work not entered yet', 'cleanup-report-generator' ) ];
-} elseif ( $missed ) {
-    // Whole phrases per case ($missed keeps the order of $reached: mobile, then desktop).
-    $missed_chips = [
-        'mobile'         => __( 'Optimized · mobile target not reached', 'cleanup-report-generator' ),
-        'desktop'        => __( 'Optimized · desktop target not reached', 'cleanup-report-generator' ),
-        'mobile,desktop' => __( 'Optimized · mobile and desktop target not reached', 'cleanup-report-generator' ),
-    ];
-    $chip = [ 'warn', $missed_chips[ implode( ',', $missed ) ] ];
-} else {
-    $chip = [ 'ok', __( 'Optimized · targets reached', 'cleanup-report-generator' ) ];
-}
-
+// The cover shows the scores only. Whether the targets were reached is context, given in the report itself (At a
+// glance, the scores table and Optimization result), where it can be explained: the targets apply to the averages.
 $cover = [
     'eyebrow'     => $type_info['eyebrow'],
-    'chip'        => $chip,
+    'chip'        => null,
+    'report_id'   => false,
     'stats'       => [],
     'prepared_by' => $type_info['prepared_by'],
     'foot'        => __( 'Describes the website\'s performance at the time of the optimization.', 'cleanup-report-generator' ),
@@ -99,4 +82,3 @@ foreach ( $devices as $device => $label ) {
         null !== $before ? sprintf( $stat_labels[ $device ][1], call_user_func( $fmt, $before ) ) : $stat_labels[ $device ][0],
     ];
 }
-$cover['stats'][] = [ (int) $reached_n . '<small> / ' . count( $devices ) . '</small>', __( 'Targets reached', 'cleanup-report-generator' ) ];

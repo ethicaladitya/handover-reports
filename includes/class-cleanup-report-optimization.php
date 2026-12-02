@@ -16,6 +16,8 @@ class Cleanup_Report_Optimization {
     const TARGETS         = [ 'mobile' => 80, 'desktop' => 95 ]; // average PageSpeed score aimed for (the template's)
     const LIGHTHOUSE      = 'https://googlechrome.github.io/lighthouse/viewer/';
     const PLAYLIST        = 'https://www.youtube.com/watch?v=x2WSkG6-x74&list=PLV1BcivFAIdu9nxH0DU-W7LO3pFKrmbhl';
+    /** Google's explanation of the 75th percentile as the goal ("Why target 80 for mobile?"). */
+    const PERCENTILE_DOC = 'https://web.dev/articles/defining-core-web-vitals-thresholds';
 
     /* ------------------------------------------------------------------ work checklist */
 
@@ -154,6 +156,42 @@ class Cleanup_Report_Optimization {
         return wp_check_invalid_utf8( rtrim( $code ), true );
     }
 
+    /** Code blocks added to the site: meta key, and the most one report keeps. */
+    const CODES_META = 'crg_opt_codes';
+    const MAX_CODES  = 20;
+
+    /**
+     * A report's code blocks, [ [ 'path' => file, 'code' => code ], … ] in order. Reports saved before 2.6.0 kept one
+     * block in crg_opt_code / crg_opt_code_path: that reads as a list of one until the report is saved again.
+     */
+    public static function report_codes( $post_id ) {
+        $list = get_post_meta( $post_id, self::CODES_META, true );
+        if ( is_array( $list ) ) {
+            return self::sanitize_codes( $list );
+        }
+        $code = (string) get_post_meta( $post_id, 'crg_opt_code', true );
+        return '' !== trim( $code ) ? [ [ 'path' => (string) get_post_meta( $post_id, 'crg_opt_code_path', true ), 'code' => $code ] ] : [];
+    }
+
+    /** Code blocks as posted or stored: each [ path, code ]; blocks without code are dropped. */
+    public static function sanitize_codes( $rows ) {
+        $out = [];
+        foreach ( is_array( $rows ) ? $rows : [] as $row ) {
+            if ( ! is_array( $row ) ) {
+                continue;
+            }
+            $code = self::sanitize_code( $row['code'] ?? '' );
+            if ( '' === trim( $code ) ) {
+                continue;
+            }
+            $out[] = [ 'path' => sanitize_text_field( (string) ( $row['path'] ?? '' ) ), 'code' => $code ];
+            if ( count( $out ) >= self::MAX_CODES ) {
+                break;
+            }
+        }
+        return $out;
+    }
+
     /* ------------------------------------------------------------------ member texts */
 
     /** Standard texts used when a report leaves them empty (also shown under the editors). From the team's template. */
@@ -174,19 +212,21 @@ class Cleanup_Report_Optimization {
                     __( 'Wait for the cache to be generated before running the tests: a lower score is expected if the cache is not being hit;', 'cleanup-report-generator' ),
                     __( 'Avoid animations above the fold (what is visible when the page loads).', 'cleanup-report-generator' ),
                 ] ) . '</ul>',
+            // The team's fixed texts (the optimization report template). Always printed: a report can't replace them.
             'faq'  => '<p><strong>' . __( 'Why is the mobile score lower?', 'cleanup-report-generator' ) . '</strong></p>'
-                . '<p>' . __( 'Mobiles have fewer hardware and software resources, which reflects directly on the browser\'s performance. Any metric used in performance tests affects the score more drastically.', 'cleanup-report-generator' ) . '</p>'
+                . '<p>' . __( 'Mobiles have fewer hardware & software resources, which reflects directly on the browser\'s performance. It makes any metric used in performance tests affect the scores more drastically.', 'cleanup-report-generator' ) . '</p>'
                 . '<p><strong>' . __( 'Why target 80 for mobile?', 'cleanup-report-generator' ) . '</strong></p>'
-                . '<p>' . __( 'Google considers anything 90+ a good score, but it also explains that a good score doesn\'t mean a good user experience: Google uses the 75th percentile as the goal for a page to work well for the majority of users.', 'cleanup-report-generator' ) . '</p>'
-                . '<p><strong>' . __( 'Why is my score different from the ones in this report?', 'cleanup-report-generator' ) . '</strong></p>'
-                . '<p>' . __( 'There are many reasons for a score to change, but the most common are:', 'cleanup-report-generator' ) . '</p>'
+                /* translators: %s: URL of Google's documentation on the 75th percentile */
+                . '<p>' . sprintf( __( 'Google specifies anything 90+ as a good score, but it also explains in <a href="%s">this documentation</a> that a good score doesn\'t mean a good user experience: Google defines the 75th percentile as the goal for a page to work well for the majority of users.', 'cleanup-report-generator' ), esc_url( self::PERCENTILE_DOC ) ) . '</p>'
+                . '<p><strong>' . __( 'Why is my score different from the ones included in the report?', 'cleanup-report-generator' ) . '</strong></p>'
+                . '<p>' . __( 'There are many reasons for your score to change, but the most common are:', 'cleanup-report-generator' ) . '</p>'
                 . '<ul>' . $li( [
-                    __( '<strong>Location:</strong> Google uses your location to decide where the page is tested from. There are 3 networks (Asia, North America and Europe); it doesn\'t specify the countries. We use a connection to the location closest to your server, so testing from a different location can give a different result. Cloudflare or another CDN can help make results more stable.', 'cleanup-report-generator' ),
-                    __( '<strong>Big changes in the website:</strong> the optimization is done on the website as it is. Changing the layout or the settings we defined can affect the score.', 'cleanup-report-generator' ),
+                    __( '<strong>Location:</strong> Google uses your location to determine where the page is tested from. There are 3 networks, Asia, North America and Europe; it doesn\'t specify the countries. We use a connection to the location closest to your server, but if you are in a different location it can cause some difference in the result. Using Cloudflare or any other CDN provider can help to have a more stable result.', 'cleanup-report-generator' ),
+                    __( '<strong>Big changes in the website:</strong> the optimization is done on the website as it is. Changing the layout or modifying the settings we defined can affect the score.', 'cleanup-report-generator' ),
                 ] ) . '</ul>'
-                . '<p><strong>' . __( 'Core Web Vitals say "Failed"', 'cleanup-report-generator' ) . '</strong></p>'
-                . '<p>' . __( 'Core Web Vitals can say "Failed" even after optimization and a good PageSpeed Insights (PSI) score. PSI simulates the user experience, while Core Web Vitals rely on real user data: it can take 28+ days for them to update, and a good PSI score doesn\'t guarantee passing Core Web Vitals because real-world conditions differ.', 'cleanup-report-generator' ) . '</p>'
-                . '<p>' . __( 'Two key factors are server location (is it close to your audience?) and traffic (is there enough data for Google to assess?). If these are addressed and Core Web Vitals still fail, further investigation is needed: a deeper look at real user performance data and field data issues, and possibly structural changes to the website.', 'cleanup-report-generator' ) . '</p>',
+                . '<p><strong>' . __( 'Core Web Vitals metrics say "Failed"', 'cleanup-report-generator' ) . '</strong></p>'
+                . '<p>' . __( 'Core Web Vitals metrics can say "Failed" even after website optimization and a good PageSpeed Insights (PSI) score. While PSI simulates user experience, Core Web Vitals rely on real user data. Even after optimization, it can take 28+ days for these metrics to update. A good PSI score doesn\'t guarantee passing Core Web Vitals, because real-world conditions can differ.', 'cleanup-report-generator' ) . '</p>'
+                . '<p>' . __( 'Two key factors to consider are server location (is it close to your target audience?) and website traffic (is there enough data for Google to assess?). If these are addressed and Core Web Vitals still fail, further investigation is needed. This might involve deeper analysis of real user performance data, checking for specific field data issues and considering structural changes in the website.', 'cleanup-report-generator' ) . '</p>',
         ];
     }
 }
