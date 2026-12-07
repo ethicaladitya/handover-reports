@@ -169,8 +169,8 @@ class Cleanup_Report_Generator {
             echo '<div class="notice notice-info"><p>' . wp_kses( $message, [ 'strong' => [] ] ) . '</p></div>';
         }
         if ( 'needs_revision' === $status ) {
-            $notes = get_post_meta( $post->ID, 'crg_review_notes', true );
-            echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'This report needs changes before it can be sent.', 'cleanup-report-generator' ) . '</strong>' . ( $notes ? '<br>' . nl2br( esc_html( $notes ) ) : '' ) . '</p></div>';
+            $note = Cleanup_Report_Notes::latest( $post->ID, 'review' );
+            echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'This report needs changes before it can be sent.', 'cleanup-report-generator' ) . '</strong>' . ( $note ? '<br>' . nl2br( esc_html( Cleanup_Report_Notes::with_title( $note ) ) ) : '' ) . '</p></div>';
         }
     }
 

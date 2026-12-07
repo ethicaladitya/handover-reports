@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.7.1
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,11 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.8.0 =
+* Review notes have a title (filled in as "Round 1", "Round 2"…) and a rich-text editor (bold, italic, lists, links).
+* Every note is kept: the Save & review box shows all the notes so far, newest first and open, earlier ones folded. Each new note starts empty; the review emails carry its title and text.
+* Report date: new reports start with it empty, and the PDF then shows the day it's downloaded. A date filled in is used as before.
 
 = 2.7.1 =
 * "Check this site" no longer looks the site up on Google: Google's lists need a paid API key for commercial use. It checks Spamhaus DBL, SURBL and URIBL (free, no key), HTTPS and the WordPress version; Google stays a manual check, like VirusTotal.

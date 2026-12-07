@@ -308,7 +308,7 @@ class Cleanup_Report_Types {
             'fields'  => [
                 [ 'key' => 'crg_client_name', 'label' => __( 'Prepared for', 'cleanup-report-generator' ), 'placeholder' => __( 'Member or business name', 'cleanup-report-generator' ), 'help' => __( 'Optional. The cover shows the website as its headline, with "Prepared for …" under it.', 'cleanup-report-generator' ) ],
                 [ 'key' => 'crg_site_url', 'type' => 'url', 'url' => 'site', 'label' => __( 'Website URL', 'cleanup-report-generator' ), 'placeholder' => 'https://example.com', 'help' => __( 'Paste any page or wp-admin link; it\'s trimmed to the site address.', 'cleanup-report-generator' ) ],
-                [ 'key' => 'crg_report_date', 'type' => 'date', 'label' => __( 'Report date', 'cleanup-report-generator' ), 'default' => wp_date( 'Y-m-d' ) ],
+                [ 'key' => 'crg_report_date', 'type' => 'date', 'label' => __( 'Report date', 'cleanup-report-generator' ), 'help' => __( 'Optional. Left empty, the PDF shows the day it\'s downloaded.', 'cleanup-report-generator' ) ],
                 [ 'key' => 'crg_request_link', 'type' => 'url', 'label' => __( 'Support request link', 'cleanup-report-generator' ), 'placeholder' => Cleanup_Report_Presets::get( 'request_placeholder' ), 'help' => __( 'The member\'s ticket or forum thread. The report ends with "Reply on your support request" linking here.', 'cleanup-report-generator' ) ],
                 [ 'key' => 'crg_task_url', 'type' => 'url', 'label' => __( 'Task URL', 'cleanup-report-generator' ), 'placeholder' => 'https://…', 'help' => __( 'Internal: our task for this report. Not shown in the report.', 'cleanup-report-generator' ), 'class' => 'crg-col-right', 'report' => false ],
             ],
