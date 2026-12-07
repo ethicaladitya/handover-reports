@@ -1663,3 +1663,16 @@
 		height: 40px;
 	}
 }
+
+/* ---------- Check this site (Malware cleanup › blocklists) */
+.crg-site-check { margin: 4px 0 12px; }
+.crg-site-check > p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
+.crg-site-check > p .crg-sc-msg { flex: 1 1 320px; }
+.crg-site-check .spinner { float: none; margin: 0; }
+.crg-sc-out { clear: both; }
+.crg-sc-list { margin: 6px 0 0; padding: 8px 12px; border: 1px solid var(--crg-border, #dcdcde); border-radius: 4px; background: #fff; }
+.crg-sc-list li { margin: 3px 0; padding-left: 14px; position: relative; }
+.crg-sc-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: #8c8f94; }
+.crg-sc-list li.is-clean::before { background: #00a32a; }
+.crg-sc-list li.is-listed::before { background: #d63638; }
+.crg-sc-list li.is-error::before { background: #dba617; }

@@ -36,6 +36,7 @@ class Cleanup_Report_Generator {
             Cleanup_Report_Admin::init();
             Cleanup_Report_Settings::init();
             Cleanup_Report_Plugin_Check::init();
+            Cleanup_Report_Site_Check::init(); // "Check this site": blocklists, HTTPS, WordPress version
         }
 
         // Review workflow hooks

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Handover – Service Reports for Agencies 2.6.0\n"
+"Project-Id-Version: Handover – Service Reports for Agencies 2.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cleanup-report-generator\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T15:25:48+00:00\n"
+"POT-Creation-Date: 2026-12-07T06:04:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cleanup-report-generator\n"
@@ -176,7 +176,7 @@ msgstr ""
 
 #: includes/class-cleanup-report-admin.php:509
 #: includes/class-cleanup-report-admin.php:511
-#: includes/class-cleanup-report-plugin.php:82
+#: includes/class-cleanup-report-plugin.php:83
 #: templates/parts/head.php:229
 msgid "Download PDF"
 msgstr ""
@@ -287,7 +287,7 @@ msgstr ""
 #: includes/class-cleanup-report-type-builder.php:726
 #: templates/types/malware-cleanup-body.php:169
 #: templates/types/malware-cleanup-body.php:201
-#: assets/admin.js:681
+#: assets/admin.js:779
 msgid "Status"
 msgstr ""
 
@@ -363,285 +363,285 @@ msgstr ""
 msgid "Report date"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:84
+#: includes/class-cleanup-report-checklists.php:86
 msgid "We installed an SSL certificate; all traffic is now encrypted."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:85
+#: includes/class-cleanup-report-checklists.php:87
 msgid "We set up Cloudflare to cache and protect your site."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:86
+#: includes/class-cleanup-report-checklists.php:88
 msgid "We moved the site to a supported PHP version."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:87
+#: includes/class-cleanup-report-checklists.php:89
 msgid "We reviewed the administrators and removed accounts that weren't yours."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:88
+#: includes/class-cleanup-report-checklists.php:90
 msgid "We reset the passwords of all users."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:89
+#: includes/class-cleanup-report-checklists.php:91
 msgid "We set a custom login URL in Defender."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:91
+#: includes/class-cleanup-report-checklists.php:93
 msgid "We enabled WPMU DEV Automate to keep plugins and themes updated."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:92
+#: includes/class-cleanup-report-checklists.php:94
 msgid "We turned on automatic updates for plugins and themes."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:93
+#: includes/class-cleanup-report-checklists.php:95
 msgid "We reviewed posts and comments and removed the spam."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:95
+#: includes/class-cleanup-report-checklists.php:97
 msgid "Done during the cleanup."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:100
+#: includes/class-cleanup-report-checklists.php:102
 #: includes/class-cleanup-report-settings.php:758
 msgid "Already configured before the cleanup."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:195
+#: includes/class-cleanup-report-checklists.php:197
 msgid "Configure SSL"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:195
+#: includes/class-cleanup-report-checklists.php:197
 msgid "Does the site need an SSL certificate?"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:195
+#: includes/class-cleanup-report-checklists.php:197
 msgid "Install an SSL certificate so all traffic is encrypted."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:195
+#: includes/class-cleanup-report-checklists.php:197
 msgid "Your site already has SSL."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:196
+#: includes/class-cleanup-report-checklists.php:198
 msgid "Configure Cloudflare"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:196
+#: includes/class-cleanup-report-checklists.php:198
 msgid "Cloudflare caches the site globally and adds security."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:196
+#: includes/class-cleanup-report-checklists.php:198
 msgid "Once configured, Cloudflare caches and protects your site across its worldwide network."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:196
+#: includes/class-cleanup-report-checklists.php:198
 msgid "Already in place."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:197
+#: includes/class-cleanup-report-checklists.php:199
 msgid "Update PHP Version"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:197
+#: includes/class-cleanup-report-checklists.php:199
 msgid "Running a supported PHP version improves security and speed."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:197
+#: includes/class-cleanup-report-checklists.php:199
 msgid "The latest PHP version gives better security and performance."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:197
+#: includes/class-cleanup-report-checklists.php:199
 msgid "Running a supported version."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:198
+#: includes/class-cleanup-report-checklists.php:200
 msgid "Check any suspect admins"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:198
+#: includes/class-cleanup-report-checklists.php:200
 msgid "Any administrator accounts the member should confirm?"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:198
+#: includes/class-cleanup-report-checklists.php:200
 msgid "Review Users and remove any administrator you don't recognise."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:198
+#: includes/class-cleanup-report-checklists.php:200
 msgid "No unknown administrators found."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:199
+#: includes/class-cleanup-report-checklists.php:201
 msgid "Login & Access - Password Rules"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:199
+#: includes/class-cleanup-report-checklists.php:201
 msgid "Force users to change their passwords at their next login after the breach."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:199
+#: includes/class-cleanup-report-checklists.php:201
 msgid "Force users to change their passwords at their next login, because of the security breach."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:199
+#: includes/class-cleanup-report-checklists.php:201
 msgid "Not needed."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:201
-#: includes/class-cleanup-report-checklists.php:230
+#: includes/class-cleanup-report-checklists.php:203
+#: includes/class-cleanup-report-checklists.php:232
 msgid "Hide Login URL"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:201
+#: includes/class-cleanup-report-checklists.php:203
 msgid "Setting a custom login URL needs the site owner."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:201
+#: includes/class-cleanup-report-checklists.php:203
 msgid "Set a custom login URL in Defender and share it with your team."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:201
+#: includes/class-cleanup-report-checklists.php:203
 msgid "Already configured."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:202
+#: includes/class-cleanup-report-checklists.php:204
 msgid "Enable WPMU DEV Automate"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:202
+#: includes/class-cleanup-report-checklists.php:204
 msgid "Turn on automatic updates"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:202
+#: includes/class-cleanup-report-checklists.php:204
 msgid "Keeps plugins and themes updated automatically."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:202
+#: includes/class-cleanup-report-checklists.php:204
 msgid "Already enabled."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:203
+#: includes/class-cleanup-report-checklists.php:205
 msgid "Review Post/Comment Section"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:203
+#: includes/class-cleanup-report-checklists.php:205
 msgid "Check for spam the attacker may have added."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:203
+#: includes/class-cleanup-report-checklists.php:205
 msgid "Check recent posts and comments for spam the attacker may have added."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:203
+#: includes/class-cleanup-report-checklists.php:205
 msgid "Nothing suspicious found."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:211
+#: includes/class-cleanup-report-checklists.php:213
 msgid "Defender Hardening"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:212
+#: includes/class-cleanup-report-checklists.php:214
 msgid "Enabling Audit Log"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:213
+#: includes/class-cleanup-report-checklists.php:215
 msgid "Firewalls - Global Firewall"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:214
+#: includes/class-cleanup-report-checklists.php:216
 msgid "Local Firewall - Login Protection"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:215
+#: includes/class-cleanup-report-checklists.php:217
 msgid "Local Firewall - 404 Detection"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:216
+#: includes/class-cleanup-report-checklists.php:218
 msgid "Local Firewall - Malicious Bot Detector"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:217
+#: includes/class-cleanup-report-checklists.php:219
 msgid "Local Firewall - Trap Bots That Ignore robots.txt"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:218
+#: includes/class-cleanup-report-checklists.php:220
 msgid "Local Firewall - Catch Fake Bots"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:219
+#: includes/class-cleanup-report-checklists.php:221
 msgid "Local Firewall - Empty Headers"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:220
+#: includes/class-cleanup-report-checklists.php:222
 msgid "Custom Rules - User Agent"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:221
+#: includes/class-cleanup-report-checklists.php:223
 msgid "Password Rules - Pwned Passwords"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:222
+#: includes/class-cleanup-report-checklists.php:224
 msgid "Password Rules - Strong Password"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:223
+#: includes/class-cleanup-report-checklists.php:225
 msgid "Password Rules - Reset Passwords"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:224
+#: includes/class-cleanup-report-checklists.php:226
 msgid "Tools > Issues Scan"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:225
+#: includes/class-cleanup-report-checklists.php:227
 msgid "Tools > Firewall Detect IP Addresses"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:226
+#: includes/class-cleanup-report-checklists.php:228
 msgid "Tools > Blocklist Monitor"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:227
+#: includes/class-cleanup-report-checklists.php:229
 msgid "Tools > Security Headers"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:228
+#: includes/class-cleanup-report-checklists.php:230
 msgid "Reports & Alerts - Scheduled Reports"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:230
+#: includes/class-cleanup-report-checklists.php:232
 msgid "Choose a custom login URL and share it with your team."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:231
+#: includes/class-cleanup-report-checklists.php:233
 msgid "Login & Access - Two-Factor Auth"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:231
+#: includes/class-cleanup-report-checklists.php:233
 msgid "Each administrator needs to set up 2FA on their own account."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:232
+#: includes/class-cleanup-report-checklists.php:234
 msgid "Login & Access - Session Security"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:232
+#: includes/class-cleanup-report-checklists.php:234
 msgid "Set an idle timeout and session lock to protect your users from session hijacking."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:233
+#: includes/class-cleanup-report-checklists.php:235
 msgid "Login & Access - Bot Protection"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:233
+#: includes/class-cleanup-report-checklists.php:235
 msgid "Add a CAPTCHA (Google reCAPTCHA or Cloudflare Turnstile) to your login, registration and comment forms. It needs your own API keys."
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:234
+#: includes/class-cleanup-report-checklists.php:236
 msgid "Custom Rules - User Agent - Scripts"
 msgstr ""
 
-#: includes/class-cleanup-report-checklists.php:234
+#: includes/class-cleanup-report-checklists.php:236
 msgid "Block the Scripts preset (automated clients) if none of your own services reach the site that way."
 msgstr ""
 
@@ -724,9 +724,9 @@ msgstr ""
 
 #: includes/class-cleanup-report-fields.php:222
 #: includes/class-cleanup-report-fields.php:407
-#: includes/class-cleanup-report-fields.php:636
-#: assets/admin.js:351
-#: assets/admin.js:594
+#: includes/class-cleanup-report-fields.php:647
+#: assets/admin.js:352
+#: assets/admin.js:692
 msgid "Edit as text"
 msgstr ""
 
@@ -746,8 +746,8 @@ msgstr ""
 
 #: includes/class-cleanup-report-fields.php:266
 #: includes/class-cleanup-report-settings.php:690
-#: assets/admin.js:262
-#: assets/admin.js:472
+#: assets/admin.js:263
+#: assets/admin.js:570
 msgid "Drag to reorder"
 msgstr ""
 
@@ -768,13 +768,13 @@ msgid "Caption"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:275
-#: includes/class-cleanup-report-fields.php:611
+#: includes/class-cleanup-report-fields.php:622
 #: templates/types/site-optimization-body.php:92
 msgid "Before"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:275
-#: includes/class-cleanup-report-fields.php:611
+#: includes/class-cleanup-report-fields.php:622
 msgid "After"
 msgstr ""
 
@@ -800,10 +800,10 @@ msgid "Choose"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:286
-#: includes/class-cleanup-report-fields.php:668
+#: includes/class-cleanup-report-fields.php:679
 #: includes/class-cleanup-report-type-builder.php:564
-#: assets/admin.js:271
-#: assets/admin.js:478
+#: assets/admin.js:272
+#: assets/admin.js:576
 msgid "Remove"
 msgstr ""
 
@@ -836,7 +836,7 @@ msgstr ""
 #: includes/class-cleanup-report-fields.php:313
 #: templates/types/malware-cleanup-body.php:22
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:267
+#: assets/admin.js:268
 msgid "Critical"
 msgstr ""
 
@@ -853,14 +853,14 @@ msgstr ""
 #: includes/class-cleanup-report-fields.php:316
 #: templates/types/malware-cleanup-body.php:23
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:269
+#: assets/admin.js:270
 msgid "Medium"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:317
 #: templates/types/malware-cleanup-body.php:24
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:270
+#: assets/admin.js:271
 msgid "Low"
 msgstr ""
 
@@ -881,7 +881,7 @@ msgid "On the member's server, in the WordPress folder, run:"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:332
-#: assets/admin.js:654
+#: assets/admin.js:752
 msgid "Copy"
 msgstr ""
 
@@ -923,24 +923,24 @@ msgstr ""
 #: includes/class-cleanup-report-settings.php:576
 #: templates/types/malware-cleanup-body.php:215
 #: templates/types/malware-cleanup-body.php:224
-#: assets/admin.js:681
+#: assets/admin.js:779
 msgid "Plugin / theme"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:385
-#: assets/admin.js:681
+#: assets/admin.js:779
 msgid "Version"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:385
 #: templates/types/malware-cleanup-body.php:84
-#: assets/admin.js:265
+#: assets/admin.js:266
 msgid "Issue"
 msgstr ""
 
 #: includes/class-cleanup-report-fields.php:385
 #: templates/types/malware-cleanup-body.php:84
-#: assets/admin.js:266
+#: assets/admin.js:267
 msgid "Severity"
 msgstr ""
 
@@ -977,277 +977,285 @@ msgstr ""
 msgid "The report lists them with where to request delisting. Nothing ticked and no note: \"No problem identified\"."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:445
+#: includes/class-cleanup-report-fields.php:448
+msgid "Check this site"
+msgstr ""
+
+#: includes/class-cleanup-report-fields.php:450
+msgid "Looks the website up on Google (Web Risk), Spamhaus, SURBL and URIBL, and checks its HTTPS certificate. Lists that flag it are ticked below and the SSL follow-up is suggested; you can change anything before saving. VirusTotal and other vendors stay a manual check."
+msgstr ""
+
+#: includes/class-cleanup-report-fields.php:456
 msgid "Filter vendors…"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:445
+#: includes/class-cleanup-report-fields.php:456
 msgid "Filter vendors"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:455
+#: includes/class-cleanup-report-fields.php:466
 msgid "No blocklists are set up."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:455
-#: includes/class-cleanup-report-fields.php:473
-#: includes/class-cleanup-report-fields.php:538
-#: includes/class-cleanup-report-fields.php:713
+#: includes/class-cleanup-report-fields.php:466
+#: includes/class-cleanup-report-fields.php:484
+#: includes/class-cleanup-report-fields.php:549
+#: includes/class-cleanup-report-fields.php:724
 msgid "Add them in Settings"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:458
+#: includes/class-cleanup-report-fields.php:469
 msgid "Other blocklists or notes"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:459
+#: includes/class-cleanup-report-fields.php:470
 msgid "e.g. Delist requested from Norton Safe Web on 6 November"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:460
+#: includes/class-cleanup-report-fields.php:471
 msgid "Edit the blocklists"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:473
+#: includes/class-cleanup-report-fields.php:484
 msgid "No Defender settings are set up."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:477
+#: includes/class-cleanup-report-fields.php:488
 msgid "To be done by agent"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:478
+#: includes/class-cleanup-report-fields.php:489
 msgid "<strong>Applied</strong>: we configured it. <strong>Already configured</strong>: it was set up before we started. <strong>Member to do</strong>: we couldn't, so the member has to."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:479
+#: includes/class-cleanup-report-fields.php:490
 msgid "Mark all applied"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:480
-#: includes/class-cleanup-report-fields.php:486
-#: includes/class-cleanup-report-fields.php:544
-#: includes/class-cleanup-report-fields.php:720
+#: includes/class-cleanup-report-fields.php:491
+#: includes/class-cleanup-report-fields.php:497
+#: includes/class-cleanup-report-fields.php:555
+#: includes/class-cleanup-report-fields.php:731
 msgid "Leave out"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:480
-#: includes/class-cleanup-report-fields.php:486
+#: includes/class-cleanup-report-fields.php:491
+#: includes/class-cleanup-report-fields.php:497
 #: templates/types/malware-cleanup-body.php:172
 msgid "Applied"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:480
-#: includes/class-cleanup-report-fields.php:545
+#: includes/class-cleanup-report-fields.php:491
+#: includes/class-cleanup-report-fields.php:556
 #: templates/types/malware-cleanup-body.php:172
 msgid "Already configured"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:480
-#: includes/class-cleanup-report-fields.php:486
-#: includes/class-cleanup-report-fields.php:547
+#: includes/class-cleanup-report-fields.php:491
+#: includes/class-cleanup-report-fields.php:497
+#: includes/class-cleanup-report-fields.php:558
 msgid "Member to do"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:483
+#: includes/class-cleanup-report-fields.php:494
 msgid "To be done by member"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:484
+#: includes/class-cleanup-report-fields.php:495
 msgid "Settings that need the site owner. <strong>Member to do</strong>: listed for the member. <strong>Applied</strong>: already set up."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:485
+#: includes/class-cleanup-report-fields.php:496
 msgid "Mark all member to do"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:497
+#: includes/class-cleanup-report-fields.php:508
 msgid "Click a selected button again to leave the setting out of the report."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:500
+#: includes/class-cleanup-report-fields.php:511
 msgid "Clear"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:510
-#: includes/class-cleanup-report-fields.php:549
-#: includes/class-cleanup-report-fields.php:720
+#: includes/class-cleanup-report-fields.php:521
+#: includes/class-cleanup-report-fields.php:560
+#: includes/class-cleanup-report-fields.php:731
 msgid "Not in the report"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:511
+#: includes/class-cleanup-report-fields.php:522
 #: includes/class-cleanup-report-settings.php:757
 msgid "Configured to recommended settings."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:513
+#: includes/class-cleanup-report-fields.php:524
 msgid "Note for the member: what they need to do"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:521
+#: includes/class-cleanup-report-fields.php:532
 msgid "Edit the Defender checklist"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:531
+#: includes/class-cleanup-report-fields.php:542
 #: includes/class-cleanup-report-type-builder.php:776
 #: includes/class-cleanup-report-types.php:332
 msgid "Follow-ups"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:534
+#: includes/class-cleanup-report-fields.php:545
 msgid "Shown as <em>Recommended actions</em>. <strong>Already configured</strong>: in place before the cleanup. <strong>Done</strong>: we did it during the cleanup. <strong>Member to do</strong>: the member needs to act. Click a selected button again to leave the item out of the report."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:538
+#: includes/class-cleanup-report-fields.php:549
 msgid "No follow-ups are set up."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:546
+#: includes/class-cleanup-report-fields.php:557
 #: templates/types/malware-cleanup-body.php:204
 msgid "Done"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:556
+#: includes/class-cleanup-report-fields.php:567
 msgid "Edit the follow-ups list"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:568
+#: includes/class-cleanup-report-fields.php:579
 msgid "Shown in the report as Recommended rather than Required"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:568
+#: includes/class-cleanup-report-fields.php:579
 #: includes/class-cleanup-report-settings.php:723
 #: includes/class-cleanup-report-settings.php:736
 #: templates/types/malware-cleanup-body.php:204
 msgid "Recommended"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:569
+#: includes/class-cleanup-report-fields.php:580
 msgid "Kept because this report already uses it"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:569
+#: includes/class-cleanup-report-fields.php:580
 msgid "Switched off in settings"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:569
+#: includes/class-cleanup-report-fields.php:580
 msgid "Removed from settings"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:571
+#: includes/class-cleanup-report-fields.php:582
 msgid "Docs"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:571
-#: includes/class-cleanup-report-fields.php:572
+#: includes/class-cleanup-report-fields.php:582
+#: includes/class-cleanup-report-fields.php:583
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:572
+#: includes/class-cleanup-report-fields.php:583
 msgid "Open on site"
 msgstr ""
 
 #. translators: %s: a checklist item
-#: includes/class-cleanup-report-fields.php:579
+#: includes/class-cleanup-report-fields.php:590
 #, php-format
 msgid "Note for %s"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:594
+#: includes/class-cleanup-report-fields.php:605
 msgid "Pages used for the average score"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:597
+#: includes/class-cleanup-report-fields.php:608
 msgid "PageSpeed Insights performance score (0–100) of each page, before and after the work. Leave an \"after\" empty until the work is done. Each average is the sum of the pages' scores divided by the number of pages."
 msgstr ""
 
 #. translators: 1: mobile target score, 2: desktop target score, 3: URL of the settings tab where the targets are set
-#: includes/class-cleanup-report-fields.php:601
+#: includes/class-cleanup-report-fields.php:612
 #, php-format
 msgid "Targets: <strong>mobile %1$d</strong>, <strong>desktop %2$d</strong> (average after the work; <a href=\"%3$s\">change</a>)."
 msgstr ""
 
 #. translators: 1: mobile target score, 2: desktop target score
-#: includes/class-cleanup-report-fields.php:604
+#: includes/class-cleanup-report-fields.php:615
 #, php-format
 msgid "Targets: <strong>mobile %1$d</strong>, <strong>desktop %2$d</strong> (average after the work)."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:611
-#: assets/admin.js:473
+#: includes/class-cleanup-report-fields.php:622
+#: assets/admin.js:571
 msgid "Page URL"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:612
+#: includes/class-cleanup-report-fields.php:623
 #: includes/class-cleanup-report-settings.php:302
 #: templates/types/site-optimization.php:20
 msgid "Mobile"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:612
+#: includes/class-cleanup-report-fields.php:623
 #: includes/class-cleanup-report-settings.php:302
 #: templates/types/site-optimization.php:20
 msgid "Desktop"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:615
+#: includes/class-cleanup-report-fields.php:626
 msgid "No pages yet. Add each page you tested on PageSpeed Insights, with its mobile and desktop scores."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:616
+#: includes/class-cleanup-report-fields.php:627
 msgid "Average"
 msgstr ""
 
 #. translators: %s: the columns of a line, "URL | mobile before | desktop before | mobile after | desktop after"
-#: includes/class-cleanup-report-fields.php:626
+#: includes/class-cleanup-report-fields.php:637
 #, php-format
 msgid "One page per line: %s."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:627
+#: includes/class-cleanup-report-fields.php:638
 msgid "URL | mobile before | desktop before | mobile after | desktop after"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:635
+#: includes/class-cleanup-report-fields.php:646
 msgid "Add page"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:649
-#: includes/class-cleanup-report-fields.php:667
+#: includes/class-cleanup-report-fields.php:660
+#: includes/class-cleanup-report-fields.php:678
 msgid "File"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:650
-#: includes/class-cleanup-report-fields.php:671
+#: includes/class-cleanup-report-fields.php:661
+#: includes/class-cleanup-report-fields.php:682
 #: includes/class-cleanup-report-type-builder.php:44
 msgid "Code"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:689
+#: includes/class-cleanup-report-fields.php:700
 msgid "Add another code block"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:708
+#: includes/class-cleanup-report-fields.php:719
 msgid "The report colours each answer: green when it's the good one (e.g. <em>No</em> console errors), red when it isn't, and grey for N/A. Click a selected answer again to leave the test out of the report."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:710
+#: includes/class-cleanup-report-fields.php:721
 msgid "Same answers as before"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:713
+#: includes/class-cleanup-report-fields.php:724
 msgid "No items are set up."
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:718
+#: includes/class-cleanup-report-fields.php:729
 msgid "Note (optional)"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:723
+#: includes/class-cleanup-report-fields.php:734
 msgid "Edit the list"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:735
+#: includes/class-cleanup-report-fields.php:746
 #: includes/class-cleanup-report-render.php:260
 #: includes/class-cleanup-report-settings.php:335
 #: includes/class-cleanup-report-type-builder.php:387
@@ -1255,7 +1263,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:735
+#: includes/class-cleanup-report-fields.php:746
 #: includes/class-cleanup-report-render.php:260
 #: includes/class-cleanup-report-render.php:263
 #: includes/class-cleanup-report-settings.php:335
@@ -1264,7 +1272,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: includes/class-cleanup-report-fields.php:735
+#: includes/class-cleanup-report-fields.php:746
 #: templates/types/malware-cleanup-body.php:172
 msgid "N/A"
 msgstr ""
@@ -1774,10 +1782,12 @@ msgid "Outdated; update to %s"
 msgstr ""
 
 #: includes/class-cleanup-report-plugin-check.php:480
+#: includes/class-cleanup-report-site-check.php:48
 msgid "You are not allowed to do this."
 msgstr ""
 
 #: includes/class-cleanup-report-plugin-check.php:486
+#: includes/class-cleanup-report-site-check.php:53
 msgid "Too many checks in a short time. Wait a few minutes and try again."
 msgstr ""
 
@@ -1791,91 +1801,91 @@ msgid "You are not allowed to change these settings."
 msgstr ""
 
 #: includes/class-cleanup-report-plugin-registry.php:230
-#: includes/class-cleanup-report-plugin.php:152
+#: includes/class-cleanup-report-plugin.php:153
 #: includes/class-cleanup-report-settings.php:84
 #: includes/class-cleanup-report-settings.php:140
 msgid "Forbidden"
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:84
+#: includes/class-cleanup-report-plugin.php:85
 msgid "Preview"
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:87
+#: includes/class-cleanup-report-plugin.php:88
 msgid "Open task"
 msgstr ""
 
 #. translators: %s: the mark on reports that aren't approved yet, e.g. NOT FINAL
-#: includes/class-cleanup-report-plugin.php:107
+#: includes/class-cleanup-report-plugin.php:108
 #, php-format
 msgid "This report can be downloaded once it's approved. Until then, use \"Preview in browser\" (marked %s)."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:111
+#: includes/class-cleanup-report-plugin.php:112
 msgid "Not approved yet"
 msgstr ""
 
 #. translators: %s: the key the report's type was saved under, e.g. site_migration
-#: includes/class-cleanup-report-plugin.php:126
+#: includes/class-cleanup-report-plugin.php:127
 #, php-format
 msgid "This report's type, \"%s\", no longer exists, so the report can't be previewed or printed. Its values are kept: they come back if the type is added again."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:130
+#: includes/class-cleanup-report-plugin.php:131
 msgid "Report type not found"
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:143
+#: includes/class-cleanup-report-plugin.php:144
 msgid "This link has expired. Go back to the Reports list and try again."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:143
+#: includes/class-cleanup-report-plugin.php:144
 msgid "Link expired"
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:146
+#: includes/class-cleanup-report-plugin.php:147
 msgid "Report not found."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:146
+#: includes/class-cleanup-report-plugin.php:147
 msgid "Not found"
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:152
+#: includes/class-cleanup-report-plugin.php:153
 msgid "You are not allowed to view this report."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:166
+#: includes/class-cleanup-report-plugin.php:167
 msgid "<strong>Waiting for your review.</strong> Approve it, or send it back with notes, in the Save & review box."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:167
+#: includes/class-cleanup-report-plugin.php:168
 msgid "<strong>Submitted for review.</strong> A Buddylead will check this report; their notes will appear in the Save & review box."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:172
+#: includes/class-cleanup-report-plugin.php:173
 msgid "This report needs changes before it can be sent."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:179
+#: includes/class-cleanup-report-plugin.php:180
 msgid "Report saved."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:183
+#: includes/class-cleanup-report-plugin.php:184
 msgid "Custom field updated."
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:184
+#: includes/class-cleanup-report-plugin.php:185
 msgid "Custom field deleted."
 msgstr ""
 
 #. translators: %s: date and time of the revision
-#: includes/class-cleanup-report-plugin.php:189
+#: includes/class-cleanup-report-plugin.php:190
 #, php-format
 msgid "Report restored to revision from %s"
 msgstr ""
 
-#: includes/class-cleanup-report-plugin.php:196
+#: includes/class-cleanup-report-plugin.php:197
 msgid "Draft saved."
 msgstr ""
 
@@ -1966,7 +1976,7 @@ msgstr ""
 
 #: includes/class-cleanup-report-render.php:327
 #: templates/types/malware-cleanup-body.php:87
-#: assets/admin.js:268
+#: assets/admin.js:269
 msgid "High"
 msgstr ""
 
@@ -2310,7 +2320,7 @@ msgid "Add vendor"
 msgstr ""
 
 #: includes/class-cleanup-report-settings.php:376
-#: assets/admin.js:694
+#: assets/admin.js:792
 msgid "Vendor"
 msgstr ""
 
@@ -2587,7 +2597,7 @@ msgstr ""
 #: includes/class-cleanup-report-settings.php:545
 #: includes/class-cleanup-report-settings.php:594
 #: includes/class-cleanup-report-settings.php:649
-#: assets/admin.js:618
+#: assets/admin.js:716
 msgid "Not maintained"
 msgstr ""
 
@@ -2603,7 +2613,7 @@ msgid "Maintained"
 msgstr ""
 
 #: includes/class-cleanup-report-settings.php:545
-#: assets/admin.js:617
+#: assets/admin.js:715
 msgid "Closed"
 msgstr ""
 
@@ -2638,7 +2648,7 @@ msgstr ""
 #: includes/class-cleanup-report-settings.php:576
 #: templates/types/malware-cleanup-body.php:215
 #: templates/types/malware-cleanup-body.php:224
-#: assets/admin.js:681
+#: assets/admin.js:779
 msgid "Why"
 msgstr ""
 
@@ -2791,7 +2801,7 @@ msgid "Restore default items"
 msgstr ""
 
 #: includes/class-cleanup-report-settings.php:691
-#: assets/admin.js:961
+#: assets/admin.js:1059
 msgid "New item"
 msgstr ""
 
@@ -2931,6 +2941,83 @@ msgstr ""
 
 #: includes/class-cleanup-report-settings.php:761
 msgid "Optional. Shown in the report as \"Public doc\", like the team's report template."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:62
+#: assets/admin.js:506
+msgid "Enter the website URL first."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:65
+msgid "This address points to a private or local network, so it can't be checked."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:99
+msgid "Not checked: no Google Web Risk API key in wp-config.php."
+msgstr ""
+
+#. translators: %s: HTTP status code or error
+#: includes/class-cleanup-report-site-check.php:108
+#, php-format
+msgid "Google didn't answer (%s). Check the API key and that the Web Risk API is enabled."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:114
+msgid "malware"
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:114
+msgid "phishing"
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:114
+msgid "unwanted software"
+msgstr ""
+
+#. translators: %s: threat types, e.g. "malware, phishing"
+#: includes/class-cleanup-report-site-check.php:117
+#, php-format
+msgid "Flagged for %s."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:131
+msgid "The list refused the lookup from this server, so it couldn't be checked. Check it by hand."
+msgstr ""
+
+#. translators: 1: domain, 2: what the list says, e.g. "spam domain"
+#: includes/class-cleanup-report-site-check.php:135
+#, php-format
+msgid "%1$s is listed (%2$s)."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:201
+msgid "Valid certificate."
+msgstr ""
+
+#. translators: 1: date, 2: number of days, 3: certificate issuer, e.g. ", Let's Encrypt"
+#: includes/class-cleanup-report-site-check.php:203
+#, php-format
+msgid "Valid certificate until %1$s (%2$d day left)%3$s."
+msgid_plural "Valid certificate until %1$s (%2$d days left)%3$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date
+#: includes/class-cleanup-report-site-check.php:215
+#, php-format
+msgid "The certificate expired on %s."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:216
+msgid "The certificate isn't valid for this address (self-signed, wrong name or incomplete chain)."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:224
+msgid "The site doesn't answer over HTTPS."
+msgstr ""
+
+#: includes/class-cleanup-report-site-check.php:226
+msgid "Couldn't complete an HTTPS connection (timeout or dropped connection). Check it by hand."
 msgstr ""
 
 #: includes/class-cleanup-report-type-builder.php:32
@@ -4428,22 +4515,22 @@ msgid "Page"
 msgstr ""
 
 #: templates/types/site-optimization-body.php:120
-#: assets/admin.js:474
+#: assets/admin.js:572
 msgid "Mobile before"
 msgstr ""
 
 #: templates/types/site-optimization-body.php:120
-#: assets/admin.js:476
+#: assets/admin.js:574
 msgid "Mobile after"
 msgstr ""
 
 #: templates/types/site-optimization-body.php:120
-#: assets/admin.js:475
+#: assets/admin.js:573
 msgid "Desktop before"
 msgstr ""
 
 #: templates/types/site-optimization-body.php:120
-#: assets/admin.js:477
+#: assets/admin.js:575
 msgid "Desktop after"
 msgstr ""
 
@@ -4459,7 +4546,7 @@ msgstr ""
 
 #. translators: 1: mobile target score, 2: desktop target score
 #: templates/types/site-optimization-body.php:142
-msgid "* Score calculated by the sum of the individual pages' score divided by the number of selected pages. Score calculated using a VPN to the closest server location."
+msgid "* Score calculated by the sum of the individual pages' score divided by the number of selected pages."
 msgstr ""
 
 #. translators: 1: link to the shared JSON, 2: link to the Lighthouse viewer
@@ -4593,187 +4680,237 @@ msgid "Use this image"
 msgstr ""
 
 #. translators: %d: number of components in the table
-#: assets/admin.js:150
+#: assets/admin.js:151
 #, js-format
 msgid "use %d from the table below"
 msgstr ""
 
-#: assets/admin.js:163
+#: assets/admin.js:164
 msgid "Replace what's in the editor with the standard text?"
 msgstr ""
 
-#: assets/admin.js:263
+#: assets/admin.js:264
 msgid "Plugin or theme"
 msgstr ""
 
-#: assets/admin.js:264
+#: assets/admin.js:265
 msgid "Installed version"
 msgstr ""
 
-#: assets/admin.js:265
+#: assets/admin.js:266
 msgid "5 known vulnerabilities; update to 7.1.0+"
 msgstr ""
 
 #. translators: %s: the values typed, e.g. "urgent" (Slider Revolution)
-#: assets/admin.js:294
+#: assets/admin.js:295
 #, js-format
 msgid "Not a severity, so set to Medium: %s. Use critical, high, medium or low."
 msgstr ""
 
-#: assets/admin.js:351
-#: assets/admin.js:594
+#: assets/admin.js:352
+#: assets/admin.js:692
 msgid "Back to table"
 msgstr ""
 
-#: assets/admin.js:478
+#: assets/admin.js:437
+msgid "Listed"
+msgstr ""
+
+#: assets/admin.js:438
+msgid "Not listed"
+msgstr ""
+
+#: assets/admin.js:439
+msgid "Couldn't check"
+msgstr ""
+
+#: assets/admin.js:440
+msgid "Not checked"
+msgstr ""
+
+#: assets/admin.js:455
+msgid "(ticked below)"
+msgstr ""
+
+#: assets/admin.js:470
+msgid "(Configure SSL follow-up set)"
+msgstr ""
+
+#: assets/admin.js:472
+msgid "(Configure SSL follow-up already answered: left as it is)"
+msgstr ""
+
+#. translators: 1: WordPress version on the site, 2: latest version
+#: assets/admin.js:480
+#, js-format
+msgid "%1$s (latest is %2$s)"
+msgstr ""
+
+#: assets/admin.js:480
+msgid "the site doesn't show its version"
+msgstr ""
+
+#. translators: 1: website, 2: date and time
+#: assets/admin.js:494
+#, js-format
+msgid "Checked %1$s on %2$s. Change any answer below before saving."
+msgstr ""
+
+#: assets/admin.js:512
+msgid "Checking… (up to half a minute)"
+msgstr ""
+
+#: assets/admin.js:518
+#: assets/admin.js:850
+msgid "The check failed."
+msgstr ""
+
+#: assets/admin.js:521
+#: assets/admin.js:853
+msgid "The check failed (network or server error). Try again."
+msgstr ""
+
+#: assets/admin.js:576
 msgid "Remove page"
 msgstr ""
 
 #. translators: %d: the target average score
-#: assets/admin.js:531
+#: assets/admin.js:629
 #, js-format
 msgid "Target %d"
 msgstr ""
 
 #. translators: 1: row number, 2: column, e.g. "Mobile after"
-#: assets/admin.js:546
+#: assets/admin.js:644
 #, js-format
 msgid "row %1$d, %2$s"
 msgstr ""
 
 #. translators: %d: row number
-#: assets/admin.js:553
+#: assets/admin.js:651
 #, js-format
 msgid "row %d, page address"
 msgstr ""
 
 #. translators: %s: list of cells, e.g. "row 2, Mobile after"
-#: assets/admin.js:557
+#: assets/admin.js:655
 #, js-format
 msgid "Check %s: scores are whole numbers from 0 to 100, and pages are full addresses starting with https://."
 msgstr ""
 
-#: assets/admin.js:619
+#: assets/admin.js:717
 msgid "Vulnerable"
 msgstr ""
 
-#: assets/admin.js:620
+#: assets/admin.js:718
 msgid "Update available"
 msgstr ""
 
-#: assets/admin.js:621
+#: assets/admin.js:719
 msgid "Unknown"
 msgstr ""
 
-#: assets/admin.js:654
+#: assets/admin.js:752
 msgid "Copied"
 msgstr ""
 
-#: assets/admin.js:655
+#: assets/admin.js:753
 msgid "Copy this command:"
 msgstr ""
 
-#: assets/admin.js:681
+#: assets/admin.js:779
 msgid "Add to report"
 msgstr ""
 
-#: assets/admin.js:686
+#: assets/admin.js:784
 msgid "theme"
 msgstr ""
 
-#: assets/admin.js:686
+#: assets/admin.js:784
 msgid "premium"
 msgstr ""
 
-#: assets/admin.js:689
+#: assets/admin.js:787
 msgid "Marked as maintained in your plugin list"
 msgstr ""
 
-#: assets/admin.js:689
+#: assets/admin.js:787
 msgid "Maintained, up to date, no known vulnerabilities"
 msgstr ""
 
 #. translators: %s: what failed
-#: assets/admin.js:691
+#: assets/admin.js:789
 #, js-format
 msgid "%s. Try again later."
 msgstr ""
 
-#: assets/admin.js:700
-#: assets/admin.js:726
+#: assets/admin.js:798
+#: assets/admin.js:824
 msgid "Added"
 msgstr ""
 
-#: assets/admin.js:704
+#: assets/admin.js:802
 msgid "Components"
 msgstr ""
 
-#: assets/admin.js:707
+#: assets/admin.js:805
 msgid "Replace list"
 msgstr ""
 
-#: assets/admin.js:710
+#: assets/admin.js:808
 msgid "Reinstall list"
 msgstr ""
 
 #. translators: %d: number of flagged plugins and themes
-#: assets/admin.js:719
+#: assets/admin.js:817
 #, js-format
 msgid "Add the %d flagged item to the report"
 msgid_plural "Add all %d flagged to the report"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin.js:727
+#: assets/admin.js:825
 msgid "Added to the components table and the Replace list"
 msgstr ""
 
-#: assets/admin.js:729
+#: assets/admin.js:827
 msgid "Components table, plus the Replace list for closed or abandoned items. Review the wording before sending."
 msgstr ""
 
 #. translators: 1: number of plugins and themes checked, 2: summary, e.g. "2 vulnerable · 1 closed"
-#: assets/admin.js:734
+#: assets/admin.js:832
 #, js-format
 msgid "%1$d checked: %2$s"
 msgstr ""
 
-#: assets/admin.js:740
+#: assets/admin.js:838
 msgid "Paste the command's output first."
 msgstr ""
 
-#: assets/admin.js:746
+#: assets/admin.js:844
 msgid "Checking… (up to half a minute the first time)"
 msgstr ""
 
-#: assets/admin.js:752
-msgid "The check failed."
-msgstr ""
-
-#: assets/admin.js:755
-msgid "The check failed (network or server error). Try again."
-msgstr ""
-
 #. translators: 1: applied, 2: already configured, 3: for the member (counts)
-#: assets/admin.js:787
+#: assets/admin.js:885
 #, js-format
 msgid "%1$d applied · %2$d already configured · %3$d for the member"
 msgstr ""
 
 #. translators: 1: already configured, 2: done, 3: for the member (counts)
-#: assets/admin.js:799
+#: assets/admin.js:897
 #, js-format
 msgid "%1$d already configured · %2$d done · %3$d for the member"
 msgstr ""
 
 #. translators: %d: number of items left out of the report
-#: assets/admin.js:802
+#: assets/admin.js:900
 #, js-format
 msgid "%d left out"
 msgstr ""
 
 #. translators: %d: number of vendors
-#: assets/admin.js:829
+#: assets/admin.js:927
 #, js-format
 msgid "%d vendor ticked"
 msgid_plural "%d vendors ticked"
@@ -4781,7 +4918,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of items
-#: assets/admin.js:936
+#: assets/admin.js:1034
 #, js-format
 msgid "Delete %d item from the list? It comes back if a report checks it again."
 msgid_plural "Delete %d items from the list? They come back if a report checks them again."
@@ -4789,12 +4926,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: item name
-#: assets/admin.js:950
+#: assets/admin.js:1048
 #, js-format
 msgid "Delete \"%s\"? Reports that already use it keep it."
 msgstr ""
 
-#: assets/admin.js:976
+#: assets/admin.js:1074
 msgid "Give every item a name, or delete the ones you don't need."
 msgstr ""
 
