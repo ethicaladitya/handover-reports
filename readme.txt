@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.7.1 =
+* "Check this site" no longer looks the site up on Google: Google's lists need a paid API key for commercial use. It checks Spamhaus DBL, SURBL and URIBL (free, no key), HTTPS and the WordPress version; Google stays a manual check, like VirusTotal.
 
 = 2.7.0 =
 * Malware cleanup reports: "Check this site" (under Security blocklists) looks the website up on Google Web Risk (with an API key in wp-config.php: define( 'CRG_GOOGLE_WEB_RISK_KEY', '…' )), Spamhaus DBL, SURBL and URIBL, checks its HTTPS certificate and reads the WordPress version it shows. Lists that flag the site are ticked, and the Configure SSL follow-up is suggested when it isn't answered yet; staff can change every answer before saving. VirusTotal and other vendors stay a manual check. SURBL and URIBL join the blocklist vendors.

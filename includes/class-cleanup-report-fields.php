@@ -447,7 +447,7 @@ class Cleanup_Report_Fields {
                 <p>
                     <button type="button" class="button crg-sc-run"><?php esc_html_e( 'Check this site', 'cleanup-report-generator' ); ?></button>
                     <span class="spinner"></span>
-                    <span class="crg-sc-msg description"><?php esc_html_e( 'Looks the website up on Google (Web Risk), Spamhaus, SURBL and URIBL, and checks its HTTPS certificate. Lists that flag it are ticked below and the SSL follow-up is suggested; you can change anything before saving. VirusTotal and other vendors stay a manual check.', 'cleanup-report-generator' ); ?></span>
+                    <span class="crg-sc-msg description"><?php esc_html_e( 'Looks the website up on Spamhaus, SURBL and URIBL, and checks its HTTPS certificate. Lists that flag it are ticked below and the SSL follow-up is suggested; you can change anything before saving. Google, VirusTotal and the other vendors stay a manual check.', 'cleanup-report-generator' ); ?></span>
                 </p>
                 <div class="crg-sc-out"></div>
             </div>
