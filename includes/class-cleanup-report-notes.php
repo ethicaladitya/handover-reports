@@ -40,7 +40,7 @@ class Cleanup_Report_Notes {
         'media_buttons' => false,
         'teeny'         => false,
         'textarea_rows' => 4,
-        'tinymce'       => [ 'toolbar1' => 'bold,italic,bullist,numlist,link,unlink', 'toolbar2' => '' ],
+        'tinymce'       => [ 'toolbar1' => 'bold,italic,bullist,numlist,link,unlink', 'toolbar2' => '', 'elementpath' => false ], // no "p" tag path under the editor
         'quicktags'     => [ 'buttons' => 'strong,em,ul,ol,li,link,code' ],
     ];
 

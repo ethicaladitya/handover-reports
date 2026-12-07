@@ -449,7 +449,10 @@ class Cleanup_Report_Admin {
 
     public static function register_meta_boxes( $post ) {
         foreach ( Cleanup_Report_Types::for_report( $post->ID )['sections'] as $key => $section ) {
-            add_meta_box( 'crg_box_' . $key, $section['title'], [ __CLASS__, 'box_section' ], 'cleanup_report', 'normal', 'high', [ 'section' => $key ] );
+            // 'core', not 'high': WordPress keeps one box order per user for every report type and prints the boxes in
+            // it (its 'sorted' slot) after the 'high' ones. Moving boxes on a cleanup report would otherwise push
+            // Member & website, which every type shares, below an optimization report's own sections.
+            add_meta_box( 'crg_box_' . $key, $section['title'], [ __CLASS__, 'box_section' ], 'cleanup_report', 'normal', 'core', [ 'section' => $key ] );
         }
         // The Review box saves the report, so WordPress's Publish box (its own status, visibility and publish date,
         // which mean nothing for reports) is removed. The Review box comes first, where Publish used to be.
