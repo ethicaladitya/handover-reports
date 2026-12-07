@@ -127,7 +127,7 @@ class Cleanup_Report_Admin {
             }
             $out[ $section['title'] ] = array_merge( $out[ $section['title'] ] ?? [], $keys ); // two sections may share a title
         }
-        $out['Notes'] = [ 'crg_author_notes', 'crg_review_notes' ]; // stored in English in the history; translated on display
+        $out['Notes'] = [ 'crg_author_notes', 'crg_review_notes', Cleanup_Report_Notes::META ]; // stored in English in the history; translated on display
         return $out;
     }
 
@@ -367,6 +367,17 @@ class Cleanup_Report_Admin {
     }
 
     /** Current values of every field, by section, to see what a save changed. */
+    /** When the report last changed review status (a timestamp; 0 if never), from its history. */
+    private static function last_step_time( $post_id ) {
+        $steps = array_merge( array_values( self::HISTORY_STEPS ), [ 'Resubmitted for review' ] );
+        foreach ( array_reverse( (array) get_post_meta( $post_id, 'crg_history', true ) ) as $e ) {
+            if ( is_array( $e ) && in_array( $e['a'] ?? '', $steps, true ) ) {
+                return (int) $e['t'];
+            }
+        }
+        return 0;
+    }
+
     private static function history_snapshot( $post_id ) {
         $snap = [];
         foreach ( self::history_fields( $post_id ) as $section => $keys ) {
@@ -661,19 +672,12 @@ class Cleanup_Report_Admin {
         $status       = self::status( $post->ID );
         $lead         = self::is_buddylead();
         $allowed      = self::allowed_statuses( $status, $lead );
-        $author_notes = get_post_meta( $post->ID, 'crg_author_notes', true );
-        $review_notes = get_post_meta( $post->ID, 'crg_review_notes', true );
         $names        = array_filter( array_map( static function ( $id ) { $u = get_userdata( $id ); return $u ? $u->display_name : ''; }, self::buddyleads() ) );
         ?>
         <div class="crg-review">
             <p><?php self::status_badge( $status ); ?></p>
             <?php self::review_dates( $post ); ?>
-            <?php if ( $review_notes ) : ?>
-                <div class="crg-note-box is-review"><strong><?php esc_html_e( 'Buddylead\'s notes', 'cleanup-report-generator' ); ?></strong><br><?php echo nl2br( esc_html( $review_notes ) ); ?></div>
-            <?php endif; ?>
-            <?php if ( $author_notes && $lead ) : ?>
-                <div class="crg-note-box"><strong><?php esc_html_e( 'Notes from the author', 'cleanup-report-generator' ); ?></strong><br><?php echo nl2br( esc_html( $author_notes ) ); ?></div>
-            <?php endif; ?>
+            <?php Cleanup_Report_Notes::render_list( $post->ID ); ?>
             <p>
                 <label for="crg_review_status"><strong><?php esc_html_e( 'Status', 'cleanup-report-generator' ); ?></strong></label>
                 <select id="crg_review_status" name="crg_review_status" class="widefat" data-current="<?php echo esc_attr( $status ); ?>">
@@ -699,16 +703,10 @@ class Cleanup_Report_Admin {
                 <?php endif; ?>
             </p>
             <?php if ( $lead ) : ?>
-                <p>
-                    <label for="crg_review_notes"><strong><?php esc_html_e( 'Notes for the author', 'cleanup-report-generator' ); ?></strong></label>
-                    <textarea id="crg_review_notes" name="crg_review_notes" rows="3" class="widefat" placeholder="<?php esc_attr_e( 'What needs changing, or why it\'s approved', 'cleanup-report-generator' ); ?>"><?php echo esc_textarea( $review_notes ); ?></textarea>
-                </p>
+                <?php Cleanup_Report_Notes::render_form( $post->ID, 'review', __( 'Notes for the author', 'cleanup-report-generator' ) ); ?>
             <?php endif; ?>
             <?php if ( in_array( $status, [ 'draft', 'needs_revision' ], true ) ) : ?>
-                <p>
-                    <label for="crg_author_notes"><strong><?php esc_html_e( 'Notes for the Buddylead', 'cleanup-report-generator' ); ?></strong></label>
-                    <textarea id="crg_author_notes" name="crg_author_notes" rows="2" class="widefat" placeholder="<?php esc_attr_e( 'Anything they should check', 'cleanup-report-generator' ); ?>"><?php echo esc_textarea( $author_notes ); ?></textarea>
-                </p>
+                <?php Cleanup_Report_Notes::render_form( $post->ID, 'author', __( 'Notes for the Buddylead', 'cleanup-report-generator' ) ); ?>
             <?php endif; ?>
             <div class="crg-save">
                 <?php // Replaces WordPress's Publish box: the post status follows the review status (sync_post_status()). ?>
@@ -736,6 +734,10 @@ class Cleanup_Report_Admin {
         }
 
         $before = self::history_snapshot( $post_id );
+        $notes  = [ // the notes written in this save, if any (only Buddyleads write review notes)
+            'author' => Cleanup_Report_Notes::posted( 'author' ),
+            'review' => Cleanup_Report_Notes::posted( 'review' ),
+        ];
 
         // Review status: checked against what this user may do (only Buddyleads approve; completing needs approval).
         if ( isset( $_POST['crg_review_status'] ) ) {
@@ -743,10 +745,10 @@ class Cleanup_Report_Admin {
             $new = self::next_status( $post_id, sanitize_key( wp_unslash( $_POST['crg_review_status'] ) ) );
             if ( $new !== $old ) {
                 self::$changed_to = $new;
-                // History: the step, with the note that goes with it (the Buddylead's when they review, else the writer's).
-                $note_key = in_array( $new, [ 'needs_revision', 'approved' ], true ) ? 'crg_review_notes' : ( 'submitted' === $new ? 'crg_author_notes' : '' );
-                $posted   = $note_key && isset( $_POST[ $note_key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $note_key ] ) ) : '';
-                $note     = get_post_meta( $post_id, $note_key, true ) === $posted ? '' : $posted; // only a note written for this step
+                // History: the step, with the note written for it (the Buddylead's when they review, else the writer's).
+                $note_kind = in_array( $new, [ 'needs_revision', 'approved' ], true ) ? 'review' : ( 'submitted' === $new ? 'author' : '' );
+                $note      = $note_kind && $notes[ $note_kind ] ? Cleanup_Report_Notes::with_title( $notes[ $note_kind ] ) : '';
+                $last_step = self::last_step_time( $post_id ); // before this step is logged
                 self::log( $post_id, 'submitted' === $new && 'needs_revision' === $old ? 'Resubmitted for review' : self::HISTORY_STEPS[ $new ], $note );
                 update_post_meta( $post_id, 'crg_review_status', $new );
                 $stamp = [ 'submitted' => 'submitted', 'approved' => 'reviewed', 'complete' => 'completed' ][ $new ] ?? '';
@@ -755,11 +757,14 @@ class Cleanup_Report_Admin {
                     update_post_meta( $post_id, 'crg_' . $stamp . '_by', get_current_user_id() );
                 }
                 // Review emails: Buddyleads on submit; the submitter when it's sent back or approved. The email carries
-                // the notes as they stand (an approval only a note written for it, not the earlier revision notes).
-                if ( $note_key && ! isset( $_POST[ $note_key ] ) ) {
-                    $posted = (string) get_post_meta( $post_id, $note_key, true ); // not on the form: the saved notes
+                // the note written for this step; without one, a submit or a send-back carries a note saved since the
+                // last step (written earlier, then submitted), never an older round. An approval only its own note.
+                $mail_note = $note;
+                if ( '' === $mail_note && $note_kind && 'approved' !== $new ) {
+                    $latest    = Cleanup_Report_Notes::latest( $post_id, $note_kind );
+                    $mail_note = $latest && (int) $latest['t'] > $last_step ? Cleanup_Report_Notes::with_title( $latest ) : '';
                 }
-                Cleanup_Report_Notifications::status_changed( $post_id, $old, $new, 'approved' === $new ? $note : $posted );
+                Cleanup_Report_Notifications::status_changed( $post_id, $old, $new, $mail_note );
             }
         }
         // An approved report is read-only for Writers: only its status (to Completed) is saved.
@@ -767,11 +772,9 @@ class Cleanup_Report_Admin {
             return;
         }
         Cleanup_Report_Types::save( $post_id, sanitize_key( wp_unslash( $_POST['crg_report_type'] ?? '' ) ) ); // only sets a missing type
-        if ( isset( $_POST['crg_author_notes'] ) ) {
-            update_post_meta( $post_id, 'crg_author_notes', wp_slash( sanitize_textarea_field( wp_unslash( $_POST['crg_author_notes'] ) ) ) );
-        }
-        if ( isset( $_POST['crg_review_notes'] ) && self::is_buddylead() ) {
-            update_post_meta( $post_id, 'crg_review_notes', wp_slash( sanitize_textarea_field( wp_unslash( $_POST['crg_review_notes'] ) ) ) );
+        // Notes: each one written is added to the report's notes (Cleanup_Report_Notes); an empty editor adds none.
+        foreach ( array_filter( $notes ) as $new_note ) {
+            Cleanup_Report_Notes::add( $post_id, $new_note );
         }
 
         // The report type's fields, each sanitised by its field type (Cleanup_Report_Fields::save()).

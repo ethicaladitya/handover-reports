@@ -24,7 +24,7 @@ class Cleanup_Report_Render {
             'title'        => get_the_title( $post_id ),
             'client'       => $m['crg_client_name'] ?? '',
             'site'         => $m['crg_site_url'] ?? '',
-            'date'         => $m['crg_report_date'] ?? '',
+            'date'         => ( $m['crg_report_date'] ?? '' ) ?: wp_date( 'Y-m-d' ), // no date set: the day it's downloaded
             'request_link' => $m['crg_request_link'] ?? '',
             'brand'        => self::brand(),
             'screenshots'  => [], // a Malware cleanup report's evidence; the other types keep theirs in their own data

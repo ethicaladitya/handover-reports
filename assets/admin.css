@@ -618,6 +618,43 @@
 	border-left-color: var(--crg-blue);
 	background: var(--crg-blue-soft);
 }
+.crg-notes-log {
+	max-height: 340px;
+	margin: 0 0 12px;
+	overflow-y: auto;
+}
+.crg-notes-log .crg-note-box {
+	margin-bottom: 6px;
+}
+.crg-note-box summary {
+	cursor: pointer;
+}
+.crg-note-box summary .crg-muted {
+	display: block;
+	font-size: 11.5px;
+}
+.crg-note-body {
+	margin-top: 6px;
+	overflow-wrap: anywhere;
+}
+.crg-note-body p,
+.crg-note-body ul,
+.crg-note-body ol {
+	margin: 0 0 6px;
+}
+.crg-note-body ul,
+.crg-note-body ol {
+	padding-left: 18px;
+}
+.crg-note-body ul {
+	list-style: disc;
+}
+.crg-note-form {
+	margin: 0 0 12px;
+}
+.crg-note-form > input[type="text"] {
+	margin: 4px 0 6px;
+}
 .crg-status-badge {
 	display: inline-block;
 	padding: 2px 9px;

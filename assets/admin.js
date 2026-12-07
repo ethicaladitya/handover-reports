@@ -198,6 +198,27 @@
 		$status.on( 'change', syncSave );
 		syncSave();
 
+		/* Notes editors: dragging their box reloads TinyMCE's frame, which empties it. Take the editor off while the
+		   box moves (its text kept in the textarea) and put it back once it's dropped. */
+		$( '.meta-box-sortables' ).on( 'sortstart', function ( e, ui ) {
+			ui.item.find( '.crg-note-form .wp-editor-area' ).each( function () {
+				var ed = window.tinymce && tinymce.get( this.id );
+				if ( ed ) {
+					ed.save();
+					ed.remove();
+					$( this ).data( 'crg-mce', true );
+				}
+			} );
+		} ).on( 'sortstop', function ( e, ui ) {
+			ui.item.find( '.crg-note-form .wp-editor-area' ).each( function () {
+				var init = window.tinyMCEPreInit && tinyMCEPreInit.mceInit[ this.id ];
+				if ( $( this ).data( 'crg-mce' ) && init ) {
+					$( this ).removeData( 'crg-mce' );
+					tinymce.init( init );
+				}
+			} );
+		} );
+
 		/* Writer: Submit for review in one click. */
 		$( '.crg-submit-review' ).on( 'click', function () {
 			$status.val( 'submitted' );
