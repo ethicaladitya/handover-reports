@@ -129,7 +129,7 @@ $checklist = static function ( $phase, array $rows ) use ( $opt, $images, $h2 ) 
             </tr>
         <?php endforeach; ?>
             <tr class="avg">
-                <td class="name"><?php esc_html_e( 'Average Page Score', 'cleanup-report-generator' ); ?></td>
+                <td class="name"><?php esc_html_e( 'Average Page Score', 'cleanup-report-generator' ); ?>*</td>
                 <?php foreach ( [ 'mobile_before', 'mobile_after', 'desktop_before', 'desktop_after' ] as $col ) :
                     $a = $avg[ $col ];
                     // Only the averages after the work are coloured, against their target: green reached, amber not.
@@ -139,7 +139,7 @@ $checklist = static function ( $phase, array $rows ) use ( $opt, $images, $h2 ) 
             </tr>
         </tbody>
     </table>
-    <p class="muted" style="font-size:7.5pt"><?php echo esc_html( sprintf( /* translators: 1: mobile target score, 2: desktop target score */ __( 'The targets apply to the average page score, not to each page: mobile %1$d, desktop %2$d. A green average reached its target, an amber one didn\'t.', 'cleanup-report-generator' ), (int) $targets['mobile'], (int) $targets['desktop'] ) ); ?><br><?php esc_html_e( '* Score calculated by the sum of the individual pages\' score divided by the number of selected pages. Score calculated using a VPN to the closest server location.', 'cleanup-report-generator' ); ?><?php if ( $opt['json_link'] ) : ?> <?php echo wp_kses( sprintf( /* translators: 1: link to the shared JSON, 2: link to the Lighthouse viewer */ __( 'To view the data before the optimization, open the <a href="%1$s">shared JSON</a> in the <a href="%2$s">Lighthouse viewer</a>.', 'cleanup-report-generator' ), esc_url( $opt['json_link'] ), esc_url( Cleanup_Report_Optimization::LIGHTHOUSE ) ), [ 'a' => [ 'href' => [] ] ] ); ?><?php endif; ?></p>
+    <p class="muted" style="font-size:7.5pt"><?php echo esc_html( sprintf( /* translators: 1: mobile target score, 2: desktop target score */ __( 'The targets apply to the average page score, not to each page: mobile %1$d, desktop %2$d. A green average reached its target, an amber one didn\'t.', 'cleanup-report-generator' ), (int) $targets['mobile'], (int) $targets['desktop'] ) ); ?><br><?php esc_html_e( '* Score calculated by the sum of the individual pages\' score divided by the number of selected pages.', 'cleanup-report-generator' ); ?><?php if ( $opt['json_link'] ) : ?> <?php echo wp_kses( sprintf( /* translators: 1: link to the shared JSON, 2: link to the Lighthouse viewer */ __( 'To view the data before the optimization, open the <a href="%1$s">shared JSON</a> in the <a href="%2$s">Lighthouse viewer</a>.', 'cleanup-report-generator' ), esc_url( $opt['json_link'] ), esc_url( Cleanup_Report_Optimization::LIGHTHOUSE ) ), [ 'a' => [ 'href' => [] ] ] ); ?><?php endif; ?></p>
     <?php else : ?>
         <div class="box soft muted"><?php esc_html_e( 'No scores entered.', 'cleanup-report-generator' ); ?></div>
     <?php endif; ?>

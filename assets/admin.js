@@ -138,6 +138,7 @@
 		initComponents();
 		initScores();
 		initCodes();
+		initSiteCheck();
 		initTables();
 		initPluginCheck();
 		initChecklists();
@@ -174,7 +175,7 @@
 		/* Approved report, Writer: everything read-only except the Review box (to mark it Completed). */
 		if ( $( 'body' ).hasClass( 'crg-locked' ) ) {
 			$( '#title, .postbox[id^="crg_box_"] :input' ).not( '#crg_box_export :input' ).prop( 'disabled', true );
-			$( '.crg-shot-add, .crg-component-add, .crg-score-add, .crg-code-add, .crg-code-remove, .crg-copy-pre, .crg-pc-run, .crg-set-all, .crg-use-std' ).prop( 'disabled', true );
+			$( '.crg-shot-add, .crg-component-add, .crg-score-add, .crg-code-add, .crg-code-remove, .crg-sc-run, .crg-copy-pre, .crg-pc-run, .crg-set-all, .crg-use-std' ).prop( 'disabled', true );
 			$( document ).on( 'tinymce-editor-init', function ( e, editor ) {
 				editor.mode.set( 'readonly' );
 			} );
@@ -423,6 +424,103 @@
 	/** 67.25, 85: up to two decimals. Mirrors format_avg(). */
 	function formatAvg( n ) {
 		return null === n ? '—' : String( Math.round( n * 100 ) / 100 );
+	}
+
+	/* "Check this site" (Malware cleanup): blocklists, HTTPS and the WordPress version. Results only pre-fill answers. */
+	function initSiteCheck() {
+		var $box = $( '.crg-site-check' );
+		if ( ! $box.length ) {
+			return;
+		}
+		var $out = $box.find( '.crg-sc-out' ), $msg = $box.find( '.crg-sc-msg' ), $spin = $box.find( '.spinner' );
+		var labels = {
+			listed: __( 'Listed', 'cleanup-report-generator' ),
+			clean: __( 'Not listed', 'cleanup-report-generator' ),
+			error: __( 'Couldn\'t check', 'cleanup-report-generator' ),
+			skipped: __( 'Not checked', 'cleanup-report-generator' )
+		};
+
+		function render( data, apply ) {
+			var $list = $( '<ul class="crg-sc-list"></ul>' ), notes = [];
+			$.each( data.lists || [], function ( i, row ) {
+				var $li = $( '<li></li>' ).addClass( 'is-' + row.status );
+				$li.append( $( '<strong></strong>' ).text( row.label + ': ' ) ).append( document.createTextNode( labels[ row.status ] || row.status ) );
+				if ( row.detail ) {
+					$li.append( document.createTextNode( ' · ' + row.detail ) );
+				}
+				if ( apply && 'listed' === row.status ) {
+					var $cb = $( '.crg-delist input[type=checkbox][value="' + row.vendor + '"]' );
+					if ( $cb.length ) {
+						$cb.prop( 'checked', true ).trigger( 'change' );
+						$li.append( document.createTextNode( ' ' + __( '(ticked below)', 'cleanup-report-generator' ) ) );
+					} else {
+						notes.push( row.label + ': ' + row.detail );
+					}
+				}
+				$list.append( $li );
+			} );
+			var https = data.https || {};
+			if ( https.status ) {
+				var $h = $( '<li></li>' ).addClass( 'ok' === https.status ? 'is-clean' : ( 'error' === https.status ? 'is-error' : 'is-listed' ) );
+				$h.append( $( '<strong></strong>' ).text( 'HTTPS: ' ) ).append( document.createTextNode( https.detail || '' ) );
+				var $radios = $( 'input[type=radio][name="crg_followups[ssl][status]"]' );
+				if ( apply && $radios.length && https.suggest ) { // no suggestion when the check couldn't tell
+					if ( ! $radios.filter( ':checked' ).val() ) {
+						$radios.filter( '[value="' + https.suggest + '"]' ).prop( 'checked', true ).trigger( 'change' );
+						$h.append( document.createTextNode( ' ' + __( '(Configure SSL follow-up set)', 'cleanup-report-generator' ) ) );
+					} else if ( $radios.filter( ':checked' ).val() !== https.suggest && 'fixed' !== $radios.filter( ':checked' ).val() ) {
+						$h.append( document.createTextNode( ' ' + __( '(Configure SSL follow-up already answered: left as it is)', 'cleanup-report-generator' ) ) );
+					}
+				}
+				$list.append( $h );
+			}
+			var wpv = data.wp || {};
+			var $w = $( '<li></li>' ).addClass( wpv.outdated ? 'is-listed' : 'is-info' ).append( $( '<strong></strong>' ).text( 'WordPress: ' ) );
+			/* translators: 1: WordPress version on the site, 2: latest version */
+			$w.append( document.createTextNode( wpv.version ? ( wpv.outdated && wpv.latest ? sprintf( __( '%1$s (latest is %2$s)', 'cleanup-report-generator' ), wpv.version, wpv.latest ) : wpv.version ) : __( 'the site doesn\'t show its version', 'cleanup-report-generator' ) ) );
+			$list.append( $w );
+			if ( apply && notes.length ) {
+				var $ta = $( '#crg_delist' ), current = $ta.val();
+				$.each( notes, function ( i, line ) {
+					if ( -1 === current.indexOf( line ) ) {
+						current = ( current ? current + '\n' : '' ) + line;
+					}
+				} );
+				$ta.val( current );
+			}
+			$out.empty().append( $list );
+			if ( data.checked ) {
+				/* translators: 1: website, 2: date and time */
+				$msg.text( sprintf( __( 'Checked %1$s on %2$s. Change any answer below before saving.', 'cleanup-report-generator' ), data.host, new Date( data.checked * 1000 ).toLocaleString() ) );
+			}
+		}
+
+		var last = $box.data( 'last' );
+		if ( last && last.lists ) {
+			render( last, false ); // last results, for reference: answers already saved are not changed
+		}
+
+		$box.find( '.crg-sc-run' ).on( 'click', function () {
+			var $b = $( this ), site = $.trim( $( '#crg_site_url' ).val() || '' );
+			if ( ! site ) {
+				$msg.text( __( 'Enter the website URL first.', 'cleanup-report-generator' ) );
+				$( '#crg_site_url' ).trigger( 'focus' );
+				return;
+			}
+			$b.prop( 'disabled', true );
+			$spin.addClass( 'is-active' );
+			$msg.text( __( 'Checking… (up to half a minute)', 'cleanup-report-generator' ) );
+			$.post( $box.data( 'ajax' ), { action: 'crg_check_site', nonce: $box.data( 'nonce' ), post_id: $box.data( 'post' ), site: site } )
+				.done( function ( res ) {
+					if ( res && res.success ) {
+						render( res.data, true );
+					} else {
+						$msg.text( ( res && res.data && res.data.message ) || __( 'The check failed.', 'cleanup-report-generator' ) );
+					}
+				} )
+				.fail( function () { $msg.text( __( 'The check failed (network or server error). Try again.', 'cleanup-report-generator' ) ); } )
+				.always( function () { $b.prop( 'disabled', false ); $spin.removeClass( 'is-active' ); } );
+		} );
 	}
 
 	/* Code added (Website optimization): as many code blocks as needed, each a file and its code. */

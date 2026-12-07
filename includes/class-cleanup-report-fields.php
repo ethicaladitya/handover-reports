@@ -440,6 +440,17 @@ class Cleanup_Report_Fields {
                 esc_html_e( 'The report lists them with where to request delisting. Nothing ticked and no note: "No problem identified".', 'cleanup-report-generator' );
                 ?>
             </p>
+            <?php
+            $last = get_post_meta( $post->ID, Cleanup_Report_Site_Check::META, true );
+            ?>
+            <div class="crg-site-check hide-if-no-js" data-post="<?php echo (int) $post->ID; ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'crg_check_site' ) ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-last="<?php echo esc_attr( is_array( $last ) ? wp_json_encode( $last ) : '' ); ?>">
+                <p>
+                    <button type="button" class="button crg-sc-run"><?php esc_html_e( 'Check this site', 'cleanup-report-generator' ); ?></button>
+                    <span class="spinner"></span>
+                    <span class="crg-sc-msg description"><?php esc_html_e( 'Looks the website up on Google (Web Risk), Spamhaus, SURBL and URIBL, and checks its HTTPS certificate. Lists that flag it are ticked below and the SSL follow-up is suggested; you can change anything before saving. VirusTotal and other vendors stay a manual check.', 'cleanup-report-generator' ); ?></span>
+                </p>
+                <div class="crg-sc-out"></div>
+            </div>
             <?php if ( $items ) : ?>
                 <div class="crg-delist-bar hide-if-no-js">
                     <input type="search" class="crg-delist-filter" placeholder="<?php esc_attr_e( 'Filter vendors…', 'cleanup-report-generator' ); ?>" aria-label="<?php esc_attr_e( 'Filter vendors', 'cleanup-report-generator' ); ?>">
