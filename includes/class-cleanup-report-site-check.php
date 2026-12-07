@@ -4,8 +4,8 @@
  * certificate and reads the WordPress version it shows. The results only pre-fill answers (blocklist ticks, the SSL
  * follow-up); staff can change every one of them before saving.
  *
- *  - Google Web Risk (Google's commercial Safe Browsing service): needs an API key in wp-config.php,
- *    define( 'CRG_GOOGLE_WEB_RISK_KEY', '…' ); without one it's skipped. Free up to 100,000 lookups a month.
+ * Only free lookups that need no account or API key. Google's lists (Safe Browsing / Web Risk) need a key for
+ * commercial use, so Google stays a manual check, like VirusTotal.
  *  - Domain blocklists queried over DNS: Spamhaus DBL, SURBL and URIBL. No key; free for low volumes.
  *  - HTTPS: whether the site answers over HTTPS with a valid certificate, and when it expires.
  *  - WordPress version: from the generator tag, when the site shows it.
@@ -32,11 +32,6 @@ class Cleanup_Report_Site_Check {
 
     public static function init() {
         add_action( 'wp_ajax_crg_check_site', [ __CLASS__, 'ajax' ] );
-    }
-
-    /** The Web Risk API key from wp-config.php ('' when not set). Never stored or shown. */
-    private static function web_risk_key() {
-        return defined( 'CRG_GOOGLE_WEB_RISK_KEY' ) ? trim( (string) constant( 'CRG_GOOGLE_WEB_RISK_KEY' ) ) : '';
     }
 
     /* ------------------------------------------------------------------ AJAX */
@@ -73,7 +68,7 @@ class Cleanup_Report_Site_Check {
 
     /** All checks for one website. */
     public static function run( $host ) {
-        $lists = [ self::web_risk( $host ) ];
+        $lists = [];
         foreach ( array_keys( self::DNS_LISTS ) as $zone ) {
             $lists[] = self::dns_list( $host, $zone );
         }
@@ -89,33 +84,6 @@ class Cleanup_Report_Site_Check {
     /** One list's result: [ key, label, vendor, status: listed|clean|error|skipped, detail ]. */
     private static function row( $key, $label, $vendor, $status, $detail = '' ) {
         return [ 'key' => $key, 'label' => $label, 'vendor' => $vendor, 'status' => $status, 'detail' => $detail ];
-    }
-
-    /** Google Web Risk: is the site's address on Google's malware, phishing or unwanted-software lists? */
-    private static function web_risk( $host ) {
-        $label = 'Google (Web Risk)';
-        $key   = self::web_risk_key();
-        if ( '' === $key ) {
-            return self::row( 'google', $label, 'google_safebrowsing', 'skipped', __( 'Not checked: no Google Web Risk API key in wp-config.php.', 'cleanup-report-generator' ) );
-        }
-        $found = [];
-        foreach ( [ 'https://' . $host . '/', 'http://' . $host . '/' ] as $uri ) {
-            $query = 'threatTypes=MALWARE&threatTypes=SOCIAL_ENGINEERING&threatTypes=UNWANTED_SOFTWARE&uri=' . rawurlencode( $uri ) . '&key=' . rawurlencode( $key );
-            $res   = wp_remote_get( 'https://webrisk.googleapis.com/v1/uris:search?' . $query, [ 'timeout' => 8 ] );
-            $code  = (int) wp_remote_retrieve_response_code( $res );
-            if ( is_wp_error( $res ) || 200 !== $code ) {
-                /* translators: %s: HTTP status code or error */
-                return self::row( 'google', $label, 'google_safebrowsing', 'error', sprintf( __( 'Google didn\'t answer (%s). Check the API key and that the Web Risk API is enabled.', 'cleanup-report-generator' ), is_wp_error( $res ) ? $res->get_error_message() : $code ) );
-            }
-            $body  = json_decode( (string) wp_remote_retrieve_body( $res ), true );
-            $found = array_merge( $found, (array) ( $body['threat']['threatTypes'] ?? [] ) );
-        }
-        $found = array_values( array_unique( array_map( 'sanitize_key', $found ) ) );
-        $names = [ 'malware' => __( 'malware', 'cleanup-report-generator' ), 'social_engineering' => __( 'phishing', 'cleanup-report-generator' ), 'unwanted_software' => __( 'unwanted software', 'cleanup-report-generator' ) ];
-        return $found
-            /* translators: %s: threat types, e.g. "malware, phishing" */
-            ? self::row( 'google', $label, 'google_safebrowsing', 'listed', sprintf( __( 'Flagged for %s.', 'cleanup-report-generator' ), implode( ', ', array_map( static function ( $t ) use ( $names ) { return $names[ $t ] ?? $t; }, $found ) ) ) )
-            : self::row( 'google', $label, 'google_safebrowsing', 'clean' );
     }
 
     /** A DNS blocklist: is the domain (or its parent domain) listed? */
