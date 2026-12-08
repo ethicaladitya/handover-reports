@@ -495,10 +495,24 @@
 				}
 				$list.append( $h );
 			}
-			var wpv = data.wp || {};
-			var $w = $( '<li></li>' ).addClass( wpv.outdated ? 'is-listed' : 'is-info' ).append( $( '<strong></strong>' ).text( 'WordPress: ' ) );
-			/* translators: 1: WordPress version on the site, 2: latest version */
-			$w.append( document.createTextNode( wpv.version ? ( wpv.outdated && wpv.latest ? sprintf( __( '%1$s (latest is %2$s)', 'cleanup-report-generator' ), wpv.version, wpv.latest ) : wpv.version ) : __( 'the site doesn\'t show its version', 'cleanup-report-generator' ) ) );
+			// WordPress: red when outdated, green when it's the latest release, grey otherwise (version hidden, a newer
+			// or development version, or the latest release unknown).
+			var wpv = data.wp || {}, wpText, wpClass = 'is-info';
+			if ( ! wpv.version ) {
+				wpText = __( 'the site doesn\'t show its version', 'cleanup-report-generator' );
+			} else if ( wpv.outdated && wpv.latest ) {
+				wpClass = 'is-listed';
+				/* translators: 1: WordPress version on the site, 2: latest version */
+				wpText = sprintf( __( '%1$s (latest is %2$s)', 'cleanup-report-generator' ), wpv.version, wpv.latest );
+			} else if ( wpv.latest && wpv.version === wpv.latest ) {
+				wpClass = 'is-clean';
+				/* translators: %s: WordPress version on the site */
+				wpText = sprintf( __( '%s (latest)', 'cleanup-report-generator' ), wpv.version );
+			} else {
+				wpText = wpv.version;
+			}
+			var $w = $( '<li></li>' ).addClass( wpClass ).append( $( '<strong></strong>' ).text( 'WordPress: ' ) );
+			$w.append( document.createTextNode( wpText ) );
 			$list.append( $w );
 			if ( apply && notes.length ) {
 				var $ta = $( '#crg_delist' ), current = $ta.val();
