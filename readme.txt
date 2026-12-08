@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.1
+Stable tag: 2.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.8.2 =
+* "Check this site" works on the edit screen: it read its settings from a Hosting & access row that shared its class name, so every click said "The check failed." Its styles no longer change the Hosting & access rows either.
 
 = 2.8.1 =
 * Notes editors: no tag path ("p") under the editor, so both look the same.
