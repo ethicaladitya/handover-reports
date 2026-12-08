@@ -443,7 +443,7 @@ class Cleanup_Report_Fields {
             <?php
             $last = get_post_meta( $post->ID, Cleanup_Report_Site_Check::META, true );
             ?>
-            <div class="crg-site-check hide-if-no-js" data-post="<?php echo (int) $post->ID; ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'crg_check_site' ) ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-last="<?php echo esc_attr( is_array( $last ) ? wp_json_encode( $last ) : '' ); ?>">
+            <div class="crg-sc hide-if-no-js" data-post="<?php echo (int) $post->ID; ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'crg_check_site' ) ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-last="<?php echo esc_attr( is_array( $last ) ? wp_json_encode( $last ) : '' ); ?>">
                 <p>
                     <button type="button" class="button crg-sc-run"><?php esc_html_e( 'Check this site', 'cleanup-report-generator' ); ?></button>
                     <span class="spinner"></span>

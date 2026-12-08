@@ -449,7 +449,7 @@
 
 	/* "Check this site" (Malware cleanup): blocklists, HTTPS and the WordPress version. Results only pre-fill answers. */
 	function initSiteCheck() {
-		var $box = $( '.crg-site-check' );
+		var $box = $( '.crg-sc' ); // not .crg-site-check: those are the Hosting & access question rows
 		if ( ! $box.length ) {
 			return;
 		}
