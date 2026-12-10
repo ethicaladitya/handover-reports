@@ -24,6 +24,32 @@ class Cleanup_Report_Plugin_Check {
 
     const COMMAND = 'wp plugin list --fields=name,title,version,update_version,status --format=csv; echo THEMES; wp theme list --fields=name,title,version,update_version,status --format=csv';
 
+    /**
+     * For sites without WP-CLI: run in the browser console on Plugins › Installed Plugins. Copies the same CSV as COMMAND
+     * (plugins only). The folder comes from data-plugin, since data-slug is the title for plugins not on WordPress.org,
+     * and the update version from the separate update row.
+     */
+    const BROWSER_SNIPPET = <<<'JS'
+(() => {
+  const csv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const out = ['name,title,version,update_version,status'];
+  document.querySelectorAll('#the-list tr[data-plugin]:not(.plugin-update-tr)').forEach(r => {
+    const file = r.dataset.plugin;
+    const upd = document.querySelector(`tr.plugin-update-tr[data-plugin="${CSS.escape(file)}"]`);
+    out.push([
+      file.split('/')[0].replace(/\.php$/, ''),
+      r.querySelector('.plugin-title strong')?.textContent.trim(),
+      r.querySelector('.plugin-version-author-uri')?.textContent.match(/\d[\w.-]*/)?.[0],
+      upd?.textContent.match(/\d+\.\d[\w.-]*/)?.[0],
+      r.classList.contains('active') ? 'active' : 'inactive',
+    ].map(csv).join(','));
+  });
+  const text = out.join('\n');
+  typeof copy === 'function' ? copy(text) : console.log(text);
+  console.log(`${out.length - 1} plugins copied. Paste them into the report.`);
+})();
+JS;
+
     public static function init() {
         add_action( 'wp_ajax_crg_check_plugins', [ __CLASS__, 'ajax' ] );
     }
