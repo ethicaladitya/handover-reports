@@ -224,7 +224,7 @@ class Cleanup_Report_Plugin_Registry {
 
     /* ------------------------------------------------------------------ admin-post handlers */
 
-    /** Capability check (admins and Buddyleads); each handler verifies its own nonce first (check_admin_referer). */
+    /** Capability check (administrators only); each handler verifies its own nonce first (check_admin_referer). */
     private static function guard() {
         if ( ! Cleanup_Report_Access::can_manage_plugin_list() ) {
             wp_die( esc_html__( 'You are not allowed to change these settings.', 'cleanup-report-generator' ), esc_html__( 'Forbidden', 'cleanup-report-generator' ), [ 'response' => 403, 'back_link' => true ] );

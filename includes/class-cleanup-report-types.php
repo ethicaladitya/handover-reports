@@ -82,7 +82,7 @@ class Cleanup_Report_Types {
     public static function definitions() {
         if ( null === self::$definitions ) {
             if ( function_exists( 'wp_prime_option_caches' ) ) { // both are read on every admin page (the menu): one query
-                wp_prime_option_caches( [ Cleanup_Report_Type_Builder::OPTION, self::OFF_OPTION, 'crg_buddyleads' ] ); // + the menu's Buddylead check
+                wp_prime_option_caches( [ Cleanup_Report_Type_Builder::OPTION, self::OFF_OPTION ] );
             }
             $definitions = (array) apply_filters( 'cleanup_report_types', [
                 'malware_cleanup'   => self::malware_cleanup(),
