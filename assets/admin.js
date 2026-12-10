@@ -1,4 +1,4 @@
-/* Handover: report edit screen and Reports › Settings. */
+/* WPMUDEV Services Reports: report edit screen and Reports › Settings. */
 ( function ( $ ) {
 	'use strict';
 

@@ -1,4 +1,4 @@
-/* Handover: Reports › Report types (the list and the type editor). */
+/* WPMUDEV Services Reports: Reports › Report types (the list and the type editor). */
 ( function ( $ ) {
 	'use strict';
 
