@@ -6,8 +6,8 @@
  *    the PDF of any report. An approved report is read-only for them except for marking it Completed, which they
  *    can do on any approved report.
  *  - Buddyleads (picked by name in Reports › Settings › Review): open and edit anyone's report, approve or send
- *    back, and manage the Follow-ups, Defender checklist and Plugin list settings tabs.
- *  - Administrators: full access, including approving and every setting (only they see Branding and Review).
+ *    it back.
+ *  - Administrators: full access, including approving. Only they see Reports › Settings and Report types.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -31,14 +31,14 @@ class Cleanup_Report_Access {
         return self::is_admin_user( $user_id ) || Cleanup_Report_Admin::is_buddylead( $user_id );
     }
 
-    /** May open the Plugin list tab (Buddyleads and admins). */
+    /** May open and change the Plugin list tab: administrators only. */
     public static function can_manage_plugin_list( $user_id = 0 ) {
-        return self::can_manage( $user_id );
+        return self::is_admin_user( $user_id );
     }
 
-    /** May edit the checklists: Follow-ups, Defender, Blocklists, Website optimization (Buddyleads and admins). */
+    /** May edit the checklists (Follow-ups, Defender, Blocklists, Website optimization): administrators only. */
     public static function can_manage_checklists( $user_id = 0 ) {
-        return self::can_manage( $user_id );
+        return self::is_admin_user( $user_id );
     }
 
     /** Approved or completed, and this user is a Writer: read-only except for marking it Completed. */

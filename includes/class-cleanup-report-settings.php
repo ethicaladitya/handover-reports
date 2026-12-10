@@ -1,6 +1,6 @@
 <?php
 /**
- * Reports › Settings: branding, and the two checklists staff fill in on every report.
+ * Reports › Settings: branding, review, the Plugin list and the report types' checklists. Administrators only.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -12,12 +12,7 @@ class Cleanup_Report_Settings {
         add_action( 'admin_menu', [ __CLASS__, 'menu' ] );
         add_action( 'admin_init', [ __CLASS__, 'register' ] );
         add_action( 'admin_post_crg_reset_checklist', [ __CLASS__, 'handle_reset' ] );
-        // Buddyleads can save the two checklists through options.php (which asks for manage_options by default).
-        // Branding (crg_settings) and Review (crg_review) keep the default: administrators only.
-        add_filter( 'option_page_capability_crg_followups', [ __CLASS__, 'checklist_capability' ] );
-        add_filter( 'option_page_capability_crg_defender', [ __CLASS__, 'checklist_capability' ] );
-        add_filter( 'option_page_capability_crg_blocklists', [ __CLASS__, 'checklist_capability' ] );
-        add_filter( 'option_page_capability_crg_optimization', [ __CLASS__, 'checklist_capability' ] );
+        // Every tab saves through options.php, which asks for manage_options: administrators only.
         add_filter( 'plugin_action_links_' . plugin_basename( CLEANUP_REPORT_PATH . 'cleanup-report-generator.php' ), [ __CLASS__, 'plugin_links' ] );
     }
 
@@ -26,17 +21,8 @@ class Cleanup_Report_Settings {
     }
 
     public static function menu() {
-        // Admins get every tab; Buddyleads the checklists and the Plugin list; Writers no Settings at all.
-        if ( current_user_can( 'manage_options' ) ) {
-            add_submenu_page( 'edit.php?post_type=cleanup_report', __( 'Report settings', 'cleanup-report-generator' ), __( 'Settings', 'cleanup-report-generator' ), 'manage_options', self::SLUG, [ __CLASS__, 'page' ] );
-        } elseif ( Cleanup_Report_Access::can_manage() ) {
-            add_submenu_page( 'edit.php?post_type=cleanup_report', __( 'Report settings', 'cleanup-report-generator' ), __( 'Settings', 'cleanup-report-generator' ), 'edit_posts', self::SLUG, [ __CLASS__, 'page' ] );
-        }
-    }
-
-    /** Capability options.php checks before saving a checklist: Buddyleads pass with edit_posts. */
-    public static function checklist_capability( $capability ) {
-        return Cleanup_Report_Access::can_manage_checklists() ? 'edit_posts' : $capability;
+        // Administrators only; WordPress hides the item and refuses the page for everyone else.
+        add_submenu_page( 'edit.php?post_type=cleanup_report', __( 'Report settings', 'cleanup-report-generator' ), __( 'Settings', 'cleanup-report-generator' ), 'manage_options', self::SLUG, [ __CLASS__, 'page' ] );
     }
 
     public static function plugin_links( $links ) {
@@ -95,8 +81,8 @@ class Cleanup_Report_Settings {
     const BUILT_IN_TABS = [ 'general' => 'tab_general', 'review' => 'tab_review', 'plugins' => 'tab_plugins', 'followups' => 'tab_followups', 'defender' => 'tab_defender', 'blocklists' => 'tab_blocklists', 'optimization' => 'tab_optimization' ];
 
     /**
-     * Tabs this user may open: the shared tabs (Branding and Review for admins; the Plugin list for Buddyleads too),
-     * then each report type's own tabs (its checklists: admins and Buddyleads). Writers get none.
+     * Tabs this user may open: Branding, Review and the Plugin list, then each report type's own tabs (its
+     * checklists). Administrators only; everyone else gets none.
      */
     public static function tabs() {
         $tabs = [];
@@ -406,8 +392,8 @@ class Cleanup_Report_Settings {
                 <thead><tr><th><?php esc_html_e( 'Who', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'WordPress role', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Their own reports', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Others\' reports', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Approve / send back', 'cleanup-report-generator' ); ?></th><th><?php esc_html_e( 'Settings', 'cleanup-report-generator' ); ?></th></tr></thead>
                 <tbody>
                     <tr><td><strong><?php esc_html_e( 'Writers', 'cleanup-report-generator' ); ?></strong><br><span class="crg-muted"><?php esc_html_e( 'support staff who write reports', 'cleanup-report-generator' ); ?></span></td><td><?php echo esc_html( _x( 'Editor', 'WordPress user role', 'cleanup-report-generator' ) ); ?></td><td><?php esc_html_e( 'Create, edit, submit for review', 'cleanup-report-generator' ); ?></td><td><?php esc_html_e( 'Preview; download the PDF and mark Completed once approved', 'cleanup-report-generator' ); ?></td><td>—</td><td>—</td></tr>
-                    <tr><td><strong><?php esc_html_e( 'Buddyleads', 'cleanup-report-generator' ); ?></strong><br><span class="crg-muted"><?php esc_html_e( 'ticked below', 'cleanup-report-generator' ); ?></span></td><td><?php echo esc_html( _x( 'Editor', 'WordPress user role', 'cleanup-report-generator' ) ); ?></td><td><?php esc_html_e( 'Everything', 'cleanup-report-generator' ); ?></td><td><?php esc_html_e( 'Open and edit any report', 'cleanup-report-generator' ); ?></td><td>✓</td><td><?php esc_html_e( 'Plugin list, and the checklists: Follow-ups, Defender checklist, Blocklists, Website optimization', 'cleanup-report-generator' ); ?></td></tr>
-                    <tr><td><strong><?php esc_html_e( 'Administrators', 'cleanup-report-generator' ); ?></strong></td><td><?php echo esc_html( _x( 'Administrator', 'WordPress user role', 'cleanup-report-generator' ) ); ?></td><td><?php esc_html_e( 'Everything', 'cleanup-report-generator' ); ?></td><td><?php esc_html_e( 'Everything', 'cleanup-report-generator' ); ?></td><td>✓</td><td><?php esc_html_e( 'All tabs, including Branding and Review', 'cleanup-report-generator' ); ?></td></tr>
+                    <tr><td><strong><?php esc_html_e( 'Buddyleads', 'cleanup-report-generator' ); ?></strong><br><span class="crg-muted"><?php esc_html_e( 'ticked below', 'cleanup-report-generator' ); ?></span></td><td><?php echo esc_html( _x( 'Editor', 'WordPress user role', 'cleanup-report-generator' ) ); ?></td><td><?php esc_html_e( 'Everything', 'cleanup-report-generator' ); ?></td><td><?php esc_html_e( 'Open and edit any report', 'cleanup-report-generator' ); ?></td><td>✓</td><td>—</td></tr>
+                    <tr><td><strong><?php esc_html_e( 'Administrators', 'cleanup-report-generator' ); ?></strong></td><td><?php echo esc_html( _x( 'Administrator', 'WordPress user role', 'cleanup-report-generator' ) ); ?></td><td><?php esc_html_e( 'Everything', 'cleanup-report-generator' ); ?></td><td><?php esc_html_e( 'Everything', 'cleanup-report-generator' ); ?></td><td>✓</td><td><?php esc_html_e( 'All settings and report types', 'cleanup-report-generator' ); ?></td></tr>
                 </tbody>
             </table>
             <p class="description"><?php

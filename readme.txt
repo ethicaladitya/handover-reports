@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.3
+Stable tag: 2.8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ Everything the plugin defines is prefixed (classes `Cleanup_Report_*`, constants
 
 = Who can do what? =
 
-Give everyone who writes reports the Editor role. Writers edit their own reports and submit them; reviewers (picked in Settings › Review) and administrators approve or send back any report and manage the checklists; only administrators see Branding and Review. Settings › Review has the full table.
+Give everyone who writes reports the Editor role. Writers edit their own reports and submit them; reviewers (picked in Settings › Review) and administrators approve or send back any report; only administrators see Reports › Settings and Report types. Settings › Review has the full table.
 
 = Can I add my own report type? =
 
@@ -94,6 +94,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.8.4 =
+* Reports › Settings (every tab: Plugin list and the checklists included) and Report types are for administrators only. Buddyleads still open, edit, approve and send back any report.
 
 = 2.8.3 =
 * "Check this site": the WordPress line says "(latest)" with a green dot when the site runs the latest release. Outdated stays red with "latest is …".
@@ -157,7 +160,7 @@ Website optimization reports (the malware cleanup report is unchanged):
 * Renamed to Handover – Service Reports for Agencies. Only the name changes in this release: the plugin folder, its settings and every report stay as they are.
 * Report types. Each report is a Malware cleanup or a Website optimization report, picked when it's added (Reports › Add cleanup report / Add optimization report, or the "Add report" button, which asks). The type can't change afterwards. The Reports list has a Type column and a type filter. Existing reports are Malware cleanup reports (marked once on update).
 * Website optimization reports, following the support team's template: PageSpeed scores of the tested pages before and after the work (a table or text, with live averages), an optional link to the shared Lighthouse JSON, pre-work and post-work checklists (Yes / No / N/A with notes, and "Same answers as pre-work"), screenshots for each, the optimization steps, code added to the site, the summary, and standard member texts. The report shows the averages coloured by PageSpeed's bands, whether the mobile and desktop targets were reached (worked out from the scores), and the code in full at the end. PDF name: <site>-optimization-report-<date>.pdf.
-* Settings › Website optimization › Checklist & targets: the targets (mobile 80, desktop 95 by default) and the tests, each with its good answer (green; the other answer red) and default notes for before and after the work. Buddyleads can edit it, like the other checklists. A report keeps the wording and targets it was last saved with.
+* Settings › Website optimization › Checklist & targets: the targets (mobile 80, desktop 95 by default) and the tests, each with its good answer (green; the other answer red) and default notes for before and after the work. Administrators can edit it, like the other checklists. A report keeps the wording and targets it was last saved with.
 * Report types are definitions: a type lists its sections and fields, and the edit screen, saving, sanitising and the history follow from that. New types can be added with the cleanup_report_types filter, using the field types text, url, date, number, email, textarea, code, rich text, note with a standard text, select, questions, table, screenshots and checklist; a type without a template of its own gets a generic report layout.
 * Defaults preset (Settings › Branding): WPMU DEV (the support team's brand, Defender checklist, Hub check and WPMU DEV products in the standard texts) or Generic (this site's name, neutral texts, Defender and Automate items off). Existing installs keep the WPMU DEV defaults; new installs start Generic. Saved settings always win.
 * Outside services: the plugin list's daily re-check (WordPress.org and WPVulnerability.net) now has its own setting in Settings › Review. Existing installs keep it on; new installs start with it off. Checking plugins on a report still works either way. Scheduled jobs are set up from wp-admin only, so front-end pages do no extra work.
