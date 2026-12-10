@@ -4,7 +4,7 @@ Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.5
+Stable tag: 2.8.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.8.6 =
+* Check plugins & themes: the note under the Check button no longer runs into the box's left border, and the browser snippet keeps each line whole (it scrolls sideways instead of wrapping).
 
 = 2.8.5 =
 * Check plugins & themes: a "No WP-CLI?" option for sites without command-line access. It gives a snippet to paste into the browser console on Plugins › Installed Plugins, which copies the plugin list in the same format (themes aren't included).
