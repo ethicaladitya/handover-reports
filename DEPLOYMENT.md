@@ -1,4 +1,4 @@
-# 🚀 Deployment Checklist - Handover – Service Reports for Agencies (formerly Cleanup Report Generator)
+# 🚀 Deployment Checklist - WPMUDEV Services Reports (formerly Handover, and Cleanup Report Generator before that)
 
 ## ✅ Pre-Deployment Verification
 
@@ -51,7 +51,7 @@ Upload the zip in Plugins › Add New › Upload Plugin. No Composer is needed o
 
 ### Step 3: Activate Plugin
 - Go to WordPress Admin → Plugins
-- Activate "Handover – Service Reports for Agencies" (called "Cleanup Report Generator" before 2.2.0; the plugin folder is still `cleanup-report-generator`)
+- Activate "WPMUDEV Services Reports" (called "Handover – Service Reports for Agencies" before 2.8.7 and "Cleanup Report Generator" before 2.2.0; the plugin folder is still `cleanup-report-generator`)
 
 ### Step 4: Test PDF Generation
 - Create a test report of each type (Reports › Add cleanup report / Add optimization report)

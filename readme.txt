@@ -1,10 +1,10 @@
-=== Handover – Service Reports for Agencies ===
+=== WPMUDEV Services Reports ===
 Contributors: aditya
 Tags: reports, pdf, client reports, malware cleanup, website optimization
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.6
+Stable tag: 2.8.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Branded service reports for your clients: malware cleanup and website optimizati
 
 == Description ==
 
-Handover turns the work you do on a client's website into a branded report they can keep. Your team fills the report in from wp-admin, a lead reviews and approves it, and the client gets a PDF. Handover was called Cleanup Report Generator before 2.2.0.
+WPMUDEV Services Reports turns the work you do on a client's website into a branded report they can keep. Your team fills the report in from wp-admin, a lead reviews and approves it, and the client gets a PDF. It was called Handover – Service Reports for Agencies before 2.8.7, and Cleanup Report Generator before 2.2.0.
 
 Two ready-made report types come with it, each with its own fields and sections, sharing the branding, the review workflow and the PDF layout. Turn on the ones your team uses in Reports › Report types:
 
@@ -94,6 +94,9 @@ Only a link: the edit screen offers "check this site on VirusTotal", which opens
 * With the Defender & managed hosting defaults (or a report that lists Defender settings): Defender's documentation on wpmudev.com, and a video playlist on YouTube (https://www.youtube.com/) in the optimization report's standard text. WPMU DEV privacy policy: https://wpmudev.com/privacy-policy/ · YouTube terms: https://www.youtube.com/t/terms
 
 == Changelog ==
+
+= 2.8.7 =
+* Renamed to WPMUDEV Services Reports. Only the name changes: the plugin folder, its settings and every report stay as they are.
 
 = 2.8.6 =
 * Check plugins & themes: the note under the Check button no longer runs into the box's left border, and the browser snippet keeps each line whole (it scrolls sideways instead of wrapping).

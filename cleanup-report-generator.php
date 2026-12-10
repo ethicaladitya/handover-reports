@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Handover – Service Reports for Agencies
+ * Plugin Name: WPMUDEV Services Reports
  * Description: Branded service reports for your clients: malware cleanup and website optimization reports, written in wp-admin, approved through a review workflow and exported as PDF.
- * Version: 2.8.6
+ * Version: 2.8.7
  * Author: WPMU DEV
  * License: GPLv2 or later
  * Text Domain: cleanup-report-generator
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CLEANUP_REPORT_VERSION', '2.8.6' );
+define( 'CLEANUP_REPORT_VERSION', '2.8.7' );
 define( 'CLEANUP_REPORT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CLEANUP_REPORT_URL', plugin_dir_url( __FILE__ ) );
 

@@ -26,7 +26,7 @@ class Cleanup_Report_PDF {
             $dompdf = self::build( $data );
         } catch ( \Throwable $e ) {
             if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-                error_log( 'Handover: PDF generation failed for report ' . $post_id . ': ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- with WP_DEBUG on: why the PDF fell back to the print view
+                error_log( 'WPMUDEV Services Reports: PDF generation failed for report ' . $post_id . ': ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- with WP_DEBUG on: why the PDF fell back to the print view
             }
             self::output_print_view( $data, __( 'The PDF couldn\'t be generated (the reason is in the PHP error log)', 'cleanup-report-generator' ) );
         }
@@ -68,7 +68,7 @@ class Cleanup_Report_PDF {
         $dompdf = new \CleanupReportGenerator\Vendor\Dompdf\Dompdf( $options );
         $dompdf->getOptions()->setHttpContext( stream_context_create( [
             // No redirects: an allowed host could otherwise bounce the request somewhere else.
-            'http' => [ 'timeout' => 15, 'follow_location' => 0, 'user_agent' => 'Handover/' . CLEANUP_REPORT_VERSION ],
+            'http' => [ 'timeout' => 15, 'follow_location' => 0, 'user_agent' => 'WPMUDEV-Services-Reports/' . CLEANUP_REPORT_VERSION ],
         ] ) );
         $dompdf->loadHtml( $html, 'UTF-8' );
         $dompdf->setPaper( 'A4', 'portrait' );

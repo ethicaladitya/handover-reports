@@ -139,7 +139,7 @@ JS;
             }
         }
         // A plain user agent: WordPress's default one names this site, which these services don't need.
-        $headers = [ 'User-Agent' => 'Handover/' . CLEANUP_REPORT_VERSION, 'Accept' => 'application/json' ];
+        $headers = [ 'User-Agent' => 'WPMUDEV-Services-Reports/' . CLEANUP_REPORT_VERSION, 'Accept' => 'application/json' ];
         $bodies  = [];
         // In parallel when nothing on this site shapes outgoing requests; otherwise through the WordPress HTTP API, so
         // WP_HTTP_BLOCK_EXTERNAL, a proxy and pre_http_request filters apply.
