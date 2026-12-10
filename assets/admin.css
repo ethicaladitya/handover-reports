@@ -960,8 +960,9 @@
 	margin-left: 14px;
 	margin-right: 14px;
 }
+/* .crg-field .description would otherwise zero the side margins and run the text into the box's border. */
 .crg-pc > .description {
-	margin-bottom: 14px;
+	margin: 0 14px 14px;
 }
 .crg-pc-steps {
 	margin-top: 12px;
@@ -1002,10 +1003,17 @@
 .crg-pc-alt p {
 	margin: 6px 0 0;
 }
+.crg-pc-alt .crg-pc-cmd {
+	align-items: flex-start;
+}
+/* Keep the snippet's lines whole: scroll sideways instead of wrapping mid-statement. */
 .crg-pc-alt code {
-	white-space: pre-wrap;
+	display: block;
+	min-width: 0;
+	overflow-x: auto;
+	white-space: pre;
 	word-break: normal;
-	overflow-wrap: anywhere;
+	scrollbar-color: #555 transparent;
 }
 .crg-pc-bar {
 	display: flex;
