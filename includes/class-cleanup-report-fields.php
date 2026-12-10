@@ -330,6 +330,11 @@ class Cleanup_Report_Fields {
             <ol class="crg-pc-steps">
                 <li><?php esc_html_e( 'On the member\'s server, in the WordPress folder, run:', 'cleanup-report-generator' ); ?>
                     <div class="crg-pc-cmd"><code><?php echo esc_html( Cleanup_Report_Plugin_Check::COMMAND ); ?></code><button type="button" class="button button-small crg-pc-copy"><?php esc_html_e( 'Copy', 'cleanup-report-generator' ); ?></button></div>
+                    <details class="crg-pc-alt">
+                        <summary><?php esc_html_e( 'No WP-CLI? Use the browser instead', 'cleanup-report-generator' ); ?></summary>
+                        <p><?php esc_html_e( 'In the site\'s wp-admin, open Plugins › Installed Plugins (on multisite, Network Admin › Plugins). Open the browser console (F12, then Console), paste this and press Enter. The plugin list is copied for you. Chrome may ask you to type "allow pasting" first. Themes aren\'t included.', 'cleanup-report-generator' ); ?></p>
+                        <div class="crg-pc-cmd"><code><?php echo esc_html( Cleanup_Report_Plugin_Check::BROWSER_SNIPPET ); ?></code><button type="button" class="button button-small crg-pc-copy"><?php esc_html_e( 'Copy', 'cleanup-report-generator' ); ?></button></div>
+                    </details>
                 </li>
                 <li>
                     <?php

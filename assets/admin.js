@@ -782,7 +782,7 @@
 		var $out = $box.find( '.crg-pc-results' ), $msg = $box.find( '.crg-pc-msg' ), $spin = $box.find( '.spinner' );
 
 		$box.find( '.crg-pc-copy' ).on( 'click', function () {
-			var text = $box.find( '.crg-pc-cmd code' ).text(), $b = $( this );
+			var $b = $( this ), text = $b.closest( '.crg-pc-cmd' ).find( 'code' ).text();
 			( navigator.clipboard ? navigator.clipboard.writeText( text ) : $.Deferred().reject() ).then(
 				function () { $b.text( __( 'Copied', 'cleanup-report-generator' ) ); setTimeout( function () { $b.text( __( 'Copy', 'cleanup-report-generator' ) ); }, 1500 ); },
 				function () { window.prompt( __( 'Copy this command:', 'cleanup-report-generator' ), text ); }

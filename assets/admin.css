@@ -992,6 +992,21 @@
 	font-size: 12px;
 	word-break: break-all;
 }
+.crg-pc-alt {
+	margin-top: 8px;
+}
+.crg-pc-alt > summary {
+	cursor: pointer;
+	color: var(--crg-blue);
+}
+.crg-pc-alt p {
+	margin: 6px 0 0;
+}
+.crg-pc-alt code {
+	white-space: pre-wrap;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
 .crg-pc-bar {
 	display: flex;
 	align-items: center;
